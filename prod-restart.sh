@@ -1,15 +1,15 @@
 #!/bin/bash
 
-# Script para reiniciar todo o sistema TLGrupos em PRODUÇÃO
+# Script para reiniciar todo o sistema TLGrupos em PRODUÇêO
 # Uso: ./prod-restart.sh
 
-echo "🔄 Reiniciando TLGrupos (PRODUÇÃO)"
+echo "🔄 Reiniciando TLGrupos (PRODUÇêO)"
 echo "═══════════════════════════════════════════════════"
 echo ""
 
 # Verificar se PM2 está instalado
 if ! command -v pm2 &> /dev/null; then
-    echo "❌ Erro: PM2 não está instalado"
+    echo "❌ Erro: PM2 nêo está instalado"
     exit 1
 fi
 

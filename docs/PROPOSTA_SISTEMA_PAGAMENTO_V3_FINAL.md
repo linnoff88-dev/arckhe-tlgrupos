@@ -1,7 +1,7 @@
 # 🎯 Proposta V3 FINAL: Sistema com Múltiplos Grupos e Datas Corretas
 
 **Data:** 2025-12-03
-**Versão:** 3.0 - VERSÃO FINAL CORRIGIDA
+**Versêo:** 3.0 - VERSêO FINAL CORRIGIDA
 
 ---
 
@@ -15,7 +15,7 @@
 ### **V3 (nova - CORRETO):**
 - ✅ **group_id em access_codes** (múltiplos grupos)
 - ✅ **Prazo vale a partir do PAGAMENTO**
-- ✅ **Ao acessar: só registra data de acesso, NÃO atualiza vencimento**
+- ✅ **Ao acessar: só registra data de acesso, NêO atualiza vencimento**
 
 ---
 
@@ -31,15 +31,15 @@ DIA 0 - PAGAMENTO APROVADO
 
 DIA 5 - CLIENTE ENTRA NO GRUPO
 ├─ data_entrada_grupo = 2025-12-08
-├─ data_vencimento = 2026-01-02 (NÃO MUDA!)
-└─ Restam 25 dias (não 30!)
+├─ data_vencimento = 2026-01-02 (NêO MUDA!)
+└─ Restam 25 dias (nêo 30!)
 
 DIA 30 - VENCIMENTO
 ├─ data_vencimento = 2026-01-02
 └─ Sistema remove do grupo (30 dias após PAGAMENTO)
 ```
 
-**IMPORTANTE:** O prazo NÃO é "30 dias de uso", é "30 dias a partir do pagamento", mesmo que o cliente demore para entrar!
+**IMPORTANTE:** O prazo NêO é "30 dias de uso", é "30 dias a partir do pagamento", mesmo que o cliente demore para entrar!
 
 ---
 
@@ -62,7 +62,7 @@ CREATE TABLE access_codes (
   plan_id UUID REFERENCES plans(id) ON DELETE SET NULL,
   group_id UUID NOT NULL REFERENCES telegram_groups(id) ON DELETE CASCADE, -- ⭐ NOVO!
 
-  -- Dados do Usuário (snapshot no momento da geração)
+  -- Dados do Usuário (snapshot no momento da geraçêo)
   usuario_nome TEXT NOT NULL,
   usuario_email TEXT,
   usuario_telefone TEXT,
@@ -75,7 +75,7 @@ CREATE TABLE access_codes (
 
   -- Uso
   usado BOOLEAN DEFAULT FALSE,
-  data_acesso TIMESTAMP,                         -- ⭐ Quando ACESSOU (não muda vencimento)
+  data_acesso TIMESTAMP,                         -- ⭐ Quando ACESSOU (nêo muda vencimento)
   telegram_user_id_acesso BIGINT,                -- Quem acessou
   ip_acesso TEXT,
 
@@ -110,9 +110,9 @@ CREATE INDEX idx_access_codes_telegram_user ON access_codes(telegram_user_id_ace
 
 -- Comentários
 COMMENT ON COLUMN access_codes.group_id IS 'Grupo Telegram para o qual o código dá acesso';
-COMMENT ON COLUMN access_codes.data_expiracao_link IS 'Quando o link expira (24h após geração)';
+COMMENT ON COLUMN access_codes.data_expiracao_link IS 'Quando o link expira (24h após geraçêo)';
 COMMENT ON COLUMN access_codes.data_vencimento_acesso IS 'Quando o acesso vence (calculado do pagamento)';
-COMMENT ON COLUMN access_codes.data_acesso IS 'Quando o cliente acessou o grupo (não altera vencimento)';
+COMMENT ON COLUMN access_codes.data_acesso IS 'Quando o cliente acessou o grupo (nêo altera vencimento)';
 ```
 
 ---
@@ -129,7 +129,7 @@ ALTER TABLE payments ADD COLUMN IF NOT EXISTS data_acesso TIMESTAMP; -- ⭐ NOVO
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS entrada_confirmada BOOLEAN DEFAULT FALSE;
 
 -- ⭐ IMPORTANTE: data_vencimento JÁ EXISTE em payments
--- Ela é calculada na APROVAÇÃO do pagamento, não no acesso!
+-- Ela é calculada na APROVAÇêO do pagamento, nêo no acesso!
 
 CREATE INDEX IF NOT EXISTS idx_payments_access_code ON payments(access_code_id);
 CREATE INDEX IF NOT EXISTS idx_payments_group ON payments(group_id); -- ⭐ NOVO
@@ -151,7 +151,7 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS ultimo_pagamento_valor DECIMAL(10,2
 ALTER TABLE members ADD COLUMN IF NOT EXISTS ultimo_pagamento_tipo TEXT;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS tipo_assinatura TEXT;
 
--- ⭐ Acesso ao grupo (não altera vencimento)
+-- ⭐ Acesso ao grupo (nêo altera vencimento)
 ALTER TABLE members ADD COLUMN IF NOT EXISTS data_primeiro_acesso TIMESTAMP;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS data_ultimo_acesso TIMESTAMP;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS total_acessos INTEGER DEFAULT 0;
@@ -159,7 +159,7 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS total_acessos INTEGER DEFAULT 0;
 ALTER TABLE members ADD COLUMN IF NOT EXISTS ultimo_access_code_id UUID REFERENCES access_codes(id);
 
 -- ⭐ data_vencimento JÁ EXISTE em members
--- É atualizada na APROVAÇÃO do pagamento, não no acesso!
+-- É atualizada na APROVAÇêO do pagamento, nêo no acesso!
 
 CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagamento_id);
 CREATE INDEX IF NOT EXISTS idx_members_ultimo_access_code ON members(ultimo_access_code_id);
@@ -235,7 +235,7 @@ COMMENT ON COLUMN members.total_acessos IS 'Quantas vezes acessou grupos';
 │      payment_id, ⭐                                  │
 │      group_id, ⭐                                    │
 │      plan_id,                                       │
-│      usuario_nome: 'João Silva',                    │
+│      usuario_nome: 'Joêo Silva',                    │
 │      data_geracao: NOW(),                           │
 │      data_expiracao_link: NOW() + 24h,              │
 │      data_vencimento_acesso: NOW() + 30d, ⭐        │
@@ -265,7 +265,7 @@ COMMENT ON COLUMN members.total_acessos IS 'Quantas vezes acessou grupos';
 │        tipo_assinatura = 'mensal'                   │
 │    WHERE id = member_id                             │
 │                                                     │
-│    ⚠️ Vencimento definido AQUI, não no acesso!     │
+│    ⚠️ Vencimento definido AQUI, nêo no acesso!     │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -294,7 +294,7 @@ COMMENT ON COLUMN members.total_acessos IS 'Quantas vezes acessou grupos';
 │         status = 'usado'                            │
 │     WHERE invite_link = link                        │
 │                                                     │
-│     ⚠️ NÃO ALTERA data_vencimento_acesso!          │
+│     ⚠️ NêO ALTERA data_vencimento_acesso!          │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -305,7 +305,7 @@ COMMENT ON COLUMN members.total_acessos IS 'Quantas vezes acessou grupos';
 │         entrada_confirmada = TRUE                   │
 │     WHERE id = payment_id                           │
 │                                                     │
-│     ⚠️ NÃO ALTERA data_vencimento!                 │
+│     ⚠️ NêO ALTERA data_vencimento!                 │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -320,20 +320,20 @@ COMMENT ON COLUMN members.total_acessos IS 'Quantas vezes acessou grupos';
 │         ultimo_access_code_id = code_id             │
 │     WHERE id = member_id                            │
 │                                                     │
-│     ⚠️ NÃO ALTERA data_vencimento!                 │
-│     ⚠️ NÃO ALTERA ultimo_pagamento_data!           │
+│     ⚠️ NêO ALTERA data_vencimento!                 │
+│     ⚠️ NêO ALTERA ultimo_pagamento_data!           │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
 │ 15. CALCULA DIAS RESTANTES (para exibir)            │
 │     dias_restantes = data_vencimento - NOW()        │
-│     (não altera data_vencimento)                    │
+│     (nêo altera data_vencimento)                    │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
 │ 16. ENVIA BOAS-VINDAS                               │
 │     "Bem-vindo! Você tem X dias restantes"          │
-│     (X = dias do pagamento até hoje, não 30!)       │
+│     (X = dias do pagamento até hoje, nêo 30!)       │
 └─────────────────────────────────────────────────────┘
 ```
 
@@ -376,7 +376,7 @@ CREATE TABLE IF NOT EXISTS access_codes (
 
   -- Uso
   usado BOOLEAN DEFAULT FALSE,
-  data_acesso TIMESTAMP,                       -- ⭐ Quando acessou (não altera vencimento)
+  data_acesso TIMESTAMP,                       -- ⭐ Quando acessou (nêo altera vencimento)
   telegram_user_id_acesso BIGINT,
   ip_acesso TEXT,
 
@@ -446,7 +446,7 @@ COMMENT ON COLUMN access_codes.group_id IS 'Grupo para o qual o código dá aces
 COMMENT ON COLUMN access_codes.payment_id IS 'Pagamento que gerou este código';
 COMMENT ON COLUMN access_codes.data_expiracao_link IS 'Quando o LINK expira (24h)';
 COMMENT ON COLUMN access_codes.data_vencimento_acesso IS 'Quando o ACESSO vence (calculado do pagamento)';
-COMMENT ON COLUMN access_codes.data_acesso IS 'Quando cliente acessou (não altera vencimento)';
+COMMENT ON COLUMN access_codes.data_acesso IS 'Quando cliente acessou (nêo altera vencimento)';
 
 COMMENT ON COLUMN payments.group_id IS 'Grupo para o qual este pagamento dá acesso';
 COMMENT ON COLUMN payments.data_acesso IS 'Quando cliente acessou o grupo';
@@ -458,7 +458,7 @@ COMMENT ON COLUMN members.total_acessos IS 'Quantas vezes acessou';
 
 ---
 
-## 💻 CÓDIGO: Processar Aprovação (Corrigido)
+## 💻 CÓDIGO: Processar Aprovaçêo (Corrigido)
 
 ### **src/app/api/processar-aprovacao/route.ts**
 
@@ -487,10 +487,10 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (paymentError || !payment) {
-      throw new Error('Pagamento não encontrado');
+      throw new Error('Pagamento nêo encontrado');
     }
 
-    // ⭐ 2. CALCULAR DATAS (do PAGAMENTO, não do acesso)
+    // ⭐ 2. CALCULAR DATAS (do PAGAMENTO, nêo do acesso)
     const dataAtual = new Date();
     const dataExpiracao = new Date(dataAtual.getTime() + 24 * 60 * 60 * 1000); // Link: 24h
     const dataVencimentoAcesso = new Date(
@@ -540,7 +540,7 @@ export async function POST(request: NextRequest) {
         // Detalhes
         dias_acesso: payment.dias_acesso,
         valor_pago: payment.valor,
-        forma_pagamento: payment.formas_pagamento?.nome || 'Não especificado',
+        forma_pagamento: payment.formas_pagamento?.nome || 'Nêo especificado',
         status: 'ativo'
       })
       .select()
@@ -556,7 +556,7 @@ export async function POST(request: NextRequest) {
       .update({
         access_code_id: accessCode.id,
         link_enviado: false,
-        // ⭐ data_vencimento já existe em payments e foi definida na aprovação
+        // ⭐ data_vencimento já existe em payments e foi definida na aprovaçêo
       })
       .eq('id', payment_id);
 
@@ -574,7 +574,7 @@ export async function POST(request: NextRequest) {
         ultimo_pagamento_data: dataAtual.toISOString(),
         ultimo_pagamento_valor: payment.valor,
         ultimo_pagamento_tipo: payment.formas_pagamento?.nome,
-        tipo_assinatura: payment.plans?.nome || 'Padrão'
+        tipo_assinatura: payment.plans?.nome || 'Padrêo'
       })
       .eq('id', payment.member_id);
 
@@ -609,7 +609,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error: any) {
-    console.error('Erro ao processar aprovação:', error);
+    console.error('Erro ao processar aprovaçêo:', error);
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }
@@ -649,7 +649,7 @@ bot.on('new_chat_members', async (ctx) => {
       .single();
 
     if (accessCodeError || !accessCode) {
-      console.log('⚠️ Código não encontrado para este link');
+      console.log('⚠️ Código nêo encontrado para este link');
       return;
     }
 
@@ -662,7 +662,7 @@ bot.on('new_chat_members', async (ctx) => {
       (dataVencimento.getTime() - agora.getTime()) / (1000 * 60 * 60 * 24)
     );
 
-    // 3. Atualizar access_code: REGISTRA ACESSO (não altera vencimento)
+    // 3. Atualizar access_code: REGISTRA ACESSO (nêo altera vencimento)
     await supabase
       .from('access_codes')
       .update({
@@ -675,7 +675,7 @@ bot.on('new_chat_members', async (ctx) => {
 
     console.log('✅ access_codes atualizado');
 
-    // 4. Atualizar payment: REGISTRA ACESSO (não altera vencimento)
+    // 4. Atualizar payment: REGISTRA ACESSO (nêo altera vencimento)
     if (accessCode.payment_id) {
       await supabase
         .from('payments')
@@ -689,7 +689,7 @@ bot.on('new_chat_members', async (ctx) => {
       console.log('✅ payments atualizado');
     }
 
-    // 5. Atualizar member: REGISTRA ACESSO (não altera vencimento e pagamento)
+    // 5. Atualizar member: REGISTRA ACESSO (nêo altera vencimento e pagamento)
     const isFirstAccess = !accessCode.members.data_primeiro_acesso;
 
     await supabase
@@ -702,14 +702,14 @@ bot.on('new_chat_members', async (ctx) => {
         telegram_last_name: member.last_name || null,
         no_grupo: true,
 
-        // ⭐ Registra acesso (não altera vencimento)
+        // ⭐ Registra acesso (nêo altera vencimento)
         data_primeiro_acesso: isFirstAccess ? agora.toISOString() : accessCode.members.data_primeiro_acesso,
         data_ultimo_acesso: agora.toISOString(),
         total_acessos: (accessCode.members.total_acessos || 0) + 1,
         ultimo_access_code_id: accessCode.id,
 
-        // ⚠️ NÃO ATUALIZA: data_vencimento, ultimo_pagamento_*, tipo_assinatura
-        // Esses foram definidos na aprovação do pagamento!
+        // ⚠️ NêO ATUALIZA: data_vencimento, ultimo_pagamento_*, tipo_assinatura
+        // Esses foram definidos na aprovaçêo do pagamento!
       })
       .eq('id', accessCode.member_id);
 
@@ -744,9 +744,9 @@ bot.on('new_chat_members', async (ctx) => {
       `📅 Vencimento: ${dataVencimento.toLocaleDateString('pt-BR')}\n` +
       `⏰ Dias restantes: ${diasRestantes > 0 ? diasRestantes : '⚠️ VENCIDO'} dias\n\n` +
       (diasRestantes <= 0 ?
-        `⚠️ Atenção! Seu acesso já venceu. Solicite renovação.\n\n` :
+        `⚠️ Atençêo! Seu acesso já venceu. Solicite renovaçêo.\n\n` :
         diasRestantes <= 7 ?
-        `⚠️ Seu acesso vence em breve! Renove para não perder o acesso.\n\n` :
+        `⚠️ Seu acesso vence em breve! Renove para nêo perder o acesso.\n\n` :
         ''
       ) +
       `Use /status para verificar suas informações.`
@@ -836,12 +836,12 @@ DIA 5 (05/Dez) - CLIENTE ACESSA (4 dias depois)
 ├─ Bot registra: data_acesso = 05/Dez
 ├─ Bot calcula: dias_restantes = 31/Dez - 05/Dez = 26 dias
 └─ Bot avisa: "Você tem 26 dias restantes"
-    (não 30 dias, porque já passaram 4!)
+    (nêo 30 dias, porque já passaram 4!)
 
 DIA 31 (31/Dez) - VENCIMENTO
 ├─ Exatamente 30 dias após PAGAMENTO
 ├─ Cron remove do grupo
-└─ Cliente teve 26 dias de uso real (não 30)
+└─ Cliente teve 26 dias de uso real (nêo 30)
 ```
 
 ### **Banco de Dados:**
@@ -868,8 +868,8 @@ DIA 31 (31/Dez) - VENCIMENTO
 
 -- members
 {
-  data_vencimento: "2025-12-31 10:00",        -- Não muda no acesso
-  ultimo_pagamento_data: "2025-12-01 10:00",  -- Não muda no acesso
+  data_vencimento: "2025-12-31 10:00",        -- Nêo muda no acesso
+  ultimo_pagamento_data: "2025-12-01 10:00",  -- Nêo muda no acesso
   data_primeiro_acesso: "2025-12-05 14:30",   -- Registra acesso
   data_ultimo_acesso: "2025-12-05 14:30",     -- Registra acesso
   total_acessos: 1
@@ -887,15 +887,15 @@ DIA 31 (31/Dez) - VENCIMENTO
 - [ ] Verificar campos de acesso em members
 
 ### **Fase 2: API**
-- [ ] Processar aprovação com group_id
+- [ ] Processar aprovaçêo com group_id
 - [ ] Calcular datas do PAGAMENTO
-- [ ] NÃO atualizar datas no acesso
+- [ ] NêO atualizar datas no acesso
 
 ### **Fase 3: Bot**
 - [ ] Registrar data_acesso
 - [ ] Calcular dias restantes
-- [ ] NÃO alterar data_vencimento
-- [ ] NÃO alterar ultimo_pagamento_data
+- [ ] NêO alterar data_vencimento
+- [ ] NêO alterar ultimo_pagamento_data
 
 ### **Fase 4: Testes**
 - [ ] Pagamento → vencimento em 30 dias
@@ -905,5 +905,5 @@ DIA 31 (31/Dez) - VENCIMENTO
 ---
 
 **Documento criado em:** 2025-12-03
-**Versão:** 3.0 - FINAL CORRIGIDO
+**Versêo:** 3.0 - FINAL CORRIGIDO
 **Status:** ✅ Pronto para Implementar

@@ -55,7 +55,7 @@ export default function PagamentosPage() {
             <div className="flex items-center gap-3">
               <Wallet className="w-8 h-8 text-green-600" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Gestão de Pagamentos</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Gestêo de Pagamentos</h1>
                 <p className="text-sm text-gray-500 mt-1">
                   Gerenciar formas de pagamento, validações e registros
                 </p>

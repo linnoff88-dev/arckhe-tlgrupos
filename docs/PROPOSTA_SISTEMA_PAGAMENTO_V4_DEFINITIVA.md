@@ -1,20 +1,20 @@
 # 🎯 Proposta V4 DEFINITIVA: Sistema Simplificado e Correto
 
 **Data:** 2025-12-03
-**Versão:** 4.0 - VERSÃO DEFINITIVA
+**Versêo:** 4.0 - VERSêO DEFINITIVA
 
 ---
 
 ## 🆕 CORREÇÕES DA V3 PARA V4
 
 ### **V3 (anterior - ERRADO):**
-- ❌ group_id em payments (não tem!)
-- ❌ Link com expiração de 24h
+- ❌ group_id em payments (nêo tem!)
+- ❌ Link com expiraçêo de 24h
 - ❌ Calculava dias de acesso
 
 ### **V4 (nova - CORRETO):**
-- ✅ **Payments SÓ tem member_id** (não tem group_id)
-- ✅ **Link SEM expiração** (só expira quando usado ou revogado)
+- ✅ **Payments SÓ tem member_id** (nêo tem group_id)
+- ✅ **Link SEM expiraçêo** (só expira quando usado ou revogado)
 - ✅ **Dias de acesso vem de payments.dias_acesso** (já está lá!)
 - ✅ **Vencimento vem de payments.data_vencimento** (já calculado!)
 - ✅ **TODOS os dados vêm de payments** (fonte única)
@@ -27,7 +27,7 @@
 
 ```sql
 payments:
-  member_id         -- ⭐ SÓ tem membro (não tem group_id)
+  member_id         -- ⭐ SÓ tem membro (nêo tem group_id)
   plan_id
   valor
   status
@@ -41,17 +41,17 @@ payments:
 PAGAMENTO APROVADO
 ├─ payments.data_vencimento = JÁ VEM CALCULADA
 ├─ payments.dias_acesso = 30 (exemplo)
-└─ Sistema NÃO calcula, só USA esses valores!
+└─ Sistema NêO calcula, só USA esses valores!
 
 GERA CÓDIGO
 ├─ Pega: payments.data_vencimento
 ├─ Pega: payments.dias_acesso
-├─ Link SEM expiração (só expira quando usado)
+├─ Link SEM expiraçêo (só expira quando usado)
 └─ Salva em access_codes
 
 CLIENTE ACESSA
 ├─ Registra: data_acesso
-├─ NÃO altera: data_vencimento (já estava definida)
+├─ NêO altera: data_vencimento (já estava definida)
 └─ Link expira automaticamente (member_limit: 1)
 ```
 
@@ -127,7 +127,7 @@ COMMENT ON COLUMN access_codes.dias_acesso IS 'Copiado de payments.dias_acesso';
 
 ---
 
-### **2. TABELA `payments` (NÃO MEXE - SÓ ADICIONA REFERÊNCIA)**
+### **2. TABELA `payments` (NêO MEXE - SÓ ADICIONA REFERÊNCIA)**
 
 ```sql
 -- ⭐ payments JÁ TEM TUDO:
@@ -144,7 +144,7 @@ ALTER TABLE payments ADD COLUMN IF NOT EXISTS entrada_confirmada BOOLEAN DEFAULT
 
 CREATE INDEX IF NOT EXISTS idx_payments_access_code ON payments(access_code_id);
 
--- ⚠️ NÃO ADICIONA group_id em payments!
+-- ⚠️ NêO ADICIONA group_id em payments!
 ```
 
 ---
@@ -190,7 +190,7 @@ CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagame
 │      data_vencimento: '2026-01-02' -- ⭐ JÁ VEM     │
 │    )                                                │
 │                                                     │
-│    ⚠️ group_id NÃO está em payments!               │
+│    ⚠️ group_id NêO está em payments!               │
 │    ⚠️ data_vencimento JÁ VEM CALCULADA!            │
 └───────────────────┬─────────────────────────────────┘
                     ↓
@@ -200,7 +200,7 @@ CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagame
 │    SET status = 'aprovado',                         │
 │        data_aprovacao = NOW()                       │
 │                                                     │
-│    ⚠️ data_vencimento JÁ EXISTE, não calcula!      │
+│    ⚠️ data_vencimento JÁ EXISTE, nêo calcula!      │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -208,7 +208,7 @@ CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagame
 │    POST /api/processar-aprovacao                    │
 │    Body: { payment_id, group_id } ⭐                │
 │                                                     │
-│    ⚠️ group_id vem do FRONTEND, não do payment!    │
+│    ⚠️ group_id vem do FRONTEND, nêo do payment!    │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -259,7 +259,7 @@ CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagame
 │      status: 'ativo'                                │
 │    )                                                │
 │                                                     │
-│    ⚠️ NÃO CALCULA nada, só COPIA de payments!      │
+│    ⚠️ NêO CALCULA nada, só COPIA de payments!      │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -279,7 +279,7 @@ CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagame
 │         tipo_assinatura = plan.nome                 │
 │     WHERE id = payment.member_id                    │
 │                                                     │
-│     ⚠️ Só COPIA, não calcula!                      │
+│     ⚠️ Só COPIA, nêo calcula!                      │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -317,8 +317,8 @@ CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagame
 │        data_ultimo_acesso = NOW()                   │
 │        total_acessos++                              │
 │                                                     │
-│     ⚠️ NÃO altera data_vencimento!                 │
-│     ⚠️ NÃO altera ultimo_pagamento_data!           │
+│     ⚠️ NêO altera data_vencimento!                 │
+│     ⚠️ NêO altera ultimo_pagamento_data!           │
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
@@ -335,7 +335,7 @@ CREATE INDEX IF NOT EXISTS idx_members_ultimo_pagamento ON members(ultimo_pagame
 
 ```sql
 -- ============================================================
--- MIGRATION 021 V4: Sistema de Códigos - Versão Simplificada
+-- MIGRATION 021 V4: Sistema de Códigos - Versêo Simplificada
 -- ============================================================
 
 -- 1. CRIAR TABELA access_codes
@@ -397,7 +397,7 @@ CREATE INDEX idx_access_codes_status ON access_codes(status);
 CREATE INDEX idx_access_codes_usado ON access_codes(usado);
 CREATE INDEX idx_access_codes_telegram_user ON access_codes(telegram_user_id_acesso);
 
--- 3. ATUALIZAR payments (SÓ referência, NÃO adiciona group_id)
+-- 3. ATUALIZAR payments (SÓ referência, NêO adiciona group_id)
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS access_code_id UUID REFERENCES access_codes(id);
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS link_enviado BOOLEAN DEFAULT FALSE;
 ALTER TABLE payments ADD COLUMN IF NOT EXISTS link_acessado BOOLEAN DEFAULT FALSE;
@@ -436,7 +436,7 @@ COMMENT ON COLUMN access_codes.payment_id IS 'Payment de onde vêm TODOS os dado
 
 ---
 
-## 💻 CÓDIGO: Processar Aprovação (CORRETO)
+## 💻 CÓDIGO: Processar Aprovaçêo (CORRETO)
 
 ### **src/app/api/processar-aprovacao/route.ts**
 
@@ -464,7 +464,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (paymentError || !payment) {
-      throw new Error('Pagamento não encontrado');
+      throw new Error('Pagamento nêo encontrado');
     }
 
     // 2. Buscar dados do grupo
@@ -475,14 +475,14 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (groupError || !group) {
-      throw new Error('Grupo não encontrado');
+      throw new Error('Grupo nêo encontrado');
     }
 
-    // ⭐ 3. NÃO CALCULA NADA - PEGA DE PAYMENTS
+    // ⭐ 3. NêO CALCULA NADA - PEGA DE PAYMENTS
     const dataVencimento = new Date(payment.data_vencimento); // ⭐ JÁ VEM PRONTA
     const diasAcesso = payment.dias_acesso;                   // ⭐ JÁ TEM
 
-    // 4. Gerar link do Telegram (SEM expiração!)
+    // 4. Gerar link do Telegram (SEM expiraçêo!)
     const GROUP_TELEGRAM_ID = parseInt(group.telegram_group_id);
 
     const linkResult = await createInviteLink(
@@ -516,11 +516,11 @@ export async function POST(request: NextRequest) {
         usuario_telefone: payment.members.telefone,
         usuario_telegram_id: payment.members.telegram_user_id,
 
-        // ⭐ COPIA de payments (não calcula)
+        // ⭐ COPIA de payments (nêo calcula)
         data_vencimento_acesso: payment.data_vencimento,
         dias_acesso: payment.dias_acesso,
         valor_pago: payment.valor,
-        forma_pagamento: payment.formas_pagamento?.nome || 'Não especificado',
+        forma_pagamento: payment.formas_pagamento?.nome || 'Nêo especificado',
 
         status: 'ativo'
       })
@@ -549,7 +549,7 @@ export async function POST(request: NextRequest) {
         ultimo_pagamento_data: new Date().toISOString(),
         ultimo_pagamento_valor: payment.valor,
         ultimo_pagamento_tipo: payment.formas_pagamento?.nome,
-        tipo_assinatura: payment.plans?.nome || 'Padrão'
+        tipo_assinatura: payment.plans?.nome || 'Padrêo'
       })
       .eq('id', payment.member_id);
 
@@ -583,7 +583,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error: any) {
-    console.error('Erro ao processar aprovação:', error);
+    console.error('Erro ao processar aprovaçêo:', error);
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }
@@ -682,7 +682,7 @@ bot.on('new_chat_members', async (ctx) => {
 
 ## ✅ RESUMO FINAL V4
 
-### **PAYMENTS (não mexe):**
+### **PAYMENTS (nêo mexe):**
 ```sql
 payments:
   member_id ✅ (SÓ membro, sem group_id)
@@ -701,22 +701,22 @@ access_codes:
 
 ### **LINK:**
 ```
-✅ SEM expiração (só member_limit: 1)
+✅ SEM expiraçêo (só member_limit: 1)
 ✅ Expira quando USADO ou REVOGADO
-✅ NÃO tem expire_date
+✅ NêO tem expire_date
 ```
 
 ### **FLUXO:**
 ```
 1. Payments JÁ TEM tudo
 2. Sistema só COPIA
-3. Não CALCULA nada
-4. Link sem expiração
+3. Nêo CALCULA nada
+4. Link sem expiraçêo
 5. Ao acessar: só registra
 ```
 
 ---
 
 **Documento criado em:** 2025-12-03
-**Versão:** 4.0 - DEFINITIVA
+**Versêo:** 4.0 - DEFINITIVA
 **Status:** ✅ CORRETO E SIMPLIFICADO

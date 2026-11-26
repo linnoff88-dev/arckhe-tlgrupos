@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
 
     if (!supabaseUrl || !supabaseKey) {
       return NextResponse.json(
-        { success: false, error: 'Configuração do Supabase não encontrada' },
+        { success: false, error: 'Configuraçêo do Supabase nêo encontrada' },
         { status: 500 }
       );
     }
@@ -40,12 +40,12 @@ export async function POST(request: NextRequest) {
 
     if (fetchError || !job) {
       return NextResponse.json(
-        { success: false, error: 'Cron job não encontrado' },
+        { success: false, error: 'Cron job nêo encontrado' },
         { status: 404 }
       );
     }
 
-    // Fazer requisição para o endpoint
+    // Fazer requisiçêo para o endpoint
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
     const url = `${baseUrl}${job.endpoint}`;
 

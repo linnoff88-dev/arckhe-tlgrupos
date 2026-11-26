@@ -5,11 +5,11 @@ const WEBHOOK_URL = process.env.NEXTAUTH_URL || 'http://localhost:3000';
 
 async function setupWebhook() {
   console.log('🤖 Configurando Webhook do Telegram...\n');
-  console.log(`Bot Token: ${TELEGRAM_BOT_TOKEN ? '✅ Encontrado' : '❌ Não encontrado'}`);
+  console.log(`Bot Token: ${TELEGRAM_BOT_TOKEN ? '✅ Encontrado' : '❌ Nêo encontrado'}`);
   console.log(`Webhook URL: ${WEBHOOK_URL}/api/webhook\n`);
 
   if (!TELEGRAM_BOT_TOKEN) {
-    console.error('❌ TELEGRAM_BOT_TOKEN não encontrado no .env.local');
+    console.error('❌ TELEGRAM_BOT_TOKEN nêo encontrado no .env.local');
     process.exit(1);
   }
 
@@ -70,7 +70,7 @@ async function setupWebhook() {
       const info = infoData.result;
       console.log(`   ✅ URL: ${info.url}`);
       console.log(`   📊 Updates pendentes: ${info.pending_update_count}`);
-      console.log(`   🕐 Última verificação: ${info.last_error_date ? new Date(info.last_error_date * 1000).toLocaleString('pt-BR') : 'Nunca'}`);
+      console.log(`   🕐 Última verificaçêo: ${info.last_error_date ? new Date(info.last_error_date * 1000).toLocaleString('pt-BR') : 'Nunca'}`);
 
       if (info.last_error_message) {
         console.log(`   ⚠️  Último erro: ${info.last_error_message}`);
@@ -88,7 +88,7 @@ async function setupWebhook() {
 
     console.log('⚠️  IMPORTANTE:');
     console.log('- Se usar localhost, só funciona com ngrok/tunnel');
-    console.log('- Em produção, use o domínio real no NEXTAUTH_URL\n');
+    console.log('- Em produçêo, use o domínio real no NEXTAUTH_URL\n');
 
   } catch (error) {
     console.error('\n❌ Erro:', error.message);

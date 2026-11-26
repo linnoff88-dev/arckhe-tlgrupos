@@ -21,7 +21,7 @@ export const GROUP_IDS = process.env.TELEGRAM_GROUP_ID
 // - Este é o grupo que receberá os links de convite pagos
 // - Os demais grupos (GROUP_IDS) continuam com auto-cadastro ativo
 // - Exemplo: Se GROUP_IDS = [-1002242190548, -1002466217981, ...]
-//   Então GROUP_ID = -1002242190548 (apenas o primeiro)
+//   Entêo GROUP_ID = -1002242190548 (apenas o primeiro)
 export const GROUP_ID = GROUP_IDS[0];
 
 console.log(`📱 Bot configurado para ${GROUP_IDS.length} grupo(s):`, GROUP_IDS);
@@ -69,7 +69,7 @@ export async function createInviteLink(userId: number, expiresAt?: Date) {
 
 /**
  * Cria um link de convite genérico para o grupo (sem limite de membros)
- * Use quando não houver telegram_user_id disponível
+ * Use quando nêo houver telegram_user_id disponível
  * Usa o grupo principal configurado no banco ou fallback para GROUP_ID
  */
 export async function createGenericInviteLink() {
@@ -245,7 +245,7 @@ export function formatMessage(
 
 /**
  * Busca todos os administradores do grupo
- * Nota: A Bot API do Telegram não permite listar todos os membros por privacidade,
+ * Nota: A Bot API do Telegram nêo permite listar todos os membros por privacidade,
  * apenas administradores. Para membros regulares, use getGroupMembersByIds()
  */
 export async function getGroupAdministrators() {
@@ -274,7 +274,7 @@ export async function getGroupAdministrators() {
 
 /**
  * Busca informações de múltiplos membros pelos IDs
- * Use esta função com uma lista de IDs de membros conhecidos
+ * Use esta funçêo com uma lista de IDs de membros conhecidos
  */
 export async function getGroupMembersByIds(userIds: number[]) {
   try {

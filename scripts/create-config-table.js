@@ -37,7 +37,7 @@ async function createConfigTable() {
         -- Índice para busca rápida por chave
         CREATE INDEX IF NOT EXISTS idx_system_config_chave ON system_config(chave);
 
-        -- Inserir configuração padrão para URL do cadastro
+        -- Inserir configuraçêo padrêo para URL do cadastro
         INSERT INTO system_config (chave, valor, descricao, tipo)
         VALUES
           ('cadastro_url', 'http://157.180.72.42/cadastro', 'URL completa da página de cadastro (pode ser externa)', 'url'),
@@ -46,18 +46,18 @@ async function createConfigTable() {
         ON CONFLICT (chave) DO NOTHING;
 
         COMMENT ON TABLE system_config IS 'Configurações globais do sistema';
-        COMMENT ON COLUMN system_config.chave IS 'Chave única da configuração';
-        COMMENT ON COLUMN system_config.valor IS 'Valor da configuração em formato texto';
+        COMMENT ON COLUMN system_config.chave IS 'Chave única da configuraçêo';
+        COMMENT ON COLUMN system_config.valor IS 'Valor da configuraçêo em formato texto';
         COMMENT ON COLUMN system_config.tipo IS 'Tipo de dado: text, url, boolean, number, json';
       `
     });
 
     if (createError) {
-      // Tentar método alternativo (SQL direto via API REST não funciona em Supabase)
+      // Tentar método alternativo (SQL direto via API REST nêo funciona em Supabase)
       // Vamos criar via query SQL simples
-      console.log('⚠️  Método RPC não disponível, criando manualmente...');
+      console.log('⚠️  Método RPC nêo disponível, criando manualmente...');
 
-      // Como não temos RPC, vamos criar a estrutura via código
+      // Como nêo temos RPC, vamos criar a estrutura via código
       const sqlStatements = [
         `CREATE TABLE IF NOT EXISTS system_config (
           id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -84,7 +84,7 @@ ON CONFLICT (chave) DO NOTHING;`);
       console.log('\n');
     }
 
-    // Inserir configurações padrão via insert direto
+    // Inserir configurações padrêo via insert direto
     const configs = [
       {
         chave: 'cadastro_url',
@@ -106,7 +106,7 @@ ON CONFLICT (chave) DO NOTHING;`);
       }
     ];
 
-    console.log('📝 Inserindo configurações padrão...\n');
+    console.log('📝 Inserindo configurações padrêo...\n');
 
     for (const config of configs) {
       const { data, error } = await supabase

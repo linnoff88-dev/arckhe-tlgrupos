@@ -96,13 +96,13 @@ export default function PagamentosPage() {
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">Gerenciar Pagamentos</h1>
                 <p className="text-sm text-gray-500 mt-1">
-                  Cadastros aguardando confirmação de pagamento
+                  Cadastros aguardando confirmaçêo de pagamento
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-4">
               <span className="text-sm text-gray-500">
-                Última atualização: {lastUpdate.toLocaleTimeString('pt-BR')}
+                Última atualizaçêo: {lastUpdate.toLocaleTimeString('pt-BR')}
               </span>
               <button
                 onClick={() => fetchData()}
@@ -166,7 +166,7 @@ export default function PagamentosPage() {
             <p className="text-2xl font-bold text-green-600 mt-2">
               Ativo
             </p>
-            <p className="text-sm text-green-700 mt-2">Verificação a cada 30min</p>
+            <p className="text-sm text-green-700 mt-2">Verificaçêo a cada 30min</p>
           </div>
         </div>
 
@@ -271,15 +271,15 @@ export default function PagamentosPage() {
             📋 Como Importar Pagamentos do Banco
           </h3>
           <div className="text-sm text-yellow-800 space-y-2">
-            <p><strong>Opção 1: Via SQL (Supabase)</strong></p>
+            <p><strong>Opçêo 1: Via SQL (Supabase)</strong></p>
             <pre className="bg-white border border-yellow-300 rounded p-3 text-xs overflow-x-auto mt-2">
 {`INSERT INTO pagamentos_banco (data_pagamento, valor, nome_pagador, descricao)
 VALUES
-  ('2025-01-10 14:30:00', 29.90, 'João Silva', 'PIX Recebido'),
+  ('2025-01-10 14:30:00', 29.90, 'Joêo Silva', 'PIX Recebido'),
   ('2025-01-10 15:45:00', 49.90, 'Maria Santos', 'PIX Recebido');`}
             </pre>
 
-            <p className="mt-4"><strong>Opção 2: Importar CSV (em desenvolvimento)</strong></p>
+            <p className="mt-4"><strong>Opçêo 2: Importar CSV (em desenvolvimento)</strong></p>
             <p>Upload de arquivo CSV com colunas: data_pagamento, valor, nome_pagador, descricao</p>
           </div>
         </div>

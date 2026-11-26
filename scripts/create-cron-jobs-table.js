@@ -1,6 +1,6 @@
 /**
  * Script para criar a tabela cron_jobs no Supabase
- * Execução: node scripts/create-cron-jobs-table.js
+ * Execuçêo: node scripts/create-cron-jobs-table.js
  */
 
 const sql = `
@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS cron_jobs (
 CREATE INDEX IF NOT EXISTS idx_cron_jobs_ativo ON cron_jobs(ativo);
 CREATE INDEX IF NOT EXISTS idx_cron_jobs_proximo_exec ON cron_jobs(proximo_exec);
 
--- Inserir os 4 cron jobs padrão do sistema
+-- Inserir os 4 cron jobs padrêo do sistema
 INSERT INTO cron_jobs (nome, descricao, endpoint, frequencia, ativo) VALUES
 (
   'Processar Pagamentos',
@@ -59,8 +59,8 @@ ON CONFLICT DO NOTHING;
 
 -- Comentários
 COMMENT ON TABLE cron_jobs IS 'Gerenciamento de processos automáticos (cron jobs)';
-COMMENT ON COLUMN cron_jobs.frequencia IS 'Expressão cron (ex: */15 * * * * = a cada 15 minutos)';
-COMMENT ON COLUMN cron_jobs.ativo IS 'Se false, o cron roda mas não executa a ação';
+COMMENT ON COLUMN cron_jobs.frequencia IS 'Expressêo cron (ex: */15 * * * * = a cada 15 minutos)';
+COMMENT ON COLUMN cron_jobs.ativo IS 'Se false, o cron roda mas nêo executa a açêo';
 `;
 
 console.log('═══════════════════════════════════════════════════════════');

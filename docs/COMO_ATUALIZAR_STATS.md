@@ -4,12 +4,12 @@
 
 A view de estatísticas está retornando apenas 5 campos quando deveria retornar 10 campos.
 
-### Campos que estão faltando:
+### Campos que estêo faltando:
 - ❌ `total_cadastros` - Total de todos os cadastros no sistema
-- ❌ `erro_remocao` - Membros vencidos que não puderam ser removidos
+- ❌ `erro_remocao` - Membros vencidos que nêo puderam ser removidos
 - ❌ `total_pausados` - Membros com status pausado
-- ❌ `ativos_no_grupo` - **Membros ativos que ESTÃO no grupo Telegram** (6 atualmente)
-- ❌ `ativos_sem_grupo` - **Membros ativos que NÃO entraram no grupo ainda** (3 atualmente)
+- ❌ `ativos_no_grupo` - **Membros ativos que ESTêO no grupo Telegram** (6 atualmente)
+- ❌ `ativos_sem_grupo` - **Membros ativos que NêO entraram no grupo ainda** (3 atualmente)
 
 ## 📋 Passo a Passo para Corrigir
 
@@ -28,7 +28,7 @@ Clique no projeto TLGrupos para abrir.
 
 ### 4. Crie uma Nova Query
 
-- Clique no botão **"New Query"** (ou pressione `Ctrl+K` e selecione "New Query")
+- Clique no botêo **"New Query"** (ou pressione `Ctrl+K` e selecione "New Query")
 
 ### 5. Cole o SQL
 
@@ -53,11 +53,11 @@ SELECT
   (SELECT COUNT(*) FROM members WHERE status = 'erro_remocao')::bigint AS erro_remocao,
   (SELECT COUNT(*) FROM members WHERE status = 'pausado')::bigint AS total_pausados,
 
-  -- Membros ativos que ESTÃO no grupo (têm telegram_user_id)
+  -- Membros ativos que ESTêO no grupo (têm telegram_user_id)
   (SELECT COUNT(*) FROM members
    WHERE status = 'ativo' AND telegram_user_id IS NOT NULL)::bigint AS ativos_no_grupo,
 
-  -- Membros ativos que NÃO ESTÃO no grupo (sem telegram_user_id)
+  -- Membros ativos que NêO ESTêO no grupo (sem telegram_user_id)
   (SELECT COUNT(*) FROM members
    WHERE status = 'ativo' AND telegram_user_id IS NULL)::bigint AS ativos_sem_grupo,
 
@@ -67,7 +67,7 @@ SELECT
    AND data_vencimento < (CURRENT_DATE + INTERVAL '7 days')
    AND data_vencimento >= CURRENT_DATE)::bigint AS vencendo_7dias,
 
-  -- Membros ativos mas com data vencida (precisa atenção)
+  -- Membros ativos mas com data vencida (precisa atençêo)
   (SELECT COUNT(*) FROM members
    WHERE status = 'ativo'
    AND data_vencimento < CURRENT_DATE)::bigint AS ativos_mas_vencidos;
@@ -78,7 +78,7 @@ SELECT * FROM stats;
 
 ### 6. Execute o SQL
 
-- Clique no botão **"Run"** (canto superior direito)
+- Clique no botêo **"Run"** (canto superior direito)
 - Ou pressione **`Ctrl+Enter`** (Windows/Linux) ou **`Cmd+Enter`** (Mac)
 
 ### 7. Verifique o Resultado
@@ -100,7 +100,7 @@ Após executar, você deve ver uma tabela com **10 colunas** e **1 linha** de re
 
 ### 8. Atualize o Dashboard
 
-Volte para o dashboard da aplicação (http://localhost:3000) e clique no botão **"Atualizar"** ou recarregue a página.
+Volte para o dashboard da aplicaçêo (http://localhost:3000) e clique no botêo **"Atualizar"** ou recarregue a página.
 
 Agora você deve ver:
 
@@ -110,7 +110,7 @@ Agora você deve ver:
 
 ## ✅ Resultado Final
 
-Após a atualização, o dashboard vai mostrar:
+Após a atualizaçêo, o dashboard vai mostrar:
 
 **Linha 1 (Principais métricas):**
 - 📊 Total de Cadastros: **11**
@@ -119,7 +119,7 @@ Após a atualização, o dashboard vai mostrar:
 - ❌ Vencidos: **1**
 
 **Linha 2 (Status especiais):**
-- 🔴 Erro Remoção: **0**
+- 🔴 Erro Remoçêo: **0**
 - 🗑️ Removidos: **1**
 - ⏸️ Pausados: **0**
 

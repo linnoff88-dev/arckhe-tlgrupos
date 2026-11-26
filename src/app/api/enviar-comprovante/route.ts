@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
 
     if (cadastroError || !cadastro) {
       return NextResponse.json(
-        { success: false, error: 'Cadastro não encontrado' },
+        { success: false, error: 'Cadastro nêo encontrado' },
         { status: 404 }
       );
     }
@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           {
             success: false,
-            error: 'Bucket de armazenamento não configurado. Contate o administrador.',
+            error: 'Bucket de armazenamento nêo configurado. Contate o administrador.',
             details: 'Crie um bucket chamado "comprovantes" no Supabase Storage'
           },
           { status: 500 }

@@ -2,9 +2,9 @@
 
 ## ✅ SISTEMA SIMPLIFICADO
 
-Todos os links agora são **únicos** (`member_limit: 1`), mesmo quando não há `telegram_user_id`.
+Todos os links agora sêo **únicos** (`member_limit: 1`), mesmo quando nêo há `telegram_user_id`.
 
-**O Telegram garante que cada link só pode ser usado uma vez!** Não precisa revogar manualmente.
+**O Telegram garante que cada link só pode ser usado uma vez!** Nêo precisa revogar manualmente.
 
 ---
 
@@ -13,11 +13,11 @@ Todos os links agora são **únicos** (`member_limit: 1`), mesmo quando não há
 ### **Quando Alguém Entra no Grupo:**
 
 ```
-1. João se cadastra (com ou sem telegram_username)
+1. Joêo se cadastra (com ou sem telegram_username)
    ↓
 2. Sistema gera link ÚNICO (member_limit = 1)
    ↓
-3. João entra no grupo usando o link
+3. Joêo entra no grupo usando o link
    ↓
 4. Telegram AUTOMATICAMENTE invalida o link (1 uso)
    ↓
@@ -27,12 +27,12 @@ Todos os links agora são **únicos** (`member_limit: 1`), mesmo quando não há
    ↓
 7. Sistema marca link como usado no banco
    ↓
-8. Outras pessoas NÃO conseguem usar (Telegram bloqueia)
+8. Outras pessoas NêO conseguem usar (Telegram bloqueia)
 ```
 
 ---
 
-## 📋 PASSO A PASSO DE CONFIGURAÇÃO
+## 📋 PASSO A PASSO DE CONFIGURAÇêO
 
 ### **1. Execute o SQL no Supabase**
 
@@ -48,12 +48,12 @@ Siga as instruções em `EXECUTAR_SQL_INVITE_LINK.md`:
 
 ### **2. Pronto!**
 
-Não precisa fazer mais nada. O sistema já está configurado para:
+Nêo precisa fazer mais nada. O sistema já está configurado para:
 
 ✅ Gerar links únicos (member_limit = 1) para todos
 ✅ Telegram invalida links automaticamente após 1 uso
 ✅ Vincular telegram_user_id quando pessoa entra
-✅ Auto-cadastrar membros não cadastrados
+✅ Auto-cadastrar membros nêo cadastrados
 ✅ Registrar logs de todas as ações
 
 ---
@@ -72,10 +72,10 @@ Não precisa fazer mais nada. O sistema já está configurado para:
 
 ```bash
 # Você deve ver algo como:
-[Webhook] Novo membro entrou: João (123456789)
+[Webhook] Novo membro entrou: Joêo (123456789)
 [Webhook] Link usado: https://t.me/+ABC123XYZ
 [Webhook] Encontrado pelo link! Vinculando telegram_user_id
-[Webhook] Membro João atualizado: no_grupo=true, telegram_user_id=123456789
+[Webhook] Membro Joêo atualizado: no_grupo=true, telegram_user_id=123456789
 [Webhook] Link marcado como usado (expira automaticamente)
 ```
 
@@ -87,7 +87,7 @@ Não precisa fazer mais nada. O sistema já está configurado para:
 ```sql
 SELECT nome, invite_link, invite_link_type, invite_link_revoked
 FROM members
-WHERE nome = 'João Silva';
+WHERE nome = 'Joêo Silva';
 
 -- Resultado esperado:
 -- invite_link_revoked = true
@@ -99,10 +99,10 @@ WHERE nome = 'João Silva';
 
 ### **Arquivo: `src/lib/telegram-webhook.ts:104-149`**
 
-A lógica de revogação foi integrada no handler de `new_chat_members`:
+A lógica de revogaçêo foi integrada no handler de `new_chat_members`:
 
 ```typescript
-// REVOGAÇÃO AUTOMÁTICA DE LINKS GENÉRICOS
+// REVOGAÇêO AUTOMÁTICA DE LINKS GENÉRICOS
 if (
   existing.invite_link &&
   existing.invite_link_type === 'generic' &&
@@ -150,17 +150,17 @@ if (
 | **Cadastro SEM telegram_username** | ✅ Link único (member_limit = 1, expira em 7 dias) |
 | **Pessoa usa o link e entra** | ✅ Telegram invalida automaticamente (1 uso) |
 | **Pessoa tenta usar link de novo** | ❌ Telegram bloqueia (link já usado) |
-| **Pessoa NÃO cadastrada entra** | ✅ Auto-cadastrada (30 dias) |
+| **Pessoa NêO cadastrada entra** | ✅ Auto-cadastrada (30 dias) |
 | **Pessoa já cadastrada entra novamente** | ✅ Marca `no_grupo = true`, atualiza dados |
 
 ---
 
 ## 🎉 VANTAGENS
 
-✅ **Todos os links são únicos** - member_limit = 1 para todos
-✅ **Telegram garante segurança** - Não precisa revogar manualmente
+✅ **Todos os links sêo únicos** - member_limit = 1 para todos
+✅ **Telegram garante segurança** - Nêo precisa revogar manualmente
 ✅ **Mais simples** - Menos código, menos complexidade
-✅ **Vinculação automática** - telegram_user_id vinculado ao entrar
+✅ **Vinculaçêo automática** - telegram_user_id vinculado ao entrar
 ✅ **Rastreamento pelo link** - Sabe exatamente quem usou qual link
 ✅ **Auto-registro** continua funcionando normalmente
 ✅ **Logs unificados** - Tudo no mesmo lugar
@@ -169,7 +169,7 @@ if (
 
 ## 🛠️ ARQUIVOS MODIFICADOS
 
-- ✅ `src/lib/telegram-webhook.ts:104-149` - Adicionada lógica de revogação
+- ✅ `src/lib/telegram-webhook.ts:104-149` - Adicionada lógica de revogaçêo
 - ✅ `src/types/index.ts:33-35` - Adicionados campos de invite_link
 - ✅ `src/services/member-service.ts:163-188` - Salva link gerado
 - ✅ `src/app/api/telegram/invite-link/route.ts:38-46` - Salva link genérico
@@ -181,11 +181,11 @@ if (
 
 ### **Webhook já está configurado?**
 
-Se você já tem o bot rodando e processando mensagens no grupo, **não precisa configurar nada novo**.
+Se você já tem o bot rodando e processando mensagens no grupo, **nêo precisa configurar nada novo**.
 
-O sistema de revogação usa o **mesmo webhook** do auto-registro.
+O sistema de revogaçêo usa o **mesmo webhook** do auto-registro.
 
-### **Caso o bot não esteja rodando:**
+### **Caso o bot nêo esteja rodando:**
 
 Verifique se o bot está sendo inicializado. Procure por algo como:
 
@@ -200,15 +200,15 @@ bot.launch();
 
 ## 🐛 TROUBLESHOOTING
 
-### Link não expira após uso
+### Link nêo expira após uso
 
 - O Telegram garante `member_limit = 1` automaticamente
-- Se conseguir usar 2x, verifique se são links diferentes
+- Se conseguir usar 2x, verifique se sêo links diferentes
 - Veja nos logs qual link foi usado em cada entrada
 
 ### Auto-registro parou de funcionar
 
-- Improvável, a lógica foi ADICIONADA, não substituída
+- Improvável, a lógica foi ADICIONADA, nêo substituída
 - Verifique logs de erro no servidor
 
 ### Erro "Column not found: invite_link"
@@ -217,19 +217,19 @@ bot.launch();
 
 ---
 
-## ✅ CONCLUSÃO
+## ✅ CONCLUSêO
 
 O sistema agora gera **links únicos para todos** (member_limit = 1).
 
 **Benefícios:**
 - ✅ Telegram garante que cada link só pode ser usado 1 vez
-- ✅ Não precisa revogar manualmente
+- ✅ Nêo precisa revogar manualmente
 - ✅ Mais simples e seguro
-- ✅ Vinculação automática de telegram_user_id
+- ✅ Vinculaçêo automática de telegram_user_id
 
 **Para ativar:**
 1. Execute SQL (EXECUTAR_SQL_INVITE_LINK.md)
 2. Certifique-se que o bot está rodando
 3. Teste o fluxo de registro
 
-**Nenhuma configuração adicional necessária!**
+**Nenhuma configuraçêo adicional necessária!**

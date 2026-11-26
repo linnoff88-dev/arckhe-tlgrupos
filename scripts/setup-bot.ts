@@ -5,7 +5,7 @@
 import { bot, isBotAdmin, getGroupInfo } from '../src/lib/telegram';
 
 async function main() {
-  console.log('🤖 Verificando configuração do bot Telegram...\n');
+  console.log('🤖 Verificando configuraçêo do bot Telegram...\n');
 
   try {
     // 1. Obter informações do bot
@@ -41,7 +41,7 @@ async function main() {
         console.log('✅ Bot é administrador do grupo!');
         console.log(`📝 Status: ${adminResult.status}\n`);
       } else {
-        console.log('⚠️  Bot NÃO é administrador do grupo!');
+        console.log('⚠️  Bot NêO é administrador do grupo!');
         console.log(`📝 Status: ${adminResult.status}`);
         console.log(
           '\n💡 O bot precisa ser administrador com as seguintes permissões:'
@@ -56,19 +56,19 @@ async function main() {
 
     // 4. Resumo
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log('📋 RESUMO DA CONFIGURAÇÃO');
+    console.log('📋 RESUMO DA CONFIGURAÇêO');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
     if (adminResult.isAdmin && groupResult.success) {
       console.log('✅ Tudo configurado corretamente!');
       console.log('🚀 Você pode começar a usar o sistema.');
     } else {
-      console.log('⚠️  Há problemas na configuração:');
+      console.log('⚠️  Há problemas na configuraçêo:');
       if (!adminResult.isAdmin) {
         console.log('   - Bot precisa ser admin do grupo');
       }
       if (!groupResult.success) {
-        console.log('   - Grupo não foi encontrado');
+        console.log('   - Grupo nêo foi encontrado');
       }
     }
 

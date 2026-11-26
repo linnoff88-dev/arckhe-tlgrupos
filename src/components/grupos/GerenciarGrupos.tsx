@@ -118,7 +118,7 @@ export default function GerenciarGrupos() {
   }
 
   async function handleDelete(id: string, nome: string) {
-    if (!confirm(`Tem certeza que deseja excluir o grupo "${nome}"?\n\nIsso não afetará os membros no banco de dados.`)) {
+    if (!confirm(`Tem certeza que deseja excluir o grupo "${nome}"?\n\nIsso nêo afetará os membros no banco de dados.`)) {
       return;
     }
 
@@ -142,7 +142,7 @@ export default function GerenciarGrupos() {
 
   return (
     <>
-      {/* Botão Adicionar */}
+      {/* Botêo Adicionar */}
       <div className="mb-6">
         <button
           onClick={() => setShowForm(!showForm)}
@@ -205,14 +205,14 @@ export default function GerenciarGrupos() {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Descrição
+                Descriçêo
               </label>
               <textarea
                 value={formData.descricao}
                 onChange={(e) => setFormData({ ...formData, descricao: e.target.value })}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                 rows={3}
-                placeholder="Descrição opcional do grupo"
+                placeholder="Descriçêo opcional do grupo"
               />
             </div>
 
@@ -239,7 +239,7 @@ export default function GerenciarGrupos() {
                   className="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
                 />
                 <label htmlFor="auto_removal" className="text-sm font-medium text-gray-700">
-                  Auto-Remoção Habilitada
+                  Auto-Remoçêo Habilitada
                 </label>
               </div>
             </div>
@@ -315,11 +315,11 @@ export default function GerenciarGrupos() {
                       </p>
                       {group.descricao && (
                         <p>
-                          <strong>Descrição:</strong> {group.descricao}
+                          <strong>Descriçêo:</strong> {group.descricao}
                         </p>
                       )}
                       <p>
-                        <strong>Auto-Remoção:</strong> {group.auto_removal_enabled ? '✅ Habilitada' : '❌ Desabilitada'}
+                        <strong>Auto-Remoçêo:</strong> {group.auto_removal_enabled ? '✅ Habilitada' : '❌ Desabilitada'}
                       </p>
                       <p className="text-xs text-gray-500">
                         Criado em: {new Date(group.created_at).toLocaleString('pt-BR')}

@@ -1,18 +1,18 @@
 # 🔧 Configurar Múltiplos Grupos Telegram
 
-## 📋 Visão Geral
+## 📋 Visêo Geral
 
 O bot TLGrupos suporta **múltiplos grupos simultaneamente** usando uma única variável de ambiente com IDs separados por vírgula.
 
 ---
 
-## ⚙️ Configuração
+## ⚙️ Configuraçêo
 
 ### 1. Formato da Variável de Ambiente
 
 No arquivo `.env.local`, configure `TELEGRAM_GROUP_ID` com um ou mais IDs separados por vírgula:
 
-#### Um grupo único (configuração tradicional):
+#### Um grupo único (configuraçêo tradicional):
 ```env
 TELEGRAM_GROUP_ID=-1002414487357
 ```
@@ -26,11 +26,11 @@ TELEGRAM_GROUP_ID=-1002414487357,-1002345678901,-1002567890123
 
 - IDs de grupos do Telegram sempre começam com `-100`
 - Formato completo: `-100XXXXXXXXXX` (números negativos)
-- Não adicione espaços antes/depois das vírgulas (espaços são removidos automaticamente)
+- Nêo adicione espaços antes/depois das vírgulas (espaços sêo removidos automaticamente)
 - Exemplos válidos:
   - `-1002414487357`
   - `-1002414487357,-1002345678901`
-  - `-1002414487357, -1002345678901, -1002567890123` (espaços são aceitos)
+  - `-1002414487357, -1002345678901, -1002567890123` (espaços sêo aceitos)
 
 ---
 
@@ -129,19 +129,19 @@ Para cada grupo, teste os comandos:
 O sistema mantém **dados de membros compartilhados** entre todos os grupos:
 
 - **Um membro pode estar em múltiplos grupos**
-- **Status e data de vencimento são únicos** (compartilhados entre grupos)
+- **Status e data de vencimento sêo únicos** (compartilhados entre grupos)
 - **Se vencido em um grupo, é removido de TODOS os grupos**
 
 ### Exemplo de Fluxo
 
-1. João se cadastra no "Grupo VIP Premium" (ID: -1002414487357)
-2. João recebe 30 dias de acesso
-3. João também é adicionado ao "Grupo Parceiros" (ID: -1002567890123)
-4. O sistema identifica que é o mesmo João (pelo telegram_user_id)
+1. Joêo se cadastra no "Grupo VIP Premium" (ID: -1002414487357)
+2. Joêo recebe 30 dias de acesso
+3. Joêo também é adicionado ao "Grupo Parceiros" (ID: -1002567890123)
+4. O sistema identifica que é o mesmo Joêo (pelo telegram_user_id)
 5. Mantém o mesmo vencimento de 30 dias
-6. Quando João vencer, será removido de AMBOS os grupos automaticamente
+6. Quando Joêo vencer, será removido de AMBOS os grupos automaticamente
 
-### Detecção de Eventos
+### Detecçêo de Eventos
 
 O bot detecta eventos em **TODOS os grupos configurados**:
 
@@ -165,7 +165,7 @@ Bot Telegram iniciado com sucesso!
 Quando eventos ocorrem:
 
 ```bash
-[Webhook] Novo membro em -1002414487357: João Silva
+[Webhook] Novo membro em -1002414487357: Joêo Silva
 [Webhook] Comando /status de Maria (987654321) no grupo -1002345678901
 [Webhook] Membro saiu de -1002567890123: Pedro
 ```
@@ -174,7 +174,7 @@ Quando eventos ocorrem:
 
 ## 🔧 Detalhes Técnicos
 
-### Implementação
+### Implementaçêo
 
 Os arquivos modificados para suportar múltiplos grupos:
 
@@ -183,12 +183,12 @@ Os arquivos modificados para suportar múltiplos grupos:
    - Constante `GROUP_ID` (primeiro ID, para compatibilidade)
 
 2. `/src/lib/telegram-webhook.ts`:
-   - Verificação `if (!GROUP_IDS.includes(chatId))` em 3 handlers:
+   - Verificaçêo `if (!GROUP_IDS.includes(chatId))` em 3 handlers:
      - Handler de novos membros (new_chat_members)
      - Handler de saída de membros (left_chat_member)
      - Handler de mensagens (message)
 
-### Código de Verificação
+### Código de Verificaçêo
 
 ```typescript
 // Parseia a variável de ambiente
@@ -208,65 +208,65 @@ if (!GROUP_IDS.includes(chatId)) return;
 
 ### 1. Privacy Mode
 
-Se o bot não recebe mensagens de texto (apenas comandos com `/`):
+Se o bot nêo recebe mensagens de texto (apenas comandos com `/`):
 
 1. Abra o @BotFather
 2. Digite `/mybots`
 3. Selecione seu bot
 4. Vá em **Bot Settings** → **Group Privacy**
 5. Escolha **Turn OFF**
-6. Confirme a alteração
+6. Confirme a alteraçêo
 
 ### 2. Permissões de Administrador
 
 O bot **DEVE ser administrador** em TODOS os grupos. Sem permissões de admin:
-- ❌ Não pode gerar links de convite
-- ❌ Não pode remover membros vencidos
-- ❌ Não pode detectar eventos corretamente
+- ❌ Nêo pode gerar links de convite
+- ❌ Nêo pode remover membros vencidos
+- ❌ Nêo pode detectar eventos corretamente
 
 ### 3. Limite de Grupos
 
-Não há limite técnico no código, mas considere:
+Nêo há limite técnico no código, mas considere:
 - Cada grupo adiciona carga de processamento
 - Mantenha um número gerenciável (recomendado: até 10 grupos)
 - Para mais de 10 grupos, considere usar múltiplos bots
 
-### 4. Sincronização de Status
+### 4. Sincronizaçêo de Status
 
 - Status do membro é **global** (compartilhado entre grupos)
 - Data de vencimento é **global**
-- Flags de notificação são **globais**
+- Flags de notificaçêo sêo **globais**
 - Se renovado em um grupo, renova em todos
 
 ---
 
 ## 🚨 Problemas Comuns
 
-### Bot não responde em um dos grupos
+### Bot nêo responde em um dos grupos
 
-**Causa:** Bot não é administrador naquele grupo
-**Solução:** Promova o bot a administrador com permissões corretas
+**Causa:** Bot nêo é administrador naquele grupo
+**Soluçêo:** Promova o bot a administrador com permissões corretas
 
-### Mensagem "Grupo não monitorado"
+### Mensagem "Grupo nêo monitorado"
 
-**Causa:** ID do grupo não está em TELEGRAM_GROUP_ID
-**Solução:**
+**Causa:** ID do grupo nêo está em TELEGRAM_GROUP_ID
+**Soluçêo:**
 1. Verifique o ID do grupo com @getidsbot
 2. Adicione o ID à variável de ambiente
 3. Reinicie o bot
 
-### Bot funciona em um grupo mas não em outro
+### Bot funciona em um grupo mas nêo em outro
 
 **Causa:** Privacy Mode pode estar interferindo
-**Solução:** Desabilite Privacy Mode no @BotFather
+**Soluçêo:** Desabilite Privacy Mode no @BotFather
 
 ### Erro ao parsear IDs
 
 **Causa:** Formato incorreto na variável de ambiente
-**Solução:**
+**Soluçêo:**
 - Use apenas números negativos
 - Separe com vírgula
-- Não use aspas ou caracteres especiais
+- Nêo use aspas ou caracteres especiais
 - Formato correto: `-1002414487357,-1002345678901`
 
 ---
@@ -327,7 +327,7 @@ npm run start:bot
 - [COMO_ADICIONAR_BOT_EM_GRUPOS.md](./COMO_ADICIONAR_BOT_EM_GRUPOS.md) - Como adicionar bot e obter IDs
 - [COMO_USAR_O_BOT.md](./COMO_USAR_O_BOT.md) - Comandos disponíveis
 - [AUTO_REGISTRO_TELEGRAM_COMPLETO.md](./AUTO_REGISTRO_TELEGRAM_COMPLETO.md) - Sistema de auto-registro
-- [REATIVACAO_AUTOMATICA.md](./REATIVACAO_AUTOMATICA.md) - Reativação de membros removidos
+- [REATIVACAO_AUTOMATICA.md](./REATIVACAO_AUTOMATICA.md) - Reativaçêo de membros removidos
 
 ---
 

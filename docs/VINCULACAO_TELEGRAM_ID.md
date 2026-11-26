@@ -1,8 +1,8 @@
-# 🔗 VINCULAÇÃO AUTOMÁTICA DE TELEGRAM_USER_ID
+# 🔗 VINCULAÇêO AUTOMÁTICA DE TELEGRAM_USER_ID
 
 ## 🎯 PROBLEMA RESOLVIDO
 
-Quando alguém se cadastra no sistema, pode não ter o `telegram_user_id` (ID numérico do Telegram).
+Quando alguém se cadastra no sistema, pode nêo ter o `telegram_user_id` (ID numérico do Telegram).
 
 Agora o sistema **vincula automaticamente** quando a pessoa entra no grupo!
 
@@ -14,7 +14,7 @@ Agora o sistema **vincula automaticamente** quando a pessoa entra no grupo!
 
 ```
 Pessoa preenche formulário:
-  ✅ Nome: "João Silva"
+  ✅ Nome: "Joêo Silva"
   ✅ Email: "joao@email.com"
   ❌ Telegram Username: (vazio)
 
@@ -26,20 +26,20 @@ Sistema salva:
 Pessoa clica no link e entra no grupo
   ↓
 Webhook detecta:
-  { id: 123456789, username: "joaosilva", first_name: "João" }
+  { id: 123456789, username: "joaosilva", first_name: "Joêo" }
   invite_link: "https://t.me/+ABC123"
   ↓
 Sistema BUSCA por invite_link = "https://t.me/+ABC123"
   ↓
-✅ ENCONTRA o registro de João Silva
+✅ ENCONTRA o registro de Joêo Silva
   ↓
 ✅ ATUALIZA:
   telegram_user_id: 123456789 ← VINCULADO!
   telegram_username: "joaosilva"
-  telegram_first_name: "João"
+  telegram_first_name: "Joêo"
   no_grupo: true
   ↓
-✅ REVOGA link genérico (não pode ser usado de novo)
+✅ REVOGA link genérico (nêo pode ser usado de novo)
 ```
 
 ---
@@ -52,7 +52,7 @@ Pessoa preenche formulário:
   ✅ Telegram Username: "@maria_s"
 
 Sistema salva:
-  telegram_user_id: NULL (não sabemos o ID numérico ainda)
+  telegram_user_id: NULL (nêo sabemos o ID numérico ainda)
   telegram_username: "maria_s"
 
 Pessoa entra no grupo
@@ -61,7 +61,7 @@ Webhook detecta:
   { id: 987654321, username: "maria_s", first_name: "Maria" }
   ↓
 Sistema BUSCA:
-  1. Por telegram_user_id = 987654321 → ❌ Não encontra
+  1. Por telegram_user_id = 987654321 → ❌ Nêo encontra
   2. Por telegram_username = "maria_s" → ✅ ENCONTRA!
   ↓
 ✅ ATUALIZA:
@@ -78,20 +78,20 @@ Sistema BUSCA:
 ```
 Cadastro original:
   telegram_username: "joao123"
-  telegram_first_name: "João"
+  telegram_first_name: "Joêo"
 
 Pessoa muda no Telegram:
   Username: joao123 → joaosilva_oficial
-  Nome: João → João Silva
+  Nome: Joêo → Joêo Silva
 
 Pessoa entra no grupo
   ↓
 Webhook detecta mudanças:
-  { username: "joaosilva_oficial", first_name: "João Silva" }
+  { username: "joaosilva_oficial", first_name: "Joêo Silva" }
   ↓
 ✅ ATUALIZA dados automaticamente:
   telegram_username: "joaosilva_oficial" ← ATUALIZADO!
-  telegram_first_name: "João Silva" ← ATUALIZADO!
+  telegram_first_name: "Joêo Silva" ← ATUALIZADO!
 ```
 
 ---
@@ -163,9 +163,9 @@ if (existing) {
 
 ## ✅ VANTAGENS
 
-| Benefício | Descrição |
+| Benefício | Descriçêo |
 |-----------|-----------|
-| **Vinculação automática** | Não precisa informar telegram_user_id manualmente |
+| **Vinculaçêo automática** | Nêo precisa informar telegram_user_id manualmente |
 | **Dados sempre atualizados** | Pega mudanças de nome/username automaticamente |
 | **Múltiplos métodos** | 3 formas de encontrar o registro |
 | **Seguro** | Vincula apenas quando pessoa usa o link específico |
@@ -178,14 +178,14 @@ if (existing) {
 Quando alguém entra, você verá nos logs:
 
 ```bash
-[Webhook] Novo membro entrou: João (123456789)
+[Webhook] Novo membro entrou: Joêo (123456789)
 [Webhook] Link usado: https://t.me/+ABC123XYZ
-[Webhook] Não encontrado por ID, buscando por username: @joaosilva
-[Webhook] Não encontrado, buscando por invite_link: https://t.me/+ABC123XYZ
+[Webhook] Nêo encontrado por ID, buscando por username: @joaosilva
+[Webhook] Nêo encontrado, buscando por invite_link: https://t.me/+ABC123XYZ
 [Webhook] Encontrado pelo link! Vinculando telegram_user_id
-[Webhook] Membro João atualizado: no_grupo=true, telegram_user_id=123456789
-[Webhook] Revogando link genérico para João Silva...
-[Webhook] ✅ Link genérico revogado para João Silva
+[Webhook] Membro Joêo atualizado: no_grupo=true, telegram_user_id=123456789
+[Webhook] Revogando link genérico para Joêo Silva...
+[Webhook] ✅ Link genérico revogado para Joêo Silva
 ```
 
 ---
@@ -249,13 +249,13 @@ if (existing) {
 4. Complete cadastro e copie o link
 5. Verifique no banco ANTES de entrar:
 
-   SELECT telegram_user_id, telegram_username FROM members WHERE nome = 'João Silva';
+   SELECT telegram_user_id, telegram_username FROM members WHERE nome = 'Joêo Silva';
    # Resultado: NULL, NULL
 
 6. Entre no grupo usando o link
 7. Verifique no banco DEPOIS de entrar:
 
-   SELECT telegram_user_id, telegram_username FROM members WHERE nome = 'João Silva';
+   SELECT telegram_user_id, telegram_username FROM members WHERE nome = 'Joêo Silva';
    # Resultado: 123456789, "joaosilva"
 
 8. ✅ SUCESSO: telegram_user_id foi vinculado!
@@ -283,7 +283,7 @@ if (existing) {
 
 ## ⚠️ IMPORTANTE
 
-### **Limitação: Múltiplos cadastros com mesmo username**
+### **Limitaçêo: Múltiplos cadastros com mesmo username**
 
 Se houver 2+ registros com o mesmo `telegram_username`:
 
@@ -296,7 +296,7 @@ id | telegram_username | telegram_user_id
 
 O sistema pegará o **primeiro encontrado**. Para evitar:
 
-1. ✅ Use validação única de username no cadastro
+1. ✅ Use validaçêo única de username no cadastro
 2. ✅ Revogue links genéricos após uso (já implementado)
 3. ✅ Incentive pessoas a informar username no cadastro
 
@@ -304,11 +304,11 @@ O sistema pegará o **primeiro encontrado**. Para evitar:
 
 - ✅ Link genérico é revogado após primeiro uso
 - ✅ Apenas quem tem o link específico consegue vincular
-- ✅ Todos os eventos são logados
+- ✅ Todos os eventos sêo logados
 
 ---
 
-## ✅ CONCLUSÃO
+## ✅ CONCLUSêO
 
 O sistema agora **vincula automaticamente** o `telegram_user_id` quando a pessoa entra no grupo, usando:
 
@@ -318,4 +318,4 @@ O sistema agora **vincula automaticamente** o `telegram_user_id` quando a pessoa
 4. 🔄 Atualiza dados sempre que pessoa entra
 5. 🔒 Revoga link genérico após uso
 
-**Nenhuma ação manual necessária!**
+**Nenhuma açêo manual necessária!**

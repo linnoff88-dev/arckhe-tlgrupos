@@ -12,7 +12,7 @@ echo "================================================"
 echo ""
 
 if [ -z "$CRON_SECRET" ]; then
-  echo "❌ ERRO: CRON_SECRET não encontrado no .env.local"
+  echo "❌ ERRO: CRON_SECRET nêo encontrado no .env.local"
   echo "   Adicione: CRON_SECRET=sua_chave_secreta"
   exit 1
 fi
@@ -20,7 +20,7 @@ fi
 echo "🔐 Usando CRON_SECRET: ${CRON_SECRET:0:10}..."
 echo ""
 
-# Função para testar endpoint
+# Funçêo para testar endpoint
 test_endpoint() {
   local name=$1
   local endpoint=$2

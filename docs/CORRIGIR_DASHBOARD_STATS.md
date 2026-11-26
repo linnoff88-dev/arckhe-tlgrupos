@@ -2,15 +2,15 @@
 
 ## Problema Identificado
 
-✅ **Encontrei os 2 membros!** Eles estão na tabela `members`:
+✅ **Encontrei os 2 membros!** Eles estêo na tabela `members`:
 1. **Pintinhos** (Telegram ID: 7852460115)
 2. **INEMA** (Telegram ID: 7388953786, @INEMAtds)
 
-Ambos estão ativos e com vencimento em 30 dias (21/12/2025).
+Ambos estêo ativos e com vencimento em 30 dias (21/12/2025).
 
-❌ **O problema**: A view `stats` do banco de dados não está retornando os dados corretamente para a API. Ela precisa ser recriada no Supabase.
+❌ **O problema**: A view `stats` do banco de dados nêo está retornando os dados corretamente para a API. Ela precisa ser recriada no Supabase.
 
-## Solução - Execute este SQL no Supabase
+## Soluçêo - Execute este SQL no Supabase
 
 ### Passo 1: Acesse o Supabase SQL Editor
 
@@ -19,7 +19,7 @@ Ambos estão ativos e com vencimento em 30 dias (21/12/2025).
 3. No menu lateral, clique em **SQL Editor**
 4. Clique em **New Query**
 
-### Passo 2: Execute o Script de Atualização
+### Passo 2: Execute o Script de Atualizaçêo
 
 Copie e cole o conteúdo do arquivo `sql/ATUALIZAR_STATS_VIEW.sql` no editor SQL:
 
@@ -38,11 +38,11 @@ SELECT
   (SELECT COUNT(*) FROM members WHERE status = 'erro_remocao') AS erro_remocao,
   (SELECT COUNT(*) FROM members WHERE status = 'pausado') AS total_pausados,
 
-  -- Ativos que estão no grupo (tem telegram_user_id)
+  -- Ativos que estêo no grupo (tem telegram_user_id)
   (SELECT COUNT(*) FROM members
    WHERE status = 'ativo' AND telegram_user_id IS NOT NULL) AS ativos_no_grupo,
 
-  -- Ativos que NÃO estão no grupo (sem telegram_user_id)
+  -- Ativos que NêO estêo no grupo (sem telegram_user_id)
   (SELECT COUNT(*) FROM members
    WHERE status = 'ativo' AND telegram_user_id IS NULL) AS ativos_sem_grupo,
 
@@ -93,9 +93,9 @@ Atualizei a view `stats` para incluir campos adicionais que estavam faltando:
 - `ativos_sem_telegram` - Membros ativos sem Telegram ID vinculado
 - `sem_telegram_user_id` - Campo adicional para compatibilidade
 
-Também ajustei as queries de data para usar `CURRENT_TIMESTAMP` em vez de `CURRENT_DATE`, garantindo maior precisão nas comparações de vencimento.
+Também ajustei as queries de data para usar `CURRENT_TIMESTAMP` em vez de `CURRENT_DATE`, garantindo maior precisêo nas comparações de vencimento.
 
-## Se Ainda Não Funcionar
+## Se Ainda Nêo Funcionar
 
 Se após executar o SQL as estatísticas ainda mostrarem 0:
 
@@ -110,7 +110,7 @@ Se após executar o SQL as estatísticas ainda mostrarem 0:
    ```sql
    SELECT * FROM members LIMIT 5;
    ```
-   Se der erro de permissão, precisamos ajustar as policies do Supabase.
+   Se der erro de permissêo, precisamos ajustar as policies do Supabase.
 
 3. **Reinicie o servidor Next.js**:
    ```bash
@@ -137,5 +137,5 @@ Após executar o SQL, o dashboard deve mostrar:
 
 ---
 
-**Última atualização:** 21/11/2025
-**Status:** ✅ Solução pronta para execução
+**Última atualizaçêo:** 21/11/2025
+**Status:** ✅ Soluçêo pronta para execuçêo

@@ -14,7 +14,7 @@ export default function AutoRemovalPage() {
   const [groups, setGroups] = useState<any[]>([]);
   const [loadingGroups, setLoadingGroups] = useState(true);
 
-  // Novos estados para membros não cadastrados
+  // Novos estados para membros nêo cadastrados
   const [loadingUnregistered, setLoadingUnregistered] = useState(false);
   const [executingUnregistered, setExecutingUnregistered] = useState(false);
   const [resultUnregistered, setResultUnregistered] = useState<any>(null);
@@ -100,14 +100,14 @@ export default function AutoRemovalPage() {
         setUnregisteredMembers(data.data || []);
       }
     } catch (error) {
-      console.error('Erro ao buscar membros não cadastrados:', error);
+      console.error('Erro ao buscar membros nêo cadastrados:', error);
     } finally {
       setLoadingUnregistered(false);
     }
   }
 
   async function executeUnregisteredRemoval() {
-    if (!confirm('Tem certeza que deseja remover todos os membros não cadastrados do grupo?')) {
+    if (!confirm('Tem certeza que deseja remover todos os membros nêo cadastrados do grupo?')) {
       return;
     }
 
@@ -144,9 +144,9 @@ export default function AutoRemovalPage() {
             <div className="flex items-center gap-3">
               <Trash2 className="w-8 h-8 text-red-600" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Auto-Exclusão por Vencimento</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Auto-Exclusêo por Vencimento</h1>
                 <p className="text-sm text-gray-500 mt-1">
-                  Gerenciar remoção automática de membros vencidos
+                  Gerenciar remoçêo automática de membros vencidos
                 </p>
               </div>
             </div>
@@ -161,11 +161,11 @@ export default function AutoRemovalPage() {
       </header>
 
       <main className="px-8 py-8">
-        {/* Configuração de Horário Global */}
+        {/* Configuraçêo de Horário Global */}
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
           <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
             <Clock className="w-6 h-6 text-blue-600" />
-            Horário de Auto-Remoção (Todos os Grupos)
+            Horário de Auto-Remoçêo (Todos os Grupos)
           </h2>
           <p className="text-sm text-gray-600 mb-6">
             Configure o horário diário em que o sistema removerá automaticamente os membros vencidos de todos os grupos.
@@ -215,7 +215,7 @@ export default function AutoRemovalPage() {
             <div className="p-6 border-b border-gray-200">
               <h2 className="text-xl font-bold text-gray-900">Grupos Ativos</h2>
               <p className="text-sm text-gray-500 mt-1">
-                A auto-remoção será executada em todos estes grupos no horário configurado acima
+                A auto-remoçêo será executada em todos estes grupos no horário configurado acima
               </p>
             </div>
 
@@ -265,13 +265,13 @@ export default function AutoRemovalPage() {
             <p className="text-4xl font-bold text-red-600">
               {loading ? '...' : expiredMembers.length}
             </p>
-            <p className="text-sm text-red-700 mt-2">Aguardando remoção</p>
+            <p className="text-sm text-red-700 mt-2">Aguardando remoçêo</p>
           </div>
 
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
             <div className="flex items-center gap-3 mb-2">
               <Clock className="w-6 h-6 text-blue-600" />
-              <h3 className="text-sm font-medium text-blue-900">Próxima Execução</h3>
+              <h3 className="text-sm font-medium text-blue-900">Próxima Execuçêo</h3>
             </div>
             <p className="text-4xl font-bold text-blue-600">
               {schedule.hour}:{schedule.minute}
@@ -297,7 +297,7 @@ export default function AutoRemovalPage() {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <h2 className="text-xl font-bold text-gray-900 mb-2">Executar Remoção Agora</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-2">Executar Remoçêo Agora</h2>
               <p className="text-sm text-gray-600">
                 Remove imediatamente todos os membros com data de vencimento expirada.
               </p>
@@ -333,7 +333,7 @@ export default function AutoRemovalPage() {
           {expiredMembers.length > 0 && (
             <div className="mt-4">
               <h3 className="font-semibold text-gray-900 mb-3">
-                Membros que serão removidos:
+                Membros que serêo removidos:
               </h3>
               <div className="bg-gray-50 rounded-lg p-4 max-h-60 overflow-y-auto">
                 <div className="space-y-2">
@@ -380,7 +380,7 @@ export default function AutoRemovalPage() {
                 result.success ? 'text-green-900' : 'text-red-900'
               }`}
             >
-              {result.success ? '✅ Remoção Concluída' : '❌ Erro na Remoção'}
+              {result.success ? '✅ Remoçêo Concluída' : '❌ Erro na Remoçêo'}
             </h3>
 
             {result.success && result.data && (
@@ -415,11 +415,11 @@ export default function AutoRemovalPage() {
             <UserX className="w-6 h-6 text-yellow-600 flex-shrink-0 mt-1" />
             <div>
               <h2 className="text-xl font-bold text-gray-900 mb-2">
-                Remover Não Cadastrados (Limitação da API)
+                Remover Nêo Cadastrados (Limitaçêo da API)
               </h2>
               <div className="space-y-3 text-sm text-gray-700">
                 <p>
-                  <strong>⚠️ Funcionalidade indisponível:</strong> A API do Telegram Bot não permite listar todos os membros de um grupo regular por questões de privacidade.
+                  <strong>⚠️ Funcionalidade indisponível:</strong> A API do Telegram Bot nêo permite listar todos os membros de um grupo regular por questões de privacidade.
                 </p>
                 <p>
                   A API só permite:
@@ -432,9 +432,9 @@ export default function AutoRemovalPage() {
                 <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="font-semibold text-blue-900 mb-2">💡 Alternativas disponíveis:</p>
                   <ul className="list-disc list-inside ml-4 space-y-1 text-blue-800">
-                    <li><strong>Auto-Exclusão por Vencimento</strong> (acima) - Remove automaticamente membros com cadastro vencido</li>
-                    <li><strong>Bot de Monitoramento</strong> - Implemente um bot que verifica novos membros ao entrarem e remove se não estiverem cadastrados</li>
-                    <li><strong>Telegram User API</strong> - Requer autenticação com conta de usuário real (não bot) para acessar lista completa</li>
+                    <li><strong>Auto-Exclusêo por Vencimento</strong> (acima) - Remove automaticamente membros com cadastro vencido</li>
+                    <li><strong>Bot de Monitoramento</strong> - Implemente um bot que verifica novos membros ao entrarem e remove se nêo estiverem cadastrados</li>
+                    <li><strong>Telegram User API</strong> - Requer autenticaçêo com conta de usuário real (nêo bot) para acessar lista completa</li>
                   </ul>
                 </div>
               </div>
@@ -451,7 +451,7 @@ export default function AutoRemovalPage() {
                 1
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Verificação Diária</h3>
+                <h3 className="font-semibold text-gray-900 mb-1">Verificaçêo Diária</h3>
                 <p className="text-sm text-gray-600">
                   O sistema verifica diariamente (no horário configurado) quais membros têm data
                   de vencimento expirada.
@@ -464,7 +464,7 @@ export default function AutoRemovalPage() {
                 2
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Remoção do Telegram</h3>
+                <h3 className="font-semibold text-gray-900 mb-1">Remoçêo do Telegram</h3>
                 <p className="text-sm text-gray-600">
                   Cada membro vencido é removido automaticamente do grupo Telegram usando a API do
                   bot.
@@ -477,9 +477,9 @@ export default function AutoRemovalPage() {
                 3
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Atualização do Status</h3>
+                <h3 className="font-semibold text-gray-900 mb-1">Atualizaçêo do Status</h3>
                 <p className="text-sm text-gray-600">
-                  O status do membro é alterado para "vencido" no banco de dados e um log da ação
+                  O status do membro é alterado para "vencido" no banco de dados e um log da açêo
                   é registrado.
                 </p>
               </div>
@@ -490,9 +490,9 @@ export default function AutoRemovalPage() {
                 ✓
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 mb-1">Execução Manual</h3>
+                <h3 className="font-semibold text-gray-900 mb-1">Execuçêo Manual</h3>
                 <p className="text-sm text-gray-600">
-                  Você pode executar a remoção manualmente a qualquer momento usando o botão
+                  Você pode executar a remoçêo manualmente a qualquer momento usando o botêo
                   "Executar Agora" acima.
                 </p>
               </div>
@@ -503,12 +503,12 @@ export default function AutoRemovalPage() {
         {/* Cron Configuration Guide */}
         <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
           <h3 className="font-bold text-yellow-900 mb-3">
-            ⚙️ Configurar Execução Automática
+            ⚙️ Configurar Execuçêo Automática
           </h3>
 
           <div className="space-y-4 text-sm text-yellow-800">
             <div>
-              <p className="font-semibold mb-2">Opção 1: Crontab (Linux/Mac)</p>
+              <p className="font-semibold mb-2">Opçêo 1: Crontab (Linux/Mac)</p>
               <pre className="bg-white border border-yellow-300 rounded p-3 text-xs overflow-x-auto">
                 {`# Editar crontab
 crontab -e
@@ -519,7 +519,7 @@ crontab -e
             </div>
 
             <div>
-              <p className="font-semibold mb-2">Opção 2: Vercel Cron (Produção)</p>
+              <p className="font-semibold mb-2">Opçêo 2: Vercel Cron (Produçêo)</p>
               <p>
                 Já configurado no arquivo <code className="bg-white px-2 py-1 rounded">vercel.json</code>.
                 Quando fizer deploy na Vercel, funcionará automaticamente à meia-noite.
@@ -527,7 +527,7 @@ crontab -e
             </div>
 
             <div>
-              <p className="font-semibold mb-2">Opção 3: Manual via Script</p>
+              <p className="font-semibold mb-2">Opçêo 3: Manual via Script</p>
               <pre className="bg-white border border-yellow-300 rounded p-3 text-xs">
                 npm run cron:check-expired
               </pre>

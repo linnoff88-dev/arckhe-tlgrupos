@@ -146,7 +146,7 @@ export default function ConvitesGrupos() {
 
   return (
     <>
-      {/* Botão de atualizar */}
+      {/* Botêo de atualizar */}
       <div className="mb-6">
         <button
           onClick={buscarConvites}
@@ -271,7 +271,7 @@ export default function ConvitesGrupos() {
           <li><strong>Telegram ✓</strong>: Mensagem enviada com sucesso via Telegram</li>
           <li><strong>Email ✓</strong>: Email enviado com sucesso (fallback quando Telegram falha)</li>
           <li><strong>Usado</strong>: Membro já entrou no grupo usando este convite</li>
-          <li><strong>Expirado</strong>: Data de expiração passou e convite não é mais válido</li>
+          <li><strong>Expirado</strong>: Data de expiraçêo passou e convite nêo é mais válido</li>
           <li>Você pode copiar o link de qualquer convite ativo e enviá-lo manualmente</li>
         </ul>
       </div>

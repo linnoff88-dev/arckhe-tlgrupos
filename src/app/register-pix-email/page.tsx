@@ -29,7 +29,7 @@ export default function RegisterPixEmailPage() {
     plan_id: '',
   });
 
-  // Buscar planos disponíveis e configuração PIX
+  // Buscar planos disponíveis e configuraçêo PIX
   useEffect(() => {
     async function fetchData() {
       try {
@@ -40,7 +40,7 @@ export default function RegisterPixEmailPage() {
           setPlans(plansData.data);
         }
 
-        // Buscar configuração PIX
+        // Buscar configuraçêo PIX
         const configRes = await fetch('/api/forma-pagamentos?tipo=pix&ativo=true');
         const configData = await configRes.json();
         if (configData.success && configData.data.length > 0) {
@@ -197,7 +197,7 @@ export default function RegisterPixEmailPage() {
       const paymentId = createPaymentData.payment?.id || createPaymentData.data?.id;
 
       if (!paymentId) {
-        throw new Error('ID do pagamento não retornado');
+        throw new Error('ID do pagamento nêo retornado');
       }
 
       setCadastroId(paymentId); // Usar payment_id como referência
@@ -461,7 +461,7 @@ export default function RegisterPixEmailPage() {
               </h2>
 
               <p className="text-gray-600 mb-8">
-                Seu pagamento foi registrado. Agora envie o comprovante por email para aprovação.
+                Seu pagamento foi registrado. Agora envie o comprovante por email para aprovaçêo.
               </p>
 
               <div className="bg-green-50 border-2 border-green-300 rounded-lg p-6 mb-6">
@@ -471,7 +471,7 @@ export default function RegisterPixEmailPage() {
                 </div>
                 <p className="text-sm text-green-800 text-center">
                   ✓ Seus dados foram salvos<br/>
-                  ✓ Pagamento criado e aguardando aprovação<br/>
+                  ✓ Pagamento criado e aguardando aprovaçêo<br/>
                   ✓ Código de referência: <strong className="font-mono text-lg">{cadastroId.slice(0, 8).toUpperCase()}</strong>
                 </p>
               </div>
@@ -487,7 +487,7 @@ export default function RegisterPixEmailPage() {
                   <li>3. No assunto, coloque seu código: <strong className="font-mono">{cadastroId.slice(0, 8).toUpperCase()}</strong></li>
                   <li>4. Envie do email cadastrado: <strong>{formData.email}</strong></li>
                   <li>5. Nossa equipe validará em até 24 horas</li>
-                  <li>6. Após aprovação, você receberá o link de acesso por email automaticamente</li>
+                  <li>6. Após aprovaçêo, você receberá o link de acesso por email automaticamente</li>
                 </ol>
               </div>
 
@@ -497,7 +497,7 @@ export default function RegisterPixEmailPage() {
                 </p>
                 <p className="font-bold text-blue-900 text-lg">{formData.email}</p>
                 <p className="text-xs text-blue-700 mt-3">
-                  ⏱️ Aguarde a validação do comprovante (até 24 horas)
+                  ⏱️ Aguarde a validaçêo do comprovante (até 24 horas)
                 </p>
               </div>
 

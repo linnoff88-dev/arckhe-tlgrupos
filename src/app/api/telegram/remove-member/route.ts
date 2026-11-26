@@ -22,14 +22,14 @@ export async function POST(req: NextRequest) {
 
     if (memberError || !member) {
       return NextResponse.json(
-        { success: false, error: 'Membro não encontrado' },
+        { success: false, error: 'Membro nêo encontrado' },
         { status: 404 }
       );
     }
 
     if (!member.telegram_user_id) {
       return NextResponse.json(
-        { success: false, error: 'Membro não possui Telegram User ID' },
+        { success: false, error: 'Membro nêo possui Telegram User ID' },
         { status: 400 }
       );
     }
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
 
       if (groupError || !group) {
         return NextResponse.json(
-          { success: false, error: 'Grupo não encontrado' },
+          { success: false, error: 'Grupo nêo encontrado' },
           { status: 404 }
         );
       }
@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
           body: JSON.stringify({
             chat_id: group.group_id,
             user_id: member.telegram_user_id,
-            revoke_messages: false, // Não apagar mensagens
+            revoke_messages: false, // Nêo apagar mensagens
           }),
         }
       );
@@ -102,7 +102,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Se não foi fornecido group_id, remover de todos os grupos
+    // Se nêo foi fornecido group_id, remover de todos os grupos
     const { data: groups, error: groupsError } = await supabase
       .from('telegram_groups')
       .select('id, group_id, title')

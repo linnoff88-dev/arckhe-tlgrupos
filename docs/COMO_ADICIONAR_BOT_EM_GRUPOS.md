@@ -53,10 +53,10 @@ Para cadastrar o grupo no sistema, você precisa do ID numérico do grupo:
 3. Preencha os campos:
    - **Nome do Grupo**: Um nome amigável (ex: "Grupo VIP Premium")
    - **ID do Grupo Telegram**: Cole o ID que você copiou (ex: `-1002414487357`)
-   - **Descrição**: Informação opcional sobre o grupo
+   - **Descriçêo**: Informaçêo opcional sobre o grupo
    - **Grupo Ativo**: Marque para ativar o grupo
-   - **Auto-Remoção Habilitada**: Marque se quiser remoção automática de vencidos
-   - **Horário de Auto-Remoção**: Defina quando executar a remoção (padrão: 00:00)
+   - **Auto-Remoçêo Habilitada**: Marque se quiser remoçêo automática de vencidos
+   - **Horário de Auto-Remoçêo**: Defina quando executar a remoçêo (padrêo: 00:00)
 4. Clique em **"Criar Grupo"**
 
 ---
@@ -75,11 +75,11 @@ Vá ao grupo Telegram e teste os comandos:
 ### Exemplo de teste:
 1. No grupo, digite: `/status`
 2. O bot deve responder com suas informações
-3. Se não responder, verifique se o bot é administrador
+3. Se nêo responder, verifique se o bot é administrador
 
 ---
 
-## ✅ Checklist de Verificação
+## ✅ Checklist de Verificaçêo
 
 Antes de considerar o grupo configurado, verifique:
 
@@ -95,25 +95,25 @@ Antes de considerar o grupo configurado, verifique:
 
 ## 🚨 Problemas Comuns
 
-### Bot não responde aos comandos
-**Causa:** Bot não é administrador
-**Solução:** Promova o bot a administrador com as permissões corretas
+### Bot nêo responde aos comandos
+**Causa:** Bot nêo é administrador
+**Soluçêo:** Promova o bot a administrador com as permissões corretas
 
 ### Erro ao gerar convite
-**Causa:** Bot não tem permissão de "Gerenciar convites"
-**Solução:** Edite as permissões do bot e marque "Gerenciar convites"
+**Causa:** Bot nêo tem permissêo de "Gerenciar convites"
+**Soluçêo:** Edite as permissões do bot e marque "Gerenciar convites"
 
 ### Erro ao remover membros
-**Causa:** Bot não tem permissão de "Banir usuários"
-**Solução:** Edite as permissões do bot e marque "Banir usuários"
+**Causa:** Bot nêo tem permissêo de "Banir usuários"
+**Soluçêo:** Edite as permissões do bot e marque "Banir usuários"
 
-### Bot não detecta novos membros
+### Bot nêo detecta novos membros
 **Causa:** Grupo privado sem bot configurado para receber eventos
-**Solução:** Certifique-se que o bot está rodando (verifique logs)
+**Soluçêo:** Certifique-se que o bot está rodando (verifique logs)
 
-### ID do grupo não funciona
+### ID do grupo nêo funciona
 **Causa:** ID copiado incorretamente (faltou o `-` ou parte do número)
-**Solução:** Copie novamente o ID completo, incluindo o sinal de menos
+**Soluçêo:** Copie novamente o ID completo, incluindo o sinal de menos
 
 ---
 
@@ -129,10 +129,10 @@ Para verificar se o bot está funcionando:
 2. Procure por mensagens como:
    ```
    [Bot] Iniciado e escutando comandos em múltiplos grupos
-   [Comando] /status de João (123456789) no grupo -1002414487357
+   [Comando] /status de Joêo (123456789) no grupo -1002414487357
    ```
 
-3. Se ver erros de permissão, verifique as permissões de administrador
+3. Se ver erros de permissêo, verifique as permissões de administrador
 
 ---
 
@@ -141,8 +141,8 @@ Para verificar se o bot está funcionando:
 O sistema suporta **múltiplos grupos simultaneamente**!
 
 - Cada grupo pode ter configurações independentes
-- Auto-remoção pode ser habilitada/desabilitada por grupo
-- Horários de remoção podem ser diferentes para cada grupo
+- Auto-remoçêo pode ser habilitada/desabilitada por grupo
+- Horários de remoçêo podem ser diferentes para cada grupo
 - Cada membro é vinculado ao grupo onde se cadastrou (via `group_id`)
 
 Para adicionar mais grupos, repita os passos 1-4 para cada grupo novo.
@@ -152,7 +152,7 @@ Para adicionar mais grupos, repita os passos 1-4 para cada grupo novo.
 ## 💡 Dicas
 
 1. **Nomes descritivos**: Use nomes claros para diferenciar os grupos (ex: "VIP Mensal", "VIP Trimestral", "Free Trial")
-2. **Documentação**: Anote os IDs dos grupos para referência futura
+2. **Documentaçêo**: Anote os IDs dos grupos para referência futura
 3. **Backup**: Salve uma lista dos grupos e seus IDs em um lugar seguro
 4. **Teste sempre**: Após adicionar um grupo, sempre teste os comandos básicos
 5. **Monitore os logs**: Mantenha o bot rodando e monitore os logs para detectar problemas
@@ -172,4 +172,4 @@ Para adicionar mais grupos, repita os passos 1-4 para cada grupo novo.
 
 ---
 
-**Última atualização:** 2025-01-21
+**Última atualizaçêo:** 2025-01-21

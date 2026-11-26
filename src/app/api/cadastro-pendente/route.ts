@@ -4,7 +4,7 @@ import { z } from 'zod';
 
 const supabase = getServiceSupabase();
 
-// Schema de validação
+// Schema de validaçêo
 const cadastroPendenteSchema = z.object({
   nome: z.string().min(1, 'Nome é obrigatório'),
   email: z.string().email('Email inválido'),
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       data: data,
-      message: 'Cadastro criado com sucesso. Aguardando confirmação de pagamento.',
+      message: 'Cadastro criado com sucesso. Aguardando confirmaçêo de pagamento.',
     });
   } catch (error: any) {
     console.error('Erro ao criar cadastro pendente:', error);

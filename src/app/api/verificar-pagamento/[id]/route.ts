@@ -17,7 +17,7 @@ export async function GET(
 
     if (cadastroError || !cadastro) {
       return NextResponse.json(
-        { success: false, error: 'Cadastro não encontrado' },
+        { success: false, error: 'Cadastro nêo encontrado' },
         { status: 404 }
       );
     }

@@ -227,7 +227,7 @@ export default function SettingsPage() {
           throw new Error(error.message || 'Erro ao salvar configurações');
         } else {
           const text = await response.text();
-          console.error('❌ [Configurações] Resposta não-JSON:', text.substring(0, 200));
+          console.error('❌ [Configurações] Resposta nêo-JSON:', text.substring(0, 200));
           throw new Error('Erro no servidor ao salvar configurações');
         }
       }
@@ -350,7 +350,7 @@ export default function SettingsPage() {
               <h2 className="text-lg font-bold text-gray-900 mb-4">Informações do Sistema</h2>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Versão:</span>
+                  <span className="text-gray-600">Versêo:</span>
                   <span className="font-mono text-gray-900">v1.3.0</span>
                 </div>
                 <div className="flex justify-between">
@@ -369,11 +369,11 @@ export default function SettingsPage() {
             </div>
 
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Configurações Padrão</h2>
+              <h2 className="text-lg font-bold text-gray-900 mb-4">Configurações Padrêo</h2>
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Dias de Vencimento Padrão
+                    Dias de Vencimento Padrêo
                   </label>
                   <input
                     type="number"
@@ -381,7 +381,7 @@ export default function SettingsPage() {
                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <p className="text-xs text-gray-500 mt-1">
-                    Tempo padrão de acesso para novos membros
+                    Tempo padrêo de acesso para novos membros
                   </p>
                 </div>
               </div>
@@ -515,7 +515,7 @@ export default function SettingsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Título do Aviso de Renovação
+                    Título do Aviso de Renovaçêo
                   </label>
                   <input
                     type="text"
@@ -528,7 +528,7 @@ export default function SettingsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Texto do Aviso de Renovação
+                    Texto do Aviso de Renovaçêo
                   </label>
                   <textarea
                     value={cadastroAvisoTexto}
@@ -555,7 +555,7 @@ export default function SettingsPage() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Chave PIX Padrão do Sistema
+                    Chave PIX Padrêo do Sistema
                   </label>
                   <input
                     type="text"
@@ -565,7 +565,7 @@ export default function SettingsPage() {
                     placeholder="email@exemplo.com, CPF, telefone ou chave aleatória"
                   />
                   <p className="text-xs text-gray-500 mt-1">
-                    Esta chave será usada quando um plano não tiver chave PIX específica configurada
+                    Esta chave será usada quando um plano nêo tiver chave PIX específica configurada
                   </p>
                 </div>
               </div>
@@ -720,7 +720,7 @@ export default function SettingsPage() {
                         <strong>📱 Para usar Gmail:</strong>
                       </p>
                       <ol className="text-sm text-blue-800 mt-2 ml-4 list-decimal space-y-1">
-                        <li>Ative a verificação em 2 etapas na sua conta Google</li>
+                        <li>Ative a verificaçêo em 2 etapas na sua conta Google</li>
                         <li>Acesse: <a href="https://myaccount.google.com/apppasswords" target="_blank" className="underline font-medium">Senhas de App</a></li>
                         <li>Crie uma senha de app para "Outro (nome personalizado)"</li>
                         <li>Copie a senha de 16 caracteres e cole abaixo</li>
@@ -752,7 +752,7 @@ export default function SettingsPage() {
                         placeholder="xxxx xxxx xxxx xxxx"
                       />
                       <p className="text-xs text-gray-500 mt-1">
-                        ⚠️ Use a senha de app gerada, NÃO a senha normal do Gmail
+                        ⚠️ Use a senha de app gerada, NêO a senha normal do Gmail
                       </p>
                     </div>
                   </>
@@ -809,7 +809,7 @@ export default function SettingsPage() {
                   <>
                     <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
                       <p className="text-sm text-blue-800">
-                        <strong>📧 📱 Envio Automático:</strong> As notificações de vencimento são enviadas automaticamente via Telegram E Email
+                        <strong>📧 📱 Envio Automático:</strong> As notificações de vencimento sêo enviadas automaticamente via Telegram E Email
                       </p>
                     </div>
 
@@ -818,7 +818,7 @@ export default function SettingsPage() {
                         Quando Enviar Avisos (selecione uma ou mais opções e configure os dias)
                       </label>
                       <div className="space-y-3">
-                        {/* Opção 1 */}
+                        {/* Opçêo 1 */}
                         <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                           <button
                             type="button"
@@ -844,12 +844,12 @@ export default function SettingsPage() {
                             />
                             <div className="flex-1">
                               <h4 className="font-medium text-gray-900">dias antes do vencimento</h4>
-                              <p className="text-sm text-gray-600">Primeira notificação</p>
+                              <p className="text-sm text-gray-600">Primeira notificaçêo</p>
                             </div>
                           </div>
                         </div>
 
-                        {/* Opção 2 */}
+                        {/* Opçêo 2 */}
                         <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                           <button
                             type="button"
@@ -875,12 +875,12 @@ export default function SettingsPage() {
                             />
                             <div className="flex-1">
                               <h4 className="font-medium text-gray-900">dias antes do vencimento</h4>
-                              <p className="text-sm text-gray-600">Segunda notificação</p>
+                              <p className="text-sm text-gray-600">Segunda notificaçêo</p>
                             </div>
                           </div>
                         </div>
 
-                        {/* Opção 3 */}
+                        {/* Opçêo 3 */}
                         <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
                           <button
                             type="button"
@@ -906,7 +906,7 @@ export default function SettingsPage() {
                             />
                             <div className="flex-1">
                               <h4 className="font-medium text-gray-900">dias antes do vencimento</h4>
-                              <p className="text-sm text-gray-600">Terceira notificação</p>
+                              <p className="text-sm text-gray-600">Terceira notificaçêo</p>
                             </div>
                           </div>
                         </div>
@@ -1000,7 +1000,7 @@ export default function SettingsPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                   <div className="flex-1">
-                    <h3 className="font-medium text-gray-900">Exibir Seção de Notícias</h3>
+                    <h3 className="font-medium text-gray-900">Exibir Seçêo de Notícias</h3>
                     <p className="text-sm text-gray-600">
                       Mostra avisos e novidades no menu lateral
                     </p>
@@ -1097,7 +1097,7 @@ export default function SettingsPage() {
                       />
                     </div>
 
-                    {/* Botão Enviar para Todos */}
+                    {/* Botêo Enviar para Todos */}
                     <div className="border-t border-gray-200 pt-4">
                       <button
                         type="button"
@@ -1174,7 +1174,7 @@ export default function SettingsPage() {
           </div>
         )}
 
-        {/* Botões de Ação */}
+        {/* Botões de Açêo */}
         <div className="flex gap-4 pt-6">
           <button
             onClick={saveConfigs}
@@ -1196,7 +1196,7 @@ export default function SettingsPage() {
         {/* Info */}
         <div className="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
           <p className="text-sm text-yellow-800">
-            <strong>⚠️ Nota:</strong> As alterações são salvas no banco de dados e aplicadas imediatamente.
+            <strong>⚠️ Nota:</strong> As alterações sêo salvas no banco de dados e aplicadas imediatamente.
           </p>
         </div>
       </main>

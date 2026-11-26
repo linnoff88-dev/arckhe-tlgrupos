@@ -9,12 +9,12 @@ interface PaymentStats {
   total: number;
   pendentes: number;
   aprovados: number;
-  entregues: number; // Pagamentos aprovados com link e notificação enviada
+  entregues: number; // Pagamentos aprovados com link e notificaçêo enviada
   valorTotal: number;
   valorMesAtual: number;
   aprovadosSemLink: number; // Pagamentos aprovados sem link de convite
   aprovadosSemEmail: number; // Pagamentos aprovados sem envio de email
-  aprovadosSemMembro: number; // Pagamentos aprovados mas membro não entrou no sistema
+  aprovadosSemMembro: number; // Pagamentos aprovados mas membro nêo entrou no sistema
 }
 
 export default function DashboardPage() {
@@ -62,7 +62,7 @@ export default function DashboardPage() {
 
           const aprovados = payments.filter((p: any) => p.status === 'aprovado');
 
-          // Pagamentos entregues = aprovados com link E notificação enviada
+          // Pagamentos entregues = aprovados com link E notificaçêo enviada
           const entregues = aprovados.filter((p: any) => {
             return p.invite_link && (p.email_sent || p.notification_sent);
           });
@@ -79,7 +79,7 @@ export default function DashboardPage() {
               return !p.email_sent && !p.notification_sent;
             }).length,
             aprovadosSemMembro: aprovados.filter((p: any) => {
-              // Pagamento aprovado mas membro não está ativo no sistema
+              // Pagamento aprovado mas membro nêo está ativo no sistema
               return !p.member || p.member.status !== 'ativo';
             }).length,
             valorTotal: aprovados.reduce((sum: number, p: any) => sum + parseFloat(p.valor), 0),
@@ -92,7 +92,7 @@ export default function DashboardPage() {
           });
         }
       } catch (error) {
-        console.log('Tabela de pagamentos ainda não existe');
+        console.log('Tabela de pagamentos ainda nêo existe');
       }
 
       // Buscar membros
@@ -156,7 +156,7 @@ export default function DashboardPage() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-          <p className="text-gray-600 mt-2">Visão geral do sistema</p>
+          <p className="text-gray-600 mt-2">Visêo geral do sistema</p>
         </div>
         {/* Estatísticas Principais */}
         {stats && (
@@ -195,7 +195,7 @@ export default function DashboardPage() {
                     <p className="text-sm font-medium text-gray-500">Vencendo em 7 dias</p>
                     <p className="mt-2 text-4xl font-bold text-yellow-600">{stats.vencendo_7dias}</p>
                     <p className="text-xs text-gray-500 mt-2">
-                      Requer renovação em breve
+                      Requer renovaçêo em breve
                     </p>
                   </div>
                   <Clock className="w-12 h-12 text-yellow-500 opacity-50" />
@@ -217,13 +217,13 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Seção: Situação de Pagamentos */}
+            {/* Seçêo: Situaçêo de Pagamentos */}
             {paymentStats && (
               <div className="mb-8">
-                {/* Título da Seção */}
+                {/* Título da Seçêo */}
                 <div className="mb-4 flex items-center gap-3">
                   <DollarSign className="w-6 h-6 text-green-600" />
-                  <h2 className="text-2xl font-bold text-gray-900">Situação de Pagamentos</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">Situaçêo de Pagamentos</h2>
                 </div>
 
                 {/* Linha 1: Receita e Totais */}
@@ -301,7 +301,7 @@ export default function DashboardPage() {
                           {paymentStats.entregues}
                         </p>
                         <p className="text-xs text-gray-500 mt-2">
-                          Link + Notificação OK
+                          Link + Notificaçêo OK
                         </p>
                       </div>
                       <PackageCheck className="w-12 h-12 text-teal-500 opacity-50" />
@@ -313,12 +313,12 @@ export default function DashboardPage() {
                 <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-xl p-6 border-2 border-red-200 mb-6">
                   <h3 className="text-lg font-semibold text-red-800 mb-4 flex items-center gap-2">
                     <AlertTriangle className="w-5 h-5" />
-                    Requerem Atenção
+                    Requerem Atençêo
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    {/* Não Aprovados */}
+                    {/* Nêo Aprovados */}
                     <div className="bg-white rounded-lg shadow p-4 border-l-4 border-yellow-500">
-                      <p className="text-xs font-medium text-gray-500 uppercase">Não Aprovados</p>
+                      <p className="text-xs font-medium text-gray-500 uppercase">Nêo Aprovados</p>
                       <p className="mt-2 text-3xl font-bold text-yellow-600">
                         {paymentStats.pendentes}
                       </p>
@@ -340,7 +340,7 @@ export default function DashboardPage() {
 
                     {/* Aprovados sem Email */}
                     <div className="bg-white rounded-lg shadow p-4 border-l-4 border-purple-500">
-                      <p className="text-xs font-medium text-gray-500 uppercase">Sem Notificação</p>
+                      <p className="text-xs font-medium text-gray-500 uppercase">Sem Notificaçêo</p>
                       <p className="mt-2 text-3xl font-bold text-purple-600">
                         {paymentStats.aprovadosSemEmail}
                       </p>
@@ -371,9 +371,9 @@ export default function DashboardPage() {
 
             {/* Linha 4: Status Especiais e Alertas */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-              {/* Erro Remoção */}
+              {/* Erro Remoçêo */}
               <div className="bg-white rounded-xl shadow p-6 border-l-4 border-orange-500">
-                <h3 className="text-sm font-medium text-gray-500">Erro Remoção</h3>
+                <h3 className="text-sm font-medium text-gray-500">Erro Remoçêo</h3>
                 <p className="mt-2 text-3xl font-bold text-orange-600">{stats.erro_remocao || 0}</p>
                 <p className="text-xs text-gray-500 mt-1">Vencidos ainda no grupo</p>
               </div>
@@ -392,10 +392,10 @@ export default function DashboardPage() {
                 <p className="text-xs text-gray-500 mt-1">Temporariamente suspensos</p>
               </div>
 
-              {/* Requer Atenção */}
+              {/* Requer Atençêo */}
               {stats.ativos_mas_vencidos > 0 && (
                 <div className="bg-red-50 rounded-xl shadow p-6 border-l-4 border-red-700">
-                  <h3 className="text-sm font-medium text-red-700">Requer Atenção</h3>
+                  <h3 className="text-sm font-medium text-red-700">Requer Atençêo</h3>
                   <p className="mt-2 text-3xl font-bold text-red-700">{stats.ativos_mas_vencidos}</p>
                   <p className="text-xs text-red-600 mt-1">Ativos mas vencidos</p>
                 </div>
@@ -405,7 +405,7 @@ export default function DashboardPage() {
               <div className="bg-white rounded-xl shadow p-6 border-l-4 border-cyan-500">
                 <h3 className="text-sm font-medium text-gray-500">Sem Telegram ID</h3>
                 <p className="mt-2 text-3xl font-bold text-cyan-600">{stats.ativos_sem_telegram || 0}</p>
-                <p className="text-xs text-gray-500 mt-1">Ativos sem vinculação</p>
+                <p className="text-xs text-gray-500 mt-1">Ativos sem vinculaçêo</p>
               </div>
 
             </div>
@@ -421,16 +421,16 @@ export default function DashboardPage() {
               onChange={(e) => setFilter(e.target.value)}
               className="rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
             >
-              <option value="requer_atencao">⚠️ Requer Atenção</option>
+              <option value="requer_atencao">⚠️ Requer Atençêo</option>
               <option value="">📊 Todos</option>
               <option value="ativo">✅ Ativos</option>
               <option value="vencido">❌ Vencidos (data vencida)</option>
-              <option value="erro_remocao">🔴 Erro Remoção</option>
+              <option value="erro_remocao">🔴 Erro Remoçêo</option>
               <option value="removido">🗑️ Removidos</option>
               <option value="pausado">⏸️ Pausados</option>
             </select>
             <span className="ml-auto text-sm text-gray-500">
-              Última atualização: {lastUpdate.toLocaleTimeString('pt-BR')}
+              Última atualizaçêo: {lastUpdate.toLocaleTimeString('pt-BR')}
             </span>
             <button
               onClick={() => fetchData()}

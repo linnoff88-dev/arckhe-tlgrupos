@@ -42,7 +42,7 @@ async function createTable() {
         .limit(1);
 
       if (testError && testError.message.includes('does not exist')) {
-        console.error('❌ Tabela não existe e não conseguimos criar.');
+        console.error('❌ Tabela nêo existe e nêo conseguimos criar.');
         console.log('\n📋 Execute manualmente no Supabase SQL Editor:');
         console.log('https://supabase.com/dashboard/project/xetowlvhhnxewvglxklo/sql/new');
         console.log('\nSQL:');
@@ -87,7 +87,7 @@ ON CONFLICT DO NOTHING;
       console.log('✅ Tabela criada com sucesso!');
     }
 
-    // Inserir registro padrão
+    // Inserir registro padrêo
     const { data: existing, error: checkError } = await supabase
       .from('forma_pagamentos')
       .select('*')
@@ -95,7 +95,7 @@ ON CONFLICT DO NOTHING;
       .single();
 
     if (!existing) {
-      console.log('🔄 Inserindo configuração padrão...');
+      console.log('🔄 Inserindo configuraçêo padrêo...');
       const { error: insertError } = await supabase
         .from('forma_pagamentos')
         .insert([{
@@ -113,10 +113,10 @@ ON CONFLICT DO NOTHING;
       if (insertError) {
         console.error('❌ Erro ao inserir:', insertError.message);
       } else {
-        console.log('✅ Configuração padrão inserida!');
+        console.log('✅ Configuraçêo padrêo inserida!');
       }
     } else {
-      console.log('✅ Configuração PIX já existe!');
+      console.log('✅ Configuraçêo PIX já existe!');
     }
 
     console.log('\n✨ Pronto! Tabela configurada.');

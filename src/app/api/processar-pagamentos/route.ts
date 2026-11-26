@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
       // Permitir chamada sem auth apenas em desenvolvimento
       if (process.env.NODE_ENV === 'production') {
         return NextResponse.json(
-          { success: false, error: 'Não autorizado' },
+          { success: false, error: 'Nêo autorizado' },
           { status: 401 }
         );
       }
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     // Para cada cadastro pendente, buscar pagamentos compatíveis
     for (const cadastro of cadastrosPendentes) {
       try {
-        // Buscar pagamentos no banco com valor igual e não processados
+        // Buscar pagamentos no banco com valor igual e nêo processados
         const { data: pagamentosCompativeis, error: pagamentosError } = await supabase
           .from('pagamentos_banco')
           .select('*')
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
         // 2. Gerar link de convite do Telegram
         const groupId = process.env.TELEGRAM_GROUP_ID;
         if (!groupId) {
-          throw new Error('TELEGRAM_GROUP_ID não configurado');
+          throw new Error('TELEGRAM_GROUP_ID nêo configurado');
         }
 
         const inviteLink = await bot.telegram.createChatInviteLink(groupId, {

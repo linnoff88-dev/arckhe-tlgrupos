@@ -12,7 +12,7 @@ docker --version
 docker-compose --version
 ```
 
-**Não tem Docker?** Instale:
+**Nêo tem Docker?** Instale:
 ```bash
 # Ubuntu/Debian
 curl -fsSL https://get.docker.com -o get-docker.sh
@@ -20,7 +20,7 @@ sudo sh get-docker.sh
 sudo usermod -aG docker $USER
 newgrp docker
 
-# Verificar instalação
+# Verificar instalaçêo
 docker run hello-world
 ```
 
@@ -55,15 +55,15 @@ docker-compose logs -f
 
 Este projeto usa **2 containers**:
 
-### 1. `tlgrupos-app` (Aplicação Principal)
+### 1. `tlgrupos-app` (Aplicaçêo Principal)
 - Next.js server
 - API REST
 - Interface web
 - Porta: 3000
 
-### 2. `tlgrupos-cron` (Automação)
+### 2. `tlgrupos-cron` (Automaçêo)
 - Cron jobs para notificações
-- Remoção de membros vencidos
+- Remoçêo de membros vencidos
 - Roda em background
 
 ---
@@ -92,7 +92,7 @@ docker-compose logs -f tlgrupos-app
 docker-compose ps
 ```
 
-### Build e Atualização
+### Build e Atualizaçêo
 
 ```bash
 # Rebuildar após mudanças no código
@@ -105,7 +105,7 @@ docker-compose up -d --build
 docker-compose build --no-cache
 ```
 
-### Debug e Manutenção
+### Debug e Manutençêo
 
 ```bash
 # Entrar no container
@@ -127,7 +127,7 @@ docker images
 ### Executar Scripts Manualmente
 
 ```bash
-# Verificar configuração do bot
+# Verificar configuraçêo do bot
 docker-compose exec tlgrupos-app npx tsx scripts/setup-bot.ts
 
 # Enviar notificações manualmente
@@ -143,7 +143,7 @@ docker-compose exec tlgrupos-app npx tsx scripts/check-expired-members.ts
 
 ### Logs Persistentes
 
-Os logs são salvos fora do container em `./logs/`:
+Os logs sêo salvos fora do container em `./logs/`:
 
 ```bash
 # Ver logs de notificações
@@ -174,7 +174,7 @@ echo ".env" >> .gitignore
 chmod 600 .env
 ```
 
-3. **Use secrets em produção**
+3. **Use secrets em produçêo**
 ```bash
 # Docker Swarm secrets
 docker secret create supabase_key ./supabase_key.txt
@@ -189,9 +189,9 @@ docker-compose up -d --build
 
 ---
 
-## 🌍 Deploy em Produção
+## 🌍 Deploy em Produçêo
 
-### Opção 1: VPS com Docker
+### Opçêo 1: VPS com Docker
 
 ```bash
 # No servidor
@@ -201,14 +201,14 @@ cd TLGrupos
 # Configurar .env
 nano .env
 
-# Iniciar em produção
+# Iniciar em produçêo
 docker-compose -f docker-compose.yml up -d
 
 # Habilitar restart automático
 docker update --restart unless-stopped $(docker ps -q)
 ```
 
-### Opção 2: Docker Swarm
+### Opçêo 2: Docker Swarm
 
 ```bash
 # Inicializar swarm
@@ -224,7 +224,7 @@ docker stack services tlgrupos
 docker service scale tlgrupos_tlgrupos-app=3
 ```
 
-### Opção 3: Com Nginx Reverse Proxy
+### Opçêo 3: Com Nginx Reverse Proxy
 
 Crie `docker-compose.prod.yml`:
 
@@ -246,10 +246,10 @@ services:
       - tlgrupos-network
 
   tlgrupos:
-    # ... configuração existente
+    # ... configuraçêo existente
     expose:
       - "3000"
-    # Remove 'ports' para não expor diretamente
+    # Remove 'ports' para nêo expor diretamente
 ```
 
 ---
@@ -295,7 +295,7 @@ docker system df
 
 ## ❓ Troubleshooting
 
-### Container não inicia
+### Container nêo inicia
 
 ```bash
 # Ver logs de erro
@@ -308,10 +308,10 @@ docker-compose config
 docker-compose build --no-cache
 ```
 
-### Erro de permissão
+### Erro de permissêo
 
 ```bash
-# Dar permissão ao usuário
+# Dar permissêo ao usuário
 sudo usermod -aG docker $USER
 newgrp docker
 
@@ -344,7 +344,7 @@ docker-compose run --rm tlgrupos-app sh
 docker inspect tlgrupos-app | grep -A 10 Health
 ```
 
-### Cron jobs não estão rodando
+### Cron jobs nêo estêo rodando
 
 ```bash
 # Ver logs do container de cron
@@ -419,19 +419,19 @@ DOCKER_BUILDKIT=1 docker-compose build
 
 ---
 
-## 🆚 Docker vs Instalação Direta
+## 🆚 Docker vs Instalaçêo Direta
 
-| Característica | Docker | Instalação Direta |
+| Característica | Docker | Instalaçêo Direta |
 |----------------|--------|-------------------|
-| Isolamento | ✅ Sim | ❌ Não |
+| Isolamento | ✅ Sim | ❌ Nêo |
 | Portabilidade | ✅ Fácil mover | ⚠️ Requer setup |
 | Performance | ⚠️ ~5% overhead | ✅ Nativa |
 | Segurança | ✅ Isolado | ⚠️ Depende do setup |
 | Atualizações | ✅ Fácil | ⚠️ Manual |
 | Complexidade | ⚠️ Média | ✅ Simples |
-| Produção | ✅ Recomendado | ⚠️ OK |
+| Produçêo | ✅ Recomendado | ⚠️ OK |
 
-**Recomendação**: Use Docker em **produção** e **staging**. Para desenvolvimento local, ambos funcionam bem.
+**Recomendaçêo**: Use Docker em **produçêo** e **staging**. Para desenvolvimento local, ambos funcionam bem.
 
 ---
 
@@ -440,13 +440,13 @@ DOCKER_BUILDKIT=1 docker-compose build
 1. ✅ Configure seu `.env`
 2. ✅ Execute `docker-compose up -d`
 3. ✅ Acesse http://localhost:3000
-4. ✅ Configure SSL/HTTPS em produção
+4. ✅ Configure SSL/HTTPS em produçêo
 5. ✅ Configure backup automático dos logs
 6. ✅ Configure monitoramento (Uptime Kuma, Grafana, etc)
 
 ---
 
 **Dúvidas?** Consulte:
-- [Documentação Docker](https://docs.docker.com/)
+- [Documentaçêo Docker](https://docs.docker.com/)
 - [Docker Compose Docs](https://docs.docker.com/compose/)
 - [README.md](README.md) do projeto

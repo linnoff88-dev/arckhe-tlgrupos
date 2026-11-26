@@ -1,6 +1,6 @@
 # 🚀 Guia de Setup Rápido - TLGrupos
 
-## Checklist de Configuração
+## Checklist de Configuraçêo
 
 ### ☐ 1. Instalar Dependências
 
@@ -43,7 +43,7 @@ npm install
    - Nome: `TLGrupos`
    - Password: (escolha uma senha forte)
    - Region: (escolha a mais próxima)
-4. Aguarde a criação (1-2 minutos)
+4. Aguarde a criaçêo (1-2 minutos)
 
 ### ☐ 6. Obter Credenciais do Supabase
 
@@ -94,7 +94,7 @@ NODE_ENV=development
 openssl rand -hex 32
 ```
 
-### ☐ 9. Testar Configuração do Bot
+### ☐ 9. Testar Configuraçêo do Bot
 
 ```bash
 npm run setup:bot
@@ -132,7 +132,7 @@ Use o terminal ou Postman/Insomnia:
 curl -X POST http://localhost:3000/api/members \
   -H "Content-Type: application/json" \
   -d '{
-    "nome": "João Silva",
+    "nome": "Joêo Silva",
     "telegram_username": "joaosilva",
     "data_vencimento": "2025-12-31"
   }'
@@ -144,7 +144,7 @@ curl -X POST http://localhost:3000/api/members \
 npm run cron:send-notifications
 ```
 
-### Testar Remoção de Vencidos (Manual)
+### Testar Remoçêo de Vencidos (Manual)
 
 ```bash
 npm run cron:check-expired
@@ -154,32 +154,32 @@ npm run cron:check-expired
 
 ## ❓ Problemas Comuns
 
-### Bot não é admin do grupo
+### Bot nêo é admin do grupo
 - ❌ **Erro**: "Bot is not an administrator"
-- ✅ **Solução**: Revise o passo 4, certifique-se de dar as permissões corretas
+- ✅ **Soluçêo**: Revise o passo 4, certifique-se de dar as permissões corretas
 
-### Grupo não encontrado
+### Grupo nêo encontrado
 - ❌ **Erro**: "Chat not found"
-- ✅ **Solução**: Verifique se o ID do grupo está correto e começa com `-100`
+- ✅ **Soluçêo**: Verifique se o ID do grupo está correto e começa com `-100`
 
-### Erro de conexão com Supabase
+### Erro de conexêo com Supabase
 - ❌ **Erro**: "Invalid API key"
-- ✅ **Solução**: Verifique se copiou as chaves corretas (URL e anon key)
+- ✅ **Soluçêo**: Verifique se copiou as chaves corretas (URL e anon key)
 
-### Tabelas não existem
+### Tabelas nêo existem
 - ❌ **Erro**: "relation members does not exist"
-- ✅ **Solução**: Execute a migration SQL (passo 7)
+- ✅ **Soluçêo**: Execute a migration SQL (passo 7)
 
 ---
 
 ## 📚 Próximos Passos
 
-1. Configurar cron jobs para automação (ver README.md)
+1. Configurar cron jobs para automaçêo (ver README.md)
 2. Adicionar mais membros
 3. Testar fluxo completo de notificações
-4. Fazer deploy em produção (Vercel recomendado)
+4. Fazer deploy em produçêo (Vercel recomendado)
 5. Configurar backup do Supabase
 
 ---
 
-✅ **Tudo funcionando?** Consulte o `README.md` para documentação completa!
+✅ **Tudo funcionando?** Consulte o `README.md` para documentaçêo completa!

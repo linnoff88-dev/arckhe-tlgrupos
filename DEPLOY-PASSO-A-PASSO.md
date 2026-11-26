@@ -7,7 +7,7 @@
 ## 📋 PASSO 1: Verificar Node.js e instalar dependências
 
 ```bash
-# Verificar versão do Node.js
+# Verificar versêo do Node.js
 node --version
 
 # Se for menor que 20, atualizar:
@@ -27,7 +27,7 @@ npm --version
 # Instalar PM2 globalmente
 sudo npm install -g pm2
 
-# Verificar instalação
+# Verificar instalaçêo
 pm2 --version
 ```
 
@@ -45,7 +45,7 @@ sudo apt install nginx -y
 # Verificar status
 sudo systemctl status nginx
 
-# Iniciar Nginx se não estiver rodando
+# Iniciar Nginx se nêo estiver rodando
 sudo systemctl start nginx
 sudo systemctl enable nginx
 ```
@@ -68,9 +68,9 @@ cd tlgrupos
 ls -la
 ```
 
-**⚠️ IMPORTANTE:** Se você não tem permissão para /var/www, use:
+**⚠️ IMPORTANTE:** Se você nêo tem permissêo para /var/www, use:
 ```bash
-# Dar permissão ao seu usuário
+# Dar permissêo ao seu usuário
 sudo chown -R $USER:$USER /var/www/tlgrupos
 ```
 
@@ -120,7 +120,7 @@ openssl rand -base64 32
 # Instalar dependências
 npm install
 
-# Aguardar instalação (pode demorar alguns minutos)
+# Aguardar instalaçêo (pode demorar alguns minutos)
 ```
 
 ---
@@ -145,10 +145,10 @@ mkdir -p logs
 
 ---
 
-## 📋 PASSO 9: Iniciar aplicação com PM2
+## 📋 PASSO 9: Iniciar aplicaçêo com PM2
 
 ```bash
-# Iniciar usando o arquivo de configuração
+# Iniciar usando o arquivo de configuraçêo
 pm2 start ecosystem.config.js
 
 # Verificar status
@@ -165,7 +165,7 @@ pm2 status
 
 ---
 
-## 📋 PASSO 10: Salvar configuração do PM2
+## 📋 PASSO 10: Salvar configuraçêo do PM2
 
 ```bash
 # Salvar processos
@@ -183,7 +183,7 @@ pm2 startup
 ## 📋 PASSO 11: Configurar Nginx
 
 ```bash
-# Copiar configuração
+# Copiar configuraçêo
 sudo cp nginx.conf /etc/nginx/sites-available/tlgrupos
 
 # Editar para colocar seu domínio/IP
@@ -207,10 +207,10 @@ server_name SEU_IP_AQUI;
 # Criar link simbólico
 sudo ln -s /etc/nginx/sites-available/tlgrupos /etc/nginx/sites-enabled/
 
-# Remover configuração padrão (opcional)
+# Remover configuraçêo padrêo (opcional)
 sudo rm /etc/nginx/sites-enabled/default
 
-# Testar configuração
+# Testar configuraçêo
 sudo nginx -t
 
 # Se estiver OK, reiniciar Nginx
@@ -290,7 +290,7 @@ Pronto! O script vai:
 
 ## 🐛 TROUBLESHOOTING
 
-### Problema: PM2 não inicia
+### Problema: PM2 nêo inicia
 
 ```bash
 # Ver logs de erro
@@ -300,13 +300,13 @@ pm2 logs --err
 pm2 restart all
 ```
 
-### Problema: Nginx não funciona
+### Problema: Nginx nêo funciona
 
 ```bash
 # Ver logs de erro
 sudo tail -f /var/log/nginx/error.log
 
-# Testar configuração
+# Testar configuraçêo
 sudo nginx -t
 ```
 
@@ -376,7 +376,7 @@ pm2 logs
 - [ ] PM2 startup configurado
 - [ ] Nginx configurado
 - [ ] Firewall configurado (UFW)
-- [ ] Aplicação acessível no navegador
+- [ ] Aplicaçêo acessível no navegador
 
 ---
 

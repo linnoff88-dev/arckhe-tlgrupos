@@ -19,7 +19,7 @@ dotenv.config({ path: envPath });
 import { Telegraf } from 'telegraf';
 
 if (!process.env.TELEGRAM_BOT_TOKEN) {
-  console.error('❌ Erro: TELEGRAM_BOT_TOKEN não encontrado no .env.local');
+  console.error('❌ Erro: TELEGRAM_BOT_TOKEN nêo encontrado no .env.local');
   console.error('\nVerifique se você tem o token do bot configurado em .env.local');
   console.error('Exemplo: TELEGRAM_BOT_TOKEN=123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11');
   process.exit(1);
@@ -45,7 +45,7 @@ async function getGroupId() {
     console.log('⚠️  AVISO: Isso enviará uma mensagem em todos os grupos!');
     console.log('Digite "sim" para continuar ou "nao" para usar outro método.\n');
 
-    // Aguardar confirmação do usuário
+    // Aguardar confirmaçêo do usuário
     const readline = require('readline');
     const rl = readline.createInterface({
       input: process.stdin,
@@ -80,7 +80,7 @@ async function getGroupId() {
             console.log(`\n🎯 Use este ID no .env.local:`);
             console.log(`   TELEGRAM_GROUP_ID=${chatId}\n`);
           } else if (chatType === 'private') {
-            console.log('\n⚠️  Esta é uma conversa privada, não um grupo.');
+            console.log('\n⚠️  Esta é uma conversa privada, nêo um grupo.');
             console.log('   Envie uma mensagem NO GRUPO para obter o ID do grupo.\n');
           }
 

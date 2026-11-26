@@ -27,7 +27,7 @@ async function runMigration() {
     const migrationPath = path.join(__dirname, '..', 'supabase', 'migrations', migrationFile);
 
     if (!fs.existsSync(migrationPath)) {
-      console.error(`❌ Arquivo não encontrado: ${migrationPath}`);
+      console.error(`❌ Arquivo nêo encontrado: ${migrationPath}`);
       process.exit(1);
     }
 
@@ -37,8 +37,8 @@ async function runMigration() {
     const { data, error } = await supabase.rpc('exec_sql', { sql_query: sql });
 
     if (error) {
-      // Se o RPC não existir, tentar executar manualmente via REST API
-      console.log('⚠️  RPC não disponível, executando via REST API...');
+      // Se o RPC nêo existir, tentar executar manualmente via REST API
+      console.log('⚠️  RPC nêo disponível, executando via REST API...');
 
       // Separar comandos SQL
       const commands = sql

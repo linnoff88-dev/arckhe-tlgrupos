@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 const supabase = getServiceSupabase();
 
-// Schema de validação
+// Schema de validaçêo
 const validarPagamentoSchema = z.object({
   cadastro_id: z.string().uuid(),
   aprovado: z.boolean(),
@@ -26,14 +26,14 @@ export async function POST(request: NextRequest) {
 
     if (cadastroError || !cadastro) {
       return NextResponse.json(
-        { success: false, error: 'Cadastro não encontrado' },
+        { success: false, error: 'Cadastro nêo encontrado' },
         { status: 404 }
       );
     }
 
     if (cadastro.status !== 'comprovante_enviado') {
       return NextResponse.json(
-        { success: false, error: 'Cadastro não está aguardando validação' },
+        { success: false, error: 'Cadastro nêo está aguardando validaçêo' },
         { status: 400 }
       );
     }
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
       const member = memberResult.member;
       let inviteLink = memberResult.inviteLink;
 
-      // Se não gerou link (sem telegram_user_id), gerar link genérico
+      // Se nêo gerou link (sem telegram_user_id), gerar link genérico
       if (!inviteLink) {
         try {
           const linkRes = await fetch(
@@ -153,7 +153,7 @@ export async function POST(request: NextRequest) {
         })
         .eq('id', cadastro.id);
 
-      // Enviar email de reprovação
+      // Enviar email de reprovaçêo
       let emailEnviado = false;
       try {
         const emailRes = await fetch(
@@ -188,7 +188,7 @@ export async function POST(request: NextRequest) {
         success: true,
         message: emailEnviado
           ? 'Pagamento reprovado e cliente notificado por email'
-          : 'Pagamento reprovado mas houve erro ao enviar email de notificação',
+          : 'Pagamento reprovado mas houve erro ao enviar email de notificaçêo',
         data: {
           email_enviado: emailEnviado,
         },

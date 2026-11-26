@@ -27,13 +27,13 @@ export default function BotPage() {
   const [diasAcessoPadrao, setDiasAcessoPadrao] = useState(30);
   const [saving, setSaving] = useState(false);
 
-  // Configurações de Remoção Automática
+  // Configurações de Remoçêo Automática
   const [botRemocaoAutomatica, setBotRemocaoAutomatica] = useState(true);
   const [botHorarioRemocao, setBotHorarioRemocao] = useState('03:00');
 
   // Mensagens personalizadas
   const [msgBoasVindas, setMsgBoasVindas] = useState(
-    `🎉 Bem-vindo(a) ao grupo, {nome}!\n\n✅ Você foi cadastrado automaticamente no sistema.\n📅 Seu acesso é válido por {dias} dias.\n\nUse /status para verificar sua situação a qualquer momento.`
+    `🎉 Bem-vindo(a) ao grupo, {nome}!\n\n✅ Você foi cadastrado automaticamente no sistema.\n📅 Seu acesso é válido por {dias} dias.\n\nUse /status para verificar sua situaçêo a qualquer momento.`
   );
   const [msgCadastroMensagem, setMsgCadastroMensagem] = useState(
     `✅ {nome}, você foi cadastrado no sistema!\n📅 Acesso válido por {dias} dias.\n\nUse /status para ver detalhes.`
@@ -335,7 +335,7 @@ export default function BotPage() {
                       </span>
                     </div>
                     <div className="flex justify-between p-3 bg-gray-50 rounded">
-                      <span className="text-gray-600">Acesso Padrão:</span>
+                      <span className="text-gray-600">Acesso Padrêo:</span>
                       <span className="font-semibold text-gray-900">{diasAcessoPadrao} dias</span>
                     </div>
                   </div>
@@ -489,7 +489,7 @@ export default function BotPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-blue-600 mt-0.5">•</span>
-                      <span>Pode ter limite de usos ou data de expiração</span>
+                      <span>Pode ter limite de usos ou data de expiraçêo</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-blue-600 mt-0.5">•</span>
@@ -525,7 +525,7 @@ export default function BotPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-green-600 mt-0.5">•</span>
-                      <span>Não permite entrada de novos membros</span>
+                      <span>Nêo permite entrada de novos membros</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-green-600 mt-0.5">•</span>
@@ -591,7 +591,7 @@ export default function BotPage() {
 
                 <div className="mb-3">
                   <label className="block text-xs font-medium text-green-900 mb-1">
-                    ID do Grupo (para geração de convites)
+                    ID do Grupo (para geraçêo de convites)
                   </label>
                   <input
                     type="text"
@@ -604,7 +604,7 @@ export default function BotPage() {
 
                 <div className="bg-white bg-opacity-50 p-3 rounded border border-green-300">
                   <p className="text-xs text-green-700 mb-1">
-                    ✅ Todos os links de acesso pagos serão gerados para este grupo
+                    ✅ Todos os links de acesso pagos serêo gerados para este grupo
                   </p>
                   <p className="text-xs text-green-700">
                     ✅ Auto-cadastro ativo para novos membros
@@ -695,7 +695,7 @@ export default function BotPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="p-4 bg-gray-50 rounded-lg">
                   <label className="block font-medium text-gray-900 mb-2">
-                    Dias de Acesso Padrão
+                    Dias de Acesso Padrêo
                   </label>
                   <input
                     type="number"
@@ -816,7 +816,7 @@ export default function BotPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Mensagem de Confirmação
+                  Mensagem de Confirmaçêo
                 </label>
                 <textarea
                   value={msgRegistrar}
@@ -831,7 +831,7 @@ export default function BotPage() {
               </div>
             </div>
 
-            {/* Botão Salvar */}
+            {/* Botêo Salvar */}
             <div className="flex justify-end">
               <button
                 onClick={saveConfigs}
@@ -861,7 +861,7 @@ export default function BotPage() {
               </div>
             </div>
 
-            {/* Configuração do Grupo Principal */}
+            {/* Configuraçêo do Grupo Principal */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
               <h2 className="text-lg font-bold text-gray-900 mb-4">Grupo Principal para Convites</h2>
 
@@ -878,7 +878,7 @@ export default function BotPage() {
 
                 <div className="mb-3">
                   <label className="block text-xs font-medium text-green-900 mb-1">
-                    ID do Grupo (para geração de convites)
+                    ID do Grupo (para geraçêo de convites)
                   </label>
                   <input
                     type="text"
@@ -894,7 +894,7 @@ export default function BotPage() {
 
                 <div className="bg-white bg-opacity-50 p-3 rounded border border-green-300">
                   <p className="text-xs text-green-700 mb-1">
-                    Todos os links de acesso pagos serão gerados para este grupo
+                    Todos os links de acesso pagos serêo gerados para este grupo
                   </p>
                   <p className="text-xs text-green-700">
                     Auto-cadastro ativo para novos membros
@@ -960,11 +960,11 @@ export default function BotPage() {
               </div>
             </div>
 
-            {/* Remoção Automática */}
+            {/* Remoçêo Automática */}
             <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900">Remoção Automática de Membros Vencidos</h2>
+                  <h2 className="text-lg font-bold text-gray-900">Remoçêo Automática de Membros Vencidos</h2>
                   <p className="text-sm text-gray-600">Remove automaticamente membros com acesso vencido dos grupos do Telegram</p>
                 </div>
                 <button
@@ -985,7 +985,7 @@ export default function BotPage() {
               {botRemocaoAutomatica && (
                 <div className="p-4 bg-gray-50 rounded-lg">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Horário de Execução Diária
+                    Horário de Execuçêo Diária
                   </label>
                   <input
                     type="time"
@@ -994,7 +994,7 @@ export default function BotPage() {
                     className="w-40 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <p className="text-xs text-gray-500 mt-2">
-                    A remoção automática será executada diariamente neste horário (fuso horário do servidor)
+                    A remoçêo automática será executada diariamente neste horário (fuso horário do servidor)
                   </p>
                 </div>
               )}
@@ -1038,7 +1038,7 @@ export default function BotPage() {
               </p>
             </div>
 
-            {/* Botão Salvar */}
+            {/* Botêo Salvar */}
             <div className="flex justify-end">
               <button
                 onClick={saveConfigs}

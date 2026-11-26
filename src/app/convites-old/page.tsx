@@ -52,7 +52,7 @@ export default function ConvitesPage() {
           setTimeout(() => setCopiedId(null), 2000);
         } catch (err) {
           console.error('Fallback falhou:', err);
-          alert('Não foi possível copiar. Link: ' + link);
+          alert('Nêo foi possível copiar. Link: ' + link);
         } finally {
           document.body.removeChild(textArea);
         }
@@ -305,7 +305,7 @@ export default function ConvitesPage() {
             <li><strong>Telegram ✓</strong>: Mensagem enviada com sucesso via Telegram</li>
             <li><strong>Email ✓</strong>: Email enviado com sucesso (fallback quando Telegram falha)</li>
             <li><strong>Usado</strong>: Membro já entrou no grupo usando este convite</li>
-            <li><strong>Expirado</strong>: Data de expiração passou e convite não é mais válido</li>
+            <li><strong>Expirado</strong>: Data de expiraçêo passou e convite nêo é mais válido</li>
             <li>Você pode copiar o link de qualquer convite ativo e enviá-lo manualmente</li>
           </ul>
         </div>

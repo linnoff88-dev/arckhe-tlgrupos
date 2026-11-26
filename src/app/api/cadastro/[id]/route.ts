@@ -15,7 +15,7 @@ export async function GET(
 
     if (!cadastroId) {
       return NextResponse.json(
-        { success: false, error: 'ID do cadastro não fornecido' },
+        { success: false, error: 'ID do cadastro nêo fornecido' },
         { status: 400 }
       );
     }
@@ -38,12 +38,12 @@ export async function GET(
 
     if (cadastroError || !cadastro) {
       return NextResponse.json(
-        { success: false, error: 'Cadastro não encontrado' },
+        { success: false, error: 'Cadastro nêo encontrado' },
         { status: 404 }
       );
     }
 
-    // Buscar chave PIX global (caso não tenha no plano)
+    // Buscar chave PIX global (caso nêo tenha no plano)
     const { data: pixConfig } = await supabase
       .from('system_config')
       .select('valor')
@@ -58,7 +58,7 @@ export async function GET(
       telefone: cadastro.telefone,
       status: cadastro.status,
       plano_id: cadastro.plano_id,
-      plano_nome: cadastro.planos?.nome || 'Plano não especificado',
+      plano_nome: cadastro.planos?.nome || 'Plano nêo especificado',
       plano_valor: cadastro.planos?.valor || '0',
       plano_duracao: cadastro.planos?.duracao_dias || 30,
       chave_pix: cadastro.planos?.chave_pix || pixConfig?.valor || '',

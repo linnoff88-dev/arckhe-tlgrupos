@@ -21,12 +21,12 @@ O cliente:
 Cliente envia para: **seu@email.com** (ou cria email específico como `comprovantes@seudominio.com`)
 
 ### 3️⃣ Você Salva o Comprovante Manualmente
-Opção A - Fazer Upload na Tela de Validação:
+Opçêo A - Fazer Upload na Tela de Validaçêo:
 1. Salve a imagem do email no computador
 2. Acesse: `http://192.168.1.91:3020/dashboard/validar-pagamentos`
-3. **Não há cadastro ainda**, então volte e faça um cadastro manual
+3. **Nêo há cadastro ainda**, entêo volte e faça um cadastro manual
 
-Opção B - Usar a Página de Upload:
+Opçêo B - Usar a Página de Upload:
 1. Peça para o cliente usar a página de upload: `http://192.168.1.91:3020/register-pix-upload`
 2. Ele mesmo faz o upload
 
@@ -46,19 +46,19 @@ Se você quiser **receber emails automaticamente** e processar:
    - MX Records: Adicione os registros DNS que o Resend fornece
 
 ### 2️⃣ Email Configurado
-Clientes poderão enviar para: `comprovantes@seudominio.com`
+Clientes poderêo enviar para: `comprovantes@seudominio.com`
 
 ### 3️⃣ Sistema Processa Automaticamente
 - Email chega
 - Webhook extrai anexos
 - Salva em `cadastros_pendentes`
-- Aparece na tela de validação
+- Aparece na tela de validaçêo
 
 ---
 
-## 🎯 Qual Opção Escolher?
+## 🎯 Qual Opçêo Escolher?
 
-### Opção 1: PIX com Upload (Recomendado) ✅
+### Opçêo 1: PIX com Upload (Recomendado) ✅
 **Vantagens:**
 - Já está funcionando
 - Cliente faz upload direto
@@ -68,9 +68,9 @@ Clientes poderão enviar para: `comprovantes@seudominio.com`
 - Cliente acessa: `http://192.168.1.91:3020/register-pix-upload`
 - Faz todo o processo no site
 
-### Opção 2: Manual (Email Normal)
+### Opçêo 2: Manual (Email Normal)
 **Vantagens:**
-- Não precisa configurar nada
+- Nêo precisa configurar nada
 - Usa seu email normal
 
 **Desvantagens:**
@@ -83,7 +83,7 @@ Clientes poderão enviar para: `comprovantes@seudominio.com`
 3. Sistema gera link
 4. Você envia link por email para ele
 
-### Opção 3: Webhook Automático
+### Opçêo 3: Webhook Automático
 **Vantagens:**
 - Totalmente automático
 - Cliente envia por email
@@ -92,13 +92,13 @@ Clientes poderão enviar para: `comprovantes@seudominio.com`
 **Desvantagens:**
 - Precisa configurar Resend Inbound
 - Precisa domínio próprio
-- Requer configuração DNS
+- Requer configuraçêo DNS
 
 ---
 
-## 💡 Recomendação
+## 💡 Recomendaçêo
 
-**Use a Opção 1 (PIX com Upload)** que já está funcionando!
+**Use a Opçêo 1 (PIX com Upload)** que já está funcionando!
 
 Compartilhe este link com seus clientes:
 ```
@@ -122,14 +122,14 @@ Eles fazem:
 
 Se você REALMENTE quer que clientes enviem por email:
 
-### Solução Simples:
+### Soluçêo Simples:
 1. Peça para enviarem para seu email normal
 2. Quando receber, acesse: `http://192.168.1.91:3020/dashboard/new`
 3. Crie o membro manualmente
 4. Sistema gera link automaticamente
 5. Cliente recebe email com link
 
-### Solução Automática (Avançada):
+### Soluçêo Automática (Avançada):
 - Vou criar o webhook em seguida
 - Você precisa configurar Resend Inbound Email
 - DNS do seu domínio
@@ -142,7 +142,7 @@ Se você REALMENTE quer que clientes enviem por email:
 R: Sim, mas precisa configurar webhook se quiser automático
 
 **P: Precisa ser meu domínio?**
-R: Para webhook automático, sim. Para manual, não.
+R: Para webhook automático, sim. Para manual, nêo.
 
 **P: É difícil configurar?**
 R: Webhook requer conhecimento de DNS. Upload é mais simples.

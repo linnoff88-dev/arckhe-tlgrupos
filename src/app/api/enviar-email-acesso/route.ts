@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sendInviteLink } from '@/services/email-service';
 import { z } from 'zod';
 
-// Schema de validação
+// Schema de validaçêo
 const enviarEmailAcessoSchema = z.object({
   email: z.string().email('Email inválido'),
   nome: z.string().min(1, 'Nome é obrigatório'),
@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validated = enviarEmailAcessoSchema.parse(body);
 
-    // Calcular data de vencimento se não fornecida
+    // Calcular data de vencimento se nêo fornecida
     let dataExpiracao = validated.data_vencimento;
     if (!dataExpiracao) {
       const hoje = new Date();

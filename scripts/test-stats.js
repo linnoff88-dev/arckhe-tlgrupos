@@ -34,9 +34,9 @@ async function testTables() {
 
   if (invitesError) {
     console.log('❌ Erro:', invitesError.message);
-    console.log('\n📋 A tabela invites não está acessível.');
+    console.log('\n📋 A tabela invites nêo está acessível.');
     console.log('Possíveis causas:');
-    console.log('  1. Tabela não foi criada');
+    console.log('  1. Tabela nêo foi criada');
     console.log('  2. RLS (Row Level Security) está bloqueando o acesso');
     console.log('\nPor favor, execute este SQL no Supabase:');
     console.log('----------------------------------------');

@@ -34,7 +34,7 @@ export async function updateTelegramGroupsInEnv(groupIds: string[]) {
     await fs.writeFile(envPath, envContent, 'utf-8');
 
     console.log('[Update Env] ✅ .env.local atualizado com sucesso!');
-    console.log('[Update Env] Nova configuração:', newGroupLine);
+    console.log('[Update Env] Nova configuraçêo:', newGroupLine);
 
     return { success: true };
   } catch (error: any) {
@@ -81,7 +81,7 @@ export async function getActiveGroupIds() {
  * Sincroniza grupos do banco com o .env.local
  */
 export async function syncGroupsToEnv() {
-  console.log('[Sync Groups] Iniciando sincronização...');
+  console.log('[Sync Groups] Iniciando sincronizaçêo...');
 
   // Buscar grupos ativos
   const result = await getActiveGroupIds();
@@ -91,9 +91,9 @@ export async function syncGroupsToEnv() {
     return { success: false, error: result.error };
   }
 
-  // Se não houver grupos ativos, usar valor padrão
+  // Se nêo houver grupos ativos, usar valor padrêo
   if (result.groupIds.length === 0) {
-    console.warn('[Sync Groups] ⚠️ Nenhum grupo ativo encontrado! Mantendo configuração atual.');
+    console.warn('[Sync Groups] ⚠️ Nenhum grupo ativo encontrado! Mantendo configuraçêo atual.');
     return { success: true, warning: 'No active groups' };
   }
 
@@ -105,7 +105,7 @@ export async function syncGroupsToEnv() {
     return { success: false, error: updateResult.error };
   }
 
-  console.log('[Sync Groups] ✅ Sincronização concluída!');
+  console.log('[Sync Groups] ✅ Sincronizaçêo concluída!');
 
   return {
     success: true,

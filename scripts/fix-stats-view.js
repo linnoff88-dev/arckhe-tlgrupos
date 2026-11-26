@@ -5,7 +5,7 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!supabaseUrl || !supabaseServiceKey) {
-  console.error('❌ Variáveis de ambiente não configuradas');
+  console.error('❌ Variáveis de ambiente nêo configuradas');
   process.exit(1);
 }
 
@@ -38,11 +38,11 @@ SELECT
   (SELECT COUNT(*) FROM members WHERE status = 'erro_remocao') AS erro_remocao,
   (SELECT COUNT(*) FROM members WHERE status = 'pausado') AS total_pausados,
 
-  -- Ativos que estão no grupo (tem telegram_user_id)
+  -- Ativos que estêo no grupo (tem telegram_user_id)
   (SELECT COUNT(*) FROM members
    WHERE status = 'ativo' AND telegram_user_id IS NOT NULL) AS ativos_no_grupo,
 
-  -- Ativos que NÃO estão no grupo (sem telegram_user_id)
+  -- Ativos que NêO estêo no grupo (sem telegram_user_id)
   (SELECT COUNT(*) FROM members
    WHERE status = 'ativo' AND telegram_user_id IS NULL) AS ativos_sem_grupo,
 
@@ -109,7 +109,7 @@ SELECT * FROM stats;
         'ativos_mas_vencidos'
       ];
 
-      console.log('\n📊 Verificação de campos:');
+      console.log('\n📊 Verificaçêo de campos:');
       expectedFields.forEach(field => {
         const present = field in data;
         console.log(`  ${present ? '✅' : '❌'} ${field}: ${present ? data[field] : 'AUSENTE'}`);

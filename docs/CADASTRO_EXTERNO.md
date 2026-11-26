@@ -50,16 +50,16 @@ cat migrations/create-system-config.sql
 ### 2. Acessar as Configurações no Dashboard
 
 1. Acesse: `http://157.180.72.42/dashboard/settings`
-2. Vá até a seção **"URL do Formulário de Cadastro"**
+2. Vá até a seçêo **"URL do Formulário de Cadastro"**
 
 ### 3. Baixar o arquivo cadastro.html
 
-1. Clique no botão **"Baixar cadastro.html"**
+1. Clique no botêo **"Baixar cadastro.html"**
 2. O arquivo será baixado para seu computador
 
 ### 4. Hospedar o arquivo
 
-**Opção A: No mesmo servidor (Nginx)**
+**Opçêo A: No mesmo servidor (Nginx)**
 
 ```bash
 # Copiar para pasta pública do Nginx
@@ -72,12 +72,12 @@ sudo chmod 644 /var/www/html/cadastro.html
 curl http://157.180.72.42/cadastro.html
 ```
 
-**Opção B: Em outro servidor**
+**Opçêo B: Em outro servidor**
 
 - Faça upload via FTP/SFTP para qualquer servidor web
 - Exemplo: `http://meusite.com/cadastro.html`
 
-**Opção C: Em um CDN**
+**Opçêo C: Em um CDN**
 
 - Faça upload para Cloudflare Pages, Netlify, Vercel, etc.
 - Exemplo: `https://cadastro.netlify.app`
@@ -102,7 +102,7 @@ curl http://157.180.72.42/cadastro.html
 
 ### system_config (Tabela)
 
-| Chave             | Valor Padrão                        | Descrição                                    |
+| Chave             | Valor Padrêo                        | Descriçêo                                    |
 |-------------------|-------------------------------------|----------------------------------------------|
 | cadastro_url      | http://157.180.72.42/cadastro.html | URL completa do formulário                   |
 | cadastro_externo  | true                                | Se true, usa URL configurada. Se false, usa /cadastro do sistema |
@@ -117,12 +117,12 @@ curl http://157.180.72.42/cadastro.html
 
 O arquivo HTML standalone contém:
 - ✅ Formulário completo com todos os campos
-- ✅ Estilos CSS inline (não precisa de arquivos externos)
+- ✅ Estilos CSS inline (nêo precisa de arquivos externos)
 - ✅ JavaScript para enviar dados via fetch para `/api/cadastro`
 - ✅ Suporte a parâmetros do Telegram (`telegram_id`, `username`, `nome`)
 - ✅ Badge mostrando "Telegram Conectado"
 - ✅ Mensagens de sucesso/erro
-- ✅ Exibição do link de convite após cadastro
+- ✅ Exibiçêo do link de convite após cadastro
 
 **URL da API hardcoded:**
 ```javascript
@@ -131,9 +131,9 @@ const API_URL = 'http://157.180.72.42'; // Ou o que estiver em NEXTAUTH_URL
 
 ## 🔐 Segurança
 
-- O formulário HTML pode ser público (sem autenticação)
+- O formulário HTML pode ser público (sem autenticaçêo)
 - A API `/api/cadastro` valida todos os dados com Zod
-- O arquivo é estático (não contém secrets ou chaves)
+- O arquivo é estático (nêo contém secrets ou chaves)
 - CORS: A API aceita requisições de qualquer origem
 
 ## 🌍 Exemplos de Uso
@@ -170,16 +170,16 @@ http://157.180.72.42/cadastro?telegram_id=123&username=joao&nome=Jo%C3%A3o
 
 ## 🐛 Troubleshooting
 
-### Problema: Link não funciona
+### Problema: Link nêo funciona
 
-**Solução:**
+**Soluçêo:**
 1. Verifique se o arquivo está acessível: `curl http://sua-url/cadastro.html`
 2. Verifique permissões do arquivo (chmod 644)
 3. Verifique se o Nginx está servindo arquivos HTML
 
-### Problema: Formulário não envia dados
+### Problema: Formulário nêo envia dados
 
-**Solução:**
+**Soluçêo:**
 1. Abra o Console do navegador (F12)
 2. Verifique erros de CORS
 3. Verifique se a URL da API está correta no HTML
@@ -187,17 +187,17 @@ http://157.180.72.42/cadastro?telegram_id=123&username=joao&nome=Jo%C3%A3o
 
 ### Problema: Bot envia URL errada
 
-**Solução:**
-1. Verifique configuração no banco:
+**Soluçêo:**
+1. Verifique configuraçêo no banco:
    ```sql
    SELECT * FROM system_config WHERE chave IN ('cadastro_url', 'cadastro_externo');
    ```
 2. Verifique se salvou as configurações no dashboard
 3. Reinicie o bot se necessário
 
-### Problema: Tabela system_config não existe
+### Problema: Tabela system_config nêo existe
 
-**Solução:**
+**Soluçêo:**
 ```bash
 # Execute o SQL manualmente no Supabase Dashboard
 cat migrations/create-system-config.sql
@@ -228,15 +228,15 @@ Se precisar regenerar o arquivo:
 
 ## 📚 Arquivos Relacionados
 
-- **Migração SQL**: `migrations/create-system-config.sql`
+- **Migraçêo SQL**: `migrations/create-system-config.sql`
 - **API de Config**: `src/app/api/config/route.ts`
 - **API Gerar HTML**: `src/app/api/generate-cadastro-html/route.ts`
 - **Dashboard Settings**: `src/app/dashboard/settings/page.tsx`
-- **Webhook Telegram**: `src/lib/telegram-webhook.ts` (função `getCadastroUrl()`)
+- **Webhook Telegram**: `src/lib/telegram-webhook.ts` (funçêo `getCadastroUrl()`)
 
-## ✅ Checklist de Configuração
+## ✅ Checklist de Configuraçêo
 
-- [ ] Executar SQL de criação da tabela `system_config`
+- [ ] Executar SQL de criaçêo da tabela `system_config`
 - [ ] Baixar `cadastro.html` pelo dashboard
 - [ ] Hospedar o arquivo em um servidor acessível
 - [ ] Configurar URL no dashboard `/dashboard/settings`

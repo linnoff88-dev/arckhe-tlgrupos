@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Script de Diagnóstico de Saúde da Produção
- * Verifica se todos os serviços estão funcionando corretamente
+ * Script de Diagnóstico de Saúde da Produçêo
+ * Verifica se todos os serviços estêo funcionando corretamente
  */
 
 require('dotenv').config({ path: '.env.local' });
@@ -12,7 +12,7 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
-console.log('🏥 DIAGNÓSTICO DE SAÚDE - TLGrupos Produção');
+console.log('🏥 DIAGNÓSTICO DE SAÚDE - TLGrupos Produçêo');
 console.log('═══════════════════════════════════════════════════\n');
 
 async function checkHealth() {
@@ -22,15 +22,15 @@ async function checkHealth() {
     warnings: 0
   };
 
-  // 1. Verificar conexão com Supabase
-  console.log('📊 1. Testando conexão com Supabase...');
+  // 1. Verificar conexêo com Supabase
+  console.log('📊 1. Testando conexêo com Supabase...');
   try {
     const { data, error } = await supabase.from('members').select('count', { count: 'exact', head: true });
     if (error) throw error;
-    console.log('   ✅ Conexão OK - Supabase respondendo');
+    console.log('   ✅ Conexêo OK - Supabase respondendo');
     results.passed++;
   } catch (error) {
-    console.log('   ❌ ERRO na conexão:', error.message);
+    console.log('   ❌ ERRO na conexêo:', error.message);
     results.failed++;
   }
 
@@ -45,10 +45,10 @@ async function checkHealth() {
     console.log(`      • Membros Ativos: ${stats.total_ativos}`);
     console.log(`      • Vencidos: ${stats.total_vencidos}`);
     console.log(`      • Removidos: ${stats.total_removidos}`);
-    console.log(`      • Erro Remoção: ${stats.erro_remocao}`);
+    console.log(`      • Erro Remoçêo: ${stats.erro_remocao}`);
 
     if (stats.ativos_mas_vencidos > 0) {
-      console.log(`   ⚠️  ATENÇÃO: ${stats.ativos_mas_vencidos} membros ativos mas vencidos (requer ação)`);
+      console.log(`   ⚠️  ATENÇêO: ${stats.ativos_mas_vencidos} membros ativos mas vencidos (requer açêo)`);
       results.warnings++;
     }
 
@@ -133,7 +133,7 @@ async function checkHealth() {
       .eq('status', 'pendente');
 
     if (pendentes > 0) {
-      console.log(`   ⚠️  ATENÇÃO: ${pendentes} pagamentos pendentes de aprovação`);
+      console.log(`   ⚠️  ATENÇêO: ${pendentes} pagamentos pendentes de aprovaçêo`);
       results.warnings++;
     }
 
@@ -161,7 +161,7 @@ async function checkHealth() {
       const preview = process.env[varName].substring(0, 20) + '...';
       console.log(`   ✅ ${varName}: ${preview}`);
     } else {
-      console.log(`   ❌ ${varName}: NÃO CONFIGURADA`);
+      console.log(`   ❌ ${varName}: NêO CONFIGURADA`);
       envOk = false;
     }
   });
@@ -169,12 +169,12 @@ async function checkHealth() {
   if (envOk) {
     results.passed++;
   } else {
-    console.log('   ⚠️  Algumas variáveis de ambiente não estão configuradas');
+    console.log('   ⚠️  Algumas variáveis de ambiente nêo estêo configuradas');
     results.failed++;
   }
 
-  // 7. Verificar configuração do Bot
-  console.log('\n🤖 7. Verificando configuração do Bot Telegram...');
+  // 7. Verificar configuraçêo do Bot
+  console.log('\n🤖 7. Verificando configuraçêo do Bot Telegram...');
   const groupIds = process.env.TELEGRAM_GROUP_ID?.split(',').filter(id => id.trim());
   if (groupIds && groupIds.length > 0) {
     console.log(`   ✅ Bot configurado para ${groupIds.length} grupos:`);
@@ -207,7 +207,7 @@ async function checkHealth() {
 
     results.passed++;
   } catch (error) {
-    console.log('   ⚠️  Tabela de logs não disponível ou vazia:', error.message);
+    console.log('   ⚠️  Tabela de logs nêo disponível ou vazia:', error.message);
     results.warnings++;
   }
 
@@ -231,9 +231,9 @@ async function checkHealth() {
   } else {
     console.log('   🔴 SISTEMA COM PROBLEMAS\n');
     console.log('   🚨 Ações necessárias:');
-    console.log('      • Verificar conexão com Supabase');
+    console.log('      • Verificar conexêo com Supabase');
     console.log('      • Verificar variáveis de ambiente');
-    console.log('      • Verificar configuração do bot');
+    console.log('      • Verificar configuraçêo do bot');
     process.exit(1);
   }
 }

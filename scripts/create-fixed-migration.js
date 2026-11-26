@@ -24,7 +24,7 @@ const migrationOrder = [
   '017_add_group_to_members.sql',
 ];
 
-console.log('🔧 Criando arquivo de migração com ordem corrigida...\n');
+console.log('🔧 Criando arquivo de migraçêo com ordem corrigida...\n');
 
 let consolidatedSql = `-- ===============================================
 -- MIGRAÇÕES CONSOLIDADAS - TLGrupos
@@ -39,7 +39,7 @@ migrationOrder.forEach((file, index) => {
   const filePath = path.join(migrationsDir, file);
 
   if (!fs.existsSync(filePath)) {
-    console.log(`⚠️  Arquivo não encontrado: ${file}`);
+    console.log(`⚠️  Arquivo nêo encontrado: ${file}`);
     return;
   }
 
@@ -47,7 +47,7 @@ migrationOrder.forEach((file, index) => {
 
   consolidatedSql += `
 -- ===============================================
--- MIGRAÇÃO ${String(index + 1).padStart(2, '0')}: ${file}
+-- MIGRAÇêO ${String(index + 1).padStart(2, '0')}: ${file}
 -- ===============================================
 
 ${sql}

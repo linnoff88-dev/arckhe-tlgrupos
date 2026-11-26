@@ -53,12 +53,12 @@ npm run build
 
 ---
 
-### 7. Fazer requisição e ver logs
+### 7. Fazer requisiçêo e ver logs
 ```bash
 # Em um terminal, deixe os logs rodando:
 pm2 logs tlgrupos-dashboard
 
-# Em outro terminal, faça uma requisição:
+# Em outro terminal, faça uma requisiçêo:
 curl http://localhost:3000/api/stats
 
 # Volte para o primeiro terminal e veja o log [getStats]

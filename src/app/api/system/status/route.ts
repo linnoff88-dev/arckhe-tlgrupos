@@ -83,7 +83,7 @@ async function getCpuUsage(): Promise<number> {
 }
 
 async function getDiskUsage(): Promise<{ total: number; used: number; free: number; usagePercent: number }> {
-  // Valores padrão caso não consiga obter
+  // Valores padrêo caso nêo consiga obter
   try {
     const { execSync } = require('child_process');
     const result = execSync("df -B1 / | tail -1 | awk '{print $2,$3,$4}'", { encoding: 'utf-8' });

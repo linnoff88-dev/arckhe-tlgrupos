@@ -2,13 +2,13 @@
 
 ## ⚠️ IMPORTANTE: Execute PRIMEIRO antes de usar!
 
-A seção de configuração do cadastro só aparecerá funcionando após criar a tabela no banco.
+A seçêo de configuraçêo do cadastro só aparecerá funcionando após criar a tabela no banco.
 
 ---
 
 ## 📋 PASSO 1: Criar Tabela no Supabase
 
-### Opção A: Via Supabase Dashboard (RECOMENDADO)
+### Opçêo A: Via Supabase Dashboard (RECOMENDADO)
 
 1. **Abra o Supabase Dashboard**
    - Vá para: https://supabase.com/dashboard
@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS system_config (
 -- Índice para busca rápida por chave
 CREATE INDEX IF NOT EXISTS idx_system_config_chave ON system_config(chave);
 
--- Inserir configurações padrão
+-- Inserir configurações padrêo
 INSERT INTO system_config (chave, valor, descricao, tipo)
 VALUES
   ('cadastro_url', 'http://157.180.72.42/cadastro.html', 'URL completa da página de cadastro (pode ser externa ao sistema)', 'url'),
@@ -49,8 +49,8 @@ ON CONFLICT (chave) DO NOTHING;
 
 -- Comentários
 COMMENT ON TABLE system_config IS 'Configurações globais do sistema';
-COMMENT ON COLUMN system_config.chave IS 'Chave única da configuração';
-COMMENT ON COLUMN system_config.valor IS 'Valor da configuração em formato texto';
+COMMENT ON COLUMN system_config.chave IS 'Chave única da configuraçêo';
+COMMENT ON COLUMN system_config.valor IS 'Valor da configuraçêo em formato texto';
 COMMENT ON COLUMN system_config.tipo IS 'Tipo de dado: text, url, boolean, number, json';
 
 -- Habilitar RLS (Row Level Security)
@@ -84,7 +84,7 @@ Deve retornar 3 linhas:
 
 ---
 
-### Opção B: Via Script Node.js (se preferir)
+### Opçêo B: Via Script Node.js (se preferir)
 
 ```bash
 node scripts/create-config-table.js
@@ -100,7 +100,7 @@ Depois que a tabela for criada:
 
 1. Acesse: **http://157.180.72.42/dashboard/settings**
 
-2. Você verá uma nova seção no TOPO da página:
+2. Você verá uma nova seçêo no TOPO da página:
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -132,13 +132,13 @@ Depois que a tabela for criada:
 
 1. Na página de settings, clique em **"Baixar cadastro.html"**
 2. O arquivo será baixado para seu computador
-3. Este é um arquivo HTML standalone (não precisa de nada mais!)
+3. Este é um arquivo HTML standalone (nêo precisa de nada mais!)
 
 ---
 
 ## 📋 PASSO 4: Hospedar o arquivo
 
-### Opção A: No mesmo servidor (Nginx)
+### Opçêo A: No mesmo servidor (Nginx)
 
 ```bash
 # Copiar arquivo para pasta pública
@@ -151,7 +151,7 @@ sudo chmod 644 /var/www/html/cadastro.html
 curl http://157.180.72.42/cadastro.html
 ```
 
-### Opção B: Em outro servidor/CDN
+### Opçêo B: Em outro servidor/CDN
 
 - Faça upload via FTP/SFTP
 - Ou use Cloudflare Pages, Netlify, Vercel, etc.
@@ -193,25 +193,25 @@ pm2 logs
 
 ## ❓ Problemas Comuns
 
-### Problema 1: Não vejo a seção no dashboard
+### Problema 1: Nêo vejo a seçêo no dashboard
 
-**Causa:** Tabela `system_config` não existe
+**Causa:** Tabela `system_config` nêo existe
 
-**Solução:** Execute o SQL do PASSO 1
+**Soluçêo:** Execute o SQL do PASSO 1
 
 **Verificar:**
 ```bash
 # No console do navegador (F12):
 fetch('/api/config').then(r => r.json()).then(console.log)
 
-# Se retornar erro 500, a tabela não existe
+# Se retornar erro 500, a tabela nêo existe
 ```
 
 ### Problema 2: Erro ao salvar configurações
 
 **Causa:** Políticas RLS muito restritivas
 
-**Solução:** Execute este SQL:
+**Soluçêo:** Execute este SQL:
 ```sql
 -- Remover políticas antigas
 DROP POLICY IF EXISTS "Permitir escrita de configurações para service_role" ON system_config;
@@ -227,7 +227,7 @@ CREATE POLICY "Permitir tudo para service_role"
 
 ### Problema 3: Link do bot está errado
 
-**Verificar configuração:**
+**Verificar configuraçêo:**
 ```sql
 SELECT chave, valor FROM system_config WHERE chave IN ('cadastro_url', 'cadastro_externo');
 ```
@@ -238,11 +238,11 @@ cadastro_url       | http://157.180.72.42/cadastro.html
 cadastro_externo   | true
 ```
 
-### Problema 4: Formulário não envia dados
+### Problema 4: Formulário nêo envia dados
 
 **Causa:** URL da API errada no HTML
 
-**Solução:** Baixe o cadastro.html novamente (a API URL é gerada automaticamente)
+**Soluçêo:** Baixe o cadastro.html novamente (a API URL é gerada automaticamente)
 
 ---
 
@@ -251,7 +251,7 @@ cadastro_externo   | true
 - [ ] Executei o SQL no Supabase Dashboard
 - [ ] Verifiquei que a tabela `system_config` foi criada
 - [ ] Acessei http://157.180.72.42/dashboard/settings
-- [ ] Vejo a seção "URL do Formulário de Cadastro" no topo
+- [ ] Vejo a seçêo "URL do Formulário de Cadastro" no topo
 - [ ] Baixei o arquivo `cadastro.html`
 - [ ] Hospedei o arquivo em `/var/www/html/cadastro.html`
 - [ ] Testei acesso: `curl http://157.180.72.42/cadastro.html`
@@ -269,7 +269,7 @@ cadastro_externo   | true
 Quando tudo estiver configurado:
 
 1. Usuário digita `/cadastro` no Telegram
-2. Bot envia: `http://157.180.72.42/cadastro.html?telegram_id=123&username=joao&nome=João`
+2. Bot envia: `http://157.180.72.42/cadastro.html?telegram_id=123&username=joao&nome=Joêo`
 3. Usuário clica e preenche formulário
 4. Formulário envia para: `http://157.180.72.42/api/cadastro`
 5. Sistema cria membro e retorna link do grupo
@@ -277,4 +277,4 @@ Quando tudo estiver configurado:
 
 ---
 
-**Dúvidas?** Leia a documentação completa em: `docs/CADASTRO_EXTERNO.md`
+**Dúvidas?** Leia a documentaçêo completa em: `docs/CADASTRO_EXTERNO.md`

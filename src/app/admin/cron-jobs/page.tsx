@@ -171,7 +171,7 @@ export default function CronJobsPage() {
   };
 
   const handleDelete = async (job: CronJob) => {
-    if (!confirm(`Tem certeza que deseja excluir "${job.nome}"?\n\nEsta ação não pode ser desfeita.`)) {
+    if (!confirm(`Tem certeza que deseja excluir "${job.nome}"?\n\nEsta açêo nêo pode ser desfeita.`)) {
       return;
     }
 
@@ -397,7 +397,7 @@ export default function CronJobsPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Descrição
+                  Descriçêo
                 </label>
                 <textarea
                   value={formData.descricao}

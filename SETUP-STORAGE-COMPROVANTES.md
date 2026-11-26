@@ -4,10 +4,10 @@
 
 Se ao enviar comprovante aparece erro:
 ```
-Bucket de armazenamento não configurado
+Bucket de armazenamento nêo configurado
 ```
 
-Significa que o bucket `comprovantes` não existe no Supabase Storage.
+Significa que o bucket `comprovantes` nêo existe no Supabase Storage.
 
 ---
 
@@ -65,20 +65,20 @@ TO public
 USING (bucket_id = 'comprovantes');
 ```
 
-#### Policy 3: Permitir Atualização (Service Role)
+#### Policy 3: Permitir Atualizaçêo (Service Role)
 
 ```sql
-CREATE POLICY "Permitir atualização pelo service role"
+CREATE POLICY "Permitir atualizaçêo pelo service role"
 ON storage.objects
 FOR UPDATE
 TO authenticated
 USING (bucket_id = 'comprovantes');
 ```
 
-#### Policy 4: Permitir Deleção (Service Role)
+#### Policy 4: Permitir Deleçêo (Service Role)
 
 ```sql
-CREATE POLICY "Permitir deleção pelo service role"
+CREATE POLICY "Permitir deleçêo pelo service role"
 ON storage.objects
 FOR DELETE
 TO authenticated
@@ -129,7 +129,7 @@ async function testUpload() {
   if (error) {
     console.error('❌ Erro:', error.message);
     if (error.message.includes('Bucket not found')) {
-      console.log('\n⚠️  O bucket "comprovantes" não existe!');
+      console.log('\n⚠️  O bucket "comprovantes" nêo existe!');
       console.log('   Crie o bucket seguindo o guia SETUP-STORAGE-COMPROVANTES.md\n');
     }
     return;
@@ -171,36 +171,36 @@ node test-upload-comprovante.js
 
 ### Erro: "Bucket not found"
 
-**Causa**: Bucket não foi criado no Supabase Storage
+**Causa**: Bucket nêo foi criado no Supabase Storage
 
-**Solução**: Siga o passo 2 acima para criar o bucket
+**Soluçêo**: Siga o passo 2 acima para criar o bucket
 
 ### Erro: "new row violates row-level security policy"
 
 **Causa**: Políticas RLS muito restritivas
 
-**Solução**:
+**Soluçêo**:
 1. Vá em Storage → comprovantes → Policies
 2. Certifique-se que tem policy para INSERT com `TO public`
 3. Ou temporariamente desabilite RLS:
    ```sql
    ALTER TABLE storage.objects DISABLE ROW LEVEL SECURITY;
    ```
-   ⚠️ **Não recomendado em produção!**
+   ⚠️ **Nêo recomendado em produçêo!**
 
 ### Erro: "File size exceeds limit"
 
 **Causa**: Arquivo muito grande
 
-**Solução**:
+**Soluçêo**:
 1. Vá em Storage → comprovantes → Settings
 2. Aumente o **File size limit** para 10MB ou mais
 
 ### Erro: "Invalid MIME type"
 
-**Causa**: Tipo de arquivo não permitido
+**Causa**: Tipo de arquivo nêo permitido
 
-**Solução**:
+**Soluçêo**:
 1. Vá em Storage → comprovantes → Settings
 2. Em **Allowed MIME types**, adicione:
    - `image/*` (todas as imagens)
@@ -211,7 +211,7 @@ node test-upload-comprovante.js
 
 ## 📊 Estrutura do Bucket
 
-Após configurado, os arquivos ficarão assim:
+Após configurado, os arquivos ficarêo assim:
 
 ```
 comprovantes/
@@ -221,7 +221,7 @@ comprovantes/
 └── ...
 ```
 
-**Padrão de nome**: `comprovante_{cadastro_id}_{timestamp}.{extensão}`
+**Padrêo de nome**: `comprovante_{cadastro_id}_{timestamp}.{extensêo}`
 
 ---
 

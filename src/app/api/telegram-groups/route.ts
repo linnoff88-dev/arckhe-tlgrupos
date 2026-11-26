@@ -77,7 +77,7 @@ export async function POST(request: NextRequest) {
       const restartData = await restartResponse.json();
       console.log('[Grupo Criado] Bot restart:', restartData);
     } catch (restartError) {
-      console.warn('[Grupo Criado] Não foi possível reiniciar bot automaticamente:', restartError);
+      console.warn('[Grupo Criado] Nêo foi possível reiniciar bot automaticamente:', restartError);
     }
 
     return NextResponse.json({ success: true, data });
@@ -136,7 +136,7 @@ export async function PUT(request: NextRequest) {
       const restartData = await restartResponse.json();
       console.log('[Grupo Atualizado] Bot restart:', restartData);
     } catch (restartError) {
-      console.warn('[Grupo Atualizado] Não foi possível reiniciar bot automaticamente:', restartError);
+      console.warn('[Grupo Atualizado] Nêo foi possível reiniciar bot automaticamente:', restartError);
     }
 
     return NextResponse.json({ success: true, data });
@@ -170,7 +170,7 @@ export async function DELETE(request: NextRequest) {
 
     if (updateError) {
       console.warn('[Grupo Delete] Aviso ao desassociar membros:', updateError.message);
-      // Continua mesmo se não houver membros para atualizar
+      // Continua mesmo se nêo houver membros para atualizar
     }
 
     const { error } = await supabase
@@ -204,7 +204,7 @@ export async function DELETE(request: NextRequest) {
       const restartData = await restartResponse.json();
       console.log('[Grupo Deletado] Bot restart:', restartData);
     } catch (restartError) {
-      console.warn('[Grupo Deletado] Não foi possível reiniciar bot automaticamente:', restartError);
+      console.warn('[Grupo Deletado] Nêo foi possível reiniciar bot automaticamente:', restartError);
     }
 
     return NextResponse.json({ success: true });

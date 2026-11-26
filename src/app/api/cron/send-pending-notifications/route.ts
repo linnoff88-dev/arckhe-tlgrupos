@@ -8,19 +8,19 @@ import { trackCronExecution } from '@/lib/cron-tracker';
  *
  * Envia notificações pendentes para pagamentos aprovados que:
  * - Têm link de convite gerado
- * - MAS ainda não tiveram email/telegram enviado
+ * - MAS ainda nêo tiveram email/telegram enviado
  *
  * Este endpoint complementa o process-approved-payments, garantindo que
  * todos os pagamentos aprovados recebam suas notificações.
  */
 export async function POST(request: NextRequest) {
   try {
-    // Verificar autenticação via CRON_SECRET
+    // Verificar autenticaçêo via CRON_SECRET
     const authHeader = request.headers.get('authorization');
     if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
       if (process.env.NODE_ENV === 'production') {
         return NextResponse.json(
-          { success: false, error: 'Não autorizado' },
+          { success: false, error: 'Nêo autorizado' },
           { status: 401 }
         );
       }
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
       detalhes: [] as any[],
     };
 
-    // Buscar pagamentos aprovados com link, mas sem notificação enviada
+    // Buscar pagamentos aprovados com link, mas sem notificaçêo enviada
     const { data: payments, error: paymentsError } = await supabase
       .from('payments')
       .select(`
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
       `)
       .eq('status', 'aprovado')
       .not('invite_link', 'is', null) // Tem link
-      .or('email_sent.is.null,email_sent.eq.false,notification_sent.is.null,notification_sent.eq.false') // Sem notificação
+      .or('email_sent.is.null,email_sent.eq.false,notification_sent.is.null,notification_sent.eq.false') // Sem notificaçêo
       .order('created_at', { ascending: true })
       .limit(50);
 
@@ -60,10 +60,10 @@ export async function POST(request: NextRequest) {
     }
 
     if (!payments || payments.length === 0) {
-      console.log('[Cron Send Notifications] Nenhum pagamento pendente de notificação.');
+      console.log('[Cron Send Notifications] Nenhum pagamento pendente de notificaçêo.');
       return NextResponse.json({
         success: true,
-        message: 'Nenhum pagamento pendente de notificação',
+        message: 'Nenhum pagamento pendente de notificaçêo',
         results,
       });
     }
@@ -76,12 +76,12 @@ export async function POST(request: NextRequest) {
       const member = payment.member as any;
 
       if (!member) {
-        console.error(`[Cron Send Notifications] Membro não encontrado para pagamento ${payment.id}`);
+        console.error(`[Cron Send Notifications] Membro nêo encontrado para pagamento ${payment.id}`);
         results.erros++;
         results.detalhes.push({
           payment_id: payment.id,
           status: 'erro',
-          erro: 'Membro não encontrado',
+          erro: 'Membro nêo encontrado',
         });
         continue;
       }
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
         results.detalhes.push({
           payment_id: payment.id,
           status: 'erro',
-          erro: 'Link de convite não encontrado',
+          erro: 'Link de convite nêo encontrado',
         });
         continue;
       }
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
           telegram_enviado: notificationResult.telegram,
         });
 
-        console.log(`[Cron Send Notifications] ✓ Notificação enviada para ${member.nome}`);
+        console.log(`[Cron Send Notifications] ✓ Notificaçêo enviada para ${member.nome}`);
 
       } catch (error: any) {
         console.error(`[Cron Send Notifications] Erro ao enviar para ${member.nome}:`, error);
@@ -176,7 +176,7 @@ export async function POST(request: NextRequest) {
     const message = `Enviados: ${results.enviados}/${results.total}, Erros: ${results.erros}`;
     console.log(`[Cron Send Notifications] Finalizado. ${message}`);
 
-    // Registrar execução na tabela cron_jobs
+    // Registrar execuçêo na tabela cron_jobs
     await trackCronExecution('/api/cron/send-pending-notifications', true);
 
     return NextResponse.json({
@@ -188,7 +188,7 @@ export async function POST(request: NextRequest) {
   } catch (error: any) {
     console.error('[Cron Send Notifications] Erro geral:', error);
 
-    // Registrar execução com erro
+    // Registrar execuçêo com erro
     await trackCronExecution('/api/cron/send-pending-notifications', false);
 
     return NextResponse.json(

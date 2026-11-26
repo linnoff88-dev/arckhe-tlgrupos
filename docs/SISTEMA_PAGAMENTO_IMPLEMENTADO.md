@@ -3,9 +3,9 @@
 **Data:** 2025-12-04
 **Status:** ✅ Implementado e testado
 
-## 📋 Visão Geral
+## 📋 Visêo Geral
 
-Sistema completo que gera links de acesso únicos automaticamente após aprovação de pagamentos. O usuário recebe o link por email, clica, entra no grupo e o sistema atualiza todas as tabelas automaticamente.
+Sistema completo que gera links de acesso únicos automaticamente após aprovaçêo de pagamentos. O usuário recebe o link por email, clica, entra no grupo e o sistema atualiza todas as tabelas automaticamente.
 
 ---
 
@@ -13,7 +13,7 @@ Sistema completo que gera links de acesso únicos automaticamente após aprovaç
 
 ### 1. Tabela: `payment_access_codes`
 
-Armazena todos os links gerados após aprovação de pagamentos.
+Armazena todos os links gerados após aprovaçêo de pagamentos.
 
 **Colunas principais:**
 - `invite_link` - Link único do Telegram (identificador principal)
@@ -32,7 +32,7 @@ Armazena todos os links gerados após aprovação de pagamentos.
 
 ### 2. API Endpoint: `/api/processar-aprovacao`
 
-Gera link de acesso após aprovação de pagamento.
+Gera link de acesso após aprovaçêo de pagamento.
 
 **Entrada:**
 ```json
@@ -93,7 +93,7 @@ Detecta quando usuário entra usando link de pagamento e atualiza banco automati
 5. API salva na tabela payment_access_codes
          - COPIA data_vencimento de payments
          - COPIA dias_acesso de payments
-         - Não calcula nada
+         - Nêo calcula nada
          ↓
 6. API retorna link para frontend
          ↓
@@ -120,7 +120,7 @@ Detecta quando usuário entra usando link de pagamento e atualiza banco automati
 
 ---
 
-## ⚙️ Configuração Necessária
+## ⚙️ Configuraçêo Necessária
 
 ### 1. Variáveis de Ambiente (.env.local)
 
@@ -178,7 +178,7 @@ O bot precisa ser **ADMINISTRADOR** do grupo com as seguintes permissões:
 
 ```bash
 # Quando usuário entra
-[Webhook] Novo membro entrou: João (123456789)
+[Webhook] Novo membro entrou: Joêo (123456789)
 [Webhook] Link usado: https://t.me/+AbCdEfG123
 [Webhook] Link de PAGAMENTO detectado! Payment ID: uuid-xxx
 [Webhook] ✅ Banco atualizado com sucesso na tentativa 1
@@ -199,14 +199,14 @@ Se o bot falhar ao atualizar o banco após 3 tentativas, o admin recebe:
 ```
 ⚠️ ERRO ao registrar entrada no banco
 
-👤 Usuário: João Silva
+👤 Usuário: Joêo Silva
 🆔 ID Telegram: 123456789
 📱 Username: @joaosilva
 🔗 Link usado: https://t.me/+AbCdEfG123
 ❌ Erro: Connection timeout
 
 ✅ O usuário JÁ ESTÁ NO GRUPO
-⚠️ Mas NÃO foi registrado no banco de dados
+⚠️ Mas NêO foi registrado no banco de dados
 
 🔧 Tentativas: 3x
 💰 Payment ID: uuid-xxx
@@ -226,7 +226,7 @@ Se o bot falhar ao atualizar o banco após 3 tentativas, o admin recebe:
 - ✅ `link_acessado = true`
 - ✅ `data_acesso = NOW()`
 - ✅ `entrada_confirmada = true`
-- ❌ **NÃO atualiza** `data_vencimento` (já calculado)
+- ❌ **NêO atualiza** `data_vencimento` (já calculado)
 
 ### `members`
 - ✅ `telegram_user_id = 123456789`
@@ -237,24 +237,24 @@ Se o bot falhar ao atualizar o banco após 3 tentativas, o admin recebe:
 - ✅ `ultimo_pagamento_valor = 50.00`
 - ✅ `ultimo_pagamento_data = NOW()`
 - ✅ `ultimo_pagamento_forma = 'PIX'`
-- ❌ **NÃO atualiza** `data_vencimento` (vem do payment)
+- ❌ **NêO atualiza** `data_vencimento` (vem do payment)
 
 ---
 
 ## 🛠️ Troubleshooting
 
-### Link não funciona
+### Link nêo funciona
 - ✅ Verificar se bot é admin do grupo
-- ✅ Verificar se link não foi revogado
+- ✅ Verificar se link nêo foi revogado
 - ✅ Verificar se link já foi usado (member_limit: 1)
 
-### Bot não atualiza banco
-- ✅ Verificar conexão com Supabase
+### Bot nêo atualiza banco
+- ✅ Verificar conexêo com Supabase
 - ✅ Verificar logs do console
 - ✅ Verificar se admin recebeu alerta no Telegram
 - ✅ Verificar tabela `logs` para ver o erro
 
-### Usuário entrou mas banco não foi atualizado
+### Usuário entrou mas banco nêo foi atualizado
 - ✅ Admin recebeu alerta
 - ✅ Corrigir manualmente via dashboard
 - ✅ Verificar `payment_access_codes` com `usado = false`
@@ -265,7 +265,7 @@ Se o bot falhar ao atualizar o banco após 3 tentativas, o admin recebe:
 
 ### Link de Convite
 - ✅ Único (member_limit: 1)
-- ✅ Não expira por tempo (só por uso ou revogação)
+- ✅ Nêo expira por tempo (só por uso ou revogaçêo)
 - ✅ Rastreável (salvo em payment_access_codes)
 
 ### Dados
@@ -282,28 +282,28 @@ Se o bot falhar ao atualizar o banco após 3 tentativas, o admin recebe:
 
 ## 📝 Próximos Passos (Opcional)
 
-1. **Dashboard de Aprovação:**
-   - Botão "Aprovar e Gerar Link"
+1. **Dashboard de Aprovaçêo:**
+   - Botêo "Aprovar e Gerar Link"
    - Mostrar link gerado
-   - Botão "Copiar Link"
+   - Botêo "Copiar Link"
 
 2. **Envio Automático de Email:**
    - Integrar com serviço de email
    - Template personalizado
-   - Envio automático após aprovação
+   - Envio automático após aprovaçêo
 
 3. **Relatórios:**
    - Links gerados vs usados
-   - Tempo médio entre geração e uso
-   - Taxa de conversão
+   - Tempo médio entre geraçêo e uso
+   - Taxa de conversêo
 
-4. **Revogação Manual:**
+4. **Revogaçêo Manual:**
    - Interface para revogar links
    - Gerar novo link para mesmo pagamento
 
 ---
 
-## ✅ Checklist de Implementação
+## ✅ Checklist de Implementaçêo
 
 - [x] Migration `021_create_payment_access_codes.sql`
 - [x] API `/api/processar-aprovacao`
@@ -312,7 +312,7 @@ Se o bot falhar ao atualizar o banco após 3 tentativas, o admin recebe:
 - [x] Alertas para admin
 - [x] Logs completos
 - [x] TypeScript sem erros
-- [x] Documentação completa
+- [x] Documentaçêo completa
 
 ---
 

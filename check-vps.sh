@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Script de verificação da VPS antes do deploy
+# Script de verificaçêo da VPS antes do deploy
 # Execute este script NA VPS antes de começar o deploy
 
 echo "🔍 Verificando requisitos da VPS..."
@@ -18,15 +18,15 @@ if command -v node &> /dev/null; then
     NODE_VERSION=$(node --version)
     echo -e "${GREEN}✅ Instalado: $NODE_VERSION${NC}"
 
-    # Verificar se é versão 20+
+    # Verificar se é versêo 20+
     MAJOR_VERSION=$(node --version | cut -d'v' -f2 | cut -d'.' -f1)
     if [ "$MAJOR_VERSION" -ge 20 ]; then
-        echo -e "${GREEN}   Versão adequada (20+)${NC}"
+        echo -e "${GREEN}   Versêo adequada (20+)${NC}"
     else
-        echo -e "${YELLOW}   ⚠️  Recomendado atualizar para versão 20+${NC}"
+        echo -e "${YELLOW}   ⚠️  Recomendado atualizar para versêo 20+${NC}"
     fi
 else
-    echo -e "${RED}❌ Node.js não instalado${NC}"
+    echo -e "${RED}❌ Node.js nêo instalado${NC}"
     echo "   Instale com: curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - && sudo apt-get install -y nodejs"
 fi
 
@@ -38,7 +38,7 @@ if command -v npm &> /dev/null; then
     NPM_VERSION=$(npm --version)
     echo -e "${GREEN}✅ Instalado: $NPM_VERSION${NC}"
 else
-    echo -e "${RED}❌ npm não instalado${NC}"
+    echo -e "${RED}❌ npm nêo instalado${NC}"
 fi
 
 echo ""
@@ -49,7 +49,7 @@ if command -v pm2 &> /dev/null; then
     PM2_VERSION=$(pm2 --version)
     echo -e "${GREEN}✅ Instalado: $PM2_VERSION${NC}"
 else
-    echo -e "${YELLOW}⚠️  PM2 não instalado${NC}"
+    echo -e "${YELLOW}⚠️  PM2 nêo instalado${NC}"
     echo "   Instale com: sudo npm install -g pm2"
 fi
 
@@ -69,7 +69,7 @@ if command -v nginx &> /dev/null; then
         echo "   Inicie com: sudo systemctl start nginx"
     fi
 else
-    echo -e "${YELLOW}⚠️  Nginx não instalado${NC}"
+    echo -e "${YELLOW}⚠️  Nginx nêo instalado${NC}"
     echo "   Instale com: sudo apt install nginx -y"
 fi
 
@@ -81,7 +81,7 @@ if command -v git &> /dev/null; then
     GIT_VERSION=$(git --version | cut -d' ' -f3)
     echo -e "${GREEN}✅ Instalado: $GIT_VERSION${NC}"
 else
-    echo -e "${RED}❌ Git não instalado${NC}"
+    echo -e "${RED}❌ Git nêo instalado${NC}"
     echo "   Instale com: sudo apt install git -y"
 fi
 
@@ -153,13 +153,13 @@ if command -v ufw &> /dev/null; then
         if sudo ufw status | grep -q "22/tcp"; then
             echo -e "${GREEN}   SSH permitido${NC}"
         else
-            echo -e "${RED}   ⚠️  SSH NÃO permitido! Configure antes de ativar UFW${NC}"
+            echo -e "${RED}   ⚠️  SSH NêO permitido! Configure antes de ativar UFW${NC}"
         fi
     else
         echo -e "${YELLOW}⚠️  UFW inativo${NC}"
     fi
 else
-    echo -e "${YELLOW}⚠️  UFW não instalado${NC}"
+    echo -e "${YELLOW}⚠️  UFW nêo instalado${NC}"
 fi
 
 echo ""

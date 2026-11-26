@@ -20,7 +20,7 @@ async function checkAndCreateTable() {
 
     if (error) {
       if (error.message.includes('does not exist') || error.message.includes('schema cache')) {
-        console.log('❌ Confirmado: A tabela invites NÃO existe no banco de dados\n');
+        console.log('❌ Confirmado: A tabela invites NêO existe no banco de dados\n');
         console.log('📋 Você DEVE executar este SQL no Supabase SQL Editor:\n');
         console.log('='.repeat(70));
         console.log(`

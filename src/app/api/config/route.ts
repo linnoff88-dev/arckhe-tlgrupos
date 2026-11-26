@@ -105,7 +105,7 @@ export async function POST(request: Request) {
   }
 }
 
-// PUT /api/config - Atualiza ou cria uma configuração (DEPRECATED - usar POST para múltiplas)
+// PUT /api/config - Atualiza ou cria uma configuraçêo (DEPRECATED - usar POST para múltiplas)
 export async function PUT(request: Request) {
   try {
     const body = await request.json();
@@ -135,7 +135,7 @@ export async function PUT(request: Request) {
       data
     });
   } catch (error: any) {
-    console.error('Erro ao salvar configuração:', error);
+    console.error('Erro ao salvar configuraçêo:', error);
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }

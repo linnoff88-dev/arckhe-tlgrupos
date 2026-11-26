@@ -1,4 +1,4 @@
-# Configuração do Serviço de Email
+# Configuraçêo do Serviço de Email
 
 O sistema usa o **Resend** para enviar emails de forma gratuita e confiável.
 
@@ -18,17 +18,17 @@ O sistema usa o **Resend** para enviar emails de forma gratuita e confiável.
 
 ## Passo 3: Configurar domínio (Opcional mas recomendado)
 
-### Opção A: Usar domínio próprio
+### Opçêo A: Usar domínio próprio
 
 1. No Resend, vá em **Domains**
 2. Clique em **Add Domain**
 3. Digite seu domínio (ex: `seudominio.com`)
 4. Configure os registros DNS conforme instruções
-5. Aguarde verificação (pode levar até 24h)
+5. Aguarde verificaçêo (pode levar até 24h)
 
 **Email remetente exemplo:** `convites@seudominio.com`
 
-### Opção B: Usar domínio do Resend (apenas para testes)
+### Opçêo B: Usar domínio do Resend (apenas para testes)
 
 O Resend fornece um domínio de teste: `onboarding@resend.dev`
 
@@ -39,7 +39,7 @@ O Resend fornece um domínio de teste: `onboarding@resend.dev`
 Abra o arquivo `.env.local` e adicione:
 
 ```bash
-# Configuração do Resend
+# Configuraçêo do Resend
 RESEND_API_KEY=re_seu_api_key_aqui
 EMAIL_FROM=convites@seudominio.com  # ou onboarding@resend.dev para testes
 ```
@@ -63,7 +63,7 @@ Teste enviando um convite:
 - **100 emails/dia** no plano gratuito
 - **3.000 emails/mês**
 - Sem custo
-- Sem cartão de crédito necessário
+- Sem cartêo de crédito necessário
 
 ## Como funciona o fluxo híbrido
 
@@ -71,7 +71,7 @@ O sistema tenta enviar convites nesta ordem:
 
 1. **Telegram** (primeiro)
    - Se o usuário já falou com o bot → ✅ Sucesso
-   - Se não → ❌ Falha
+   - Se nêo → ❌ Falha
 
 2. **Email** (fallback)
    - Se Telegram falhou E tem email cadastrado → ✅ Tenta email
@@ -89,11 +89,11 @@ Acesse `/dashboard/convites` para ver:
 - ✅ Convites enviados com sucesso via Email
 - ❌ Falhas (com mensagem de erro)
 - Status do convite (Ativo, Usado, Expirado)
-- Botão para copiar link e enviar manualmente
+- Botêo para copiar link e enviar manualmente
 
 ## Problemas Comuns
 
-### Email não está sendo enviado
+### Email nêo está sendo enviado
 
 1. Verifique se `RESEND_API_KEY` está configurada corretamente
 2. Verifique se `EMAIL_FROM` está correto
@@ -103,20 +103,20 @@ Acesse `/dashboard/convites` para ver:
 ### Email cai em spam
 
 1. Configure SPF, DKIM e DMARC no seu domínio (Resend fornece instruções)
-2. Use um domínio verificado (não use `resend.dev` em produção)
+2. Use um domínio verificado (nêo use `resend.dev` em produçêo)
 3. Evite palavras suspeitas no assunto/corpo do email
 
 ### API Key inválida
 
-Erro comum: `RESEND_API_KEY não configurado`
+Erro comum: `RESEND_API_KEY nêo configurado`
 
-**Solução:**
+**Soluçêo:**
 1. Abra `.env.local`
 2. Verifique se a chave começa com `re_`
-3. Não use aspas ao redor da chave
+3. Nêo use aspas ao redor da chave
 4. Reinicie o servidor após alterar
 
 ## Suporte
 
-- Documentação Resend: https://resend.com/docs
+- Documentaçêo Resend: https://resend.com/docs
 - Comunidade Discord: https://resend.com/discord

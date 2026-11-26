@@ -39,7 +39,7 @@ Fast-forward
  2 files changed, 17 insertions(+), 4 deletions(-)
 ```
 
-### 4️⃣ **Instalar PM2 (se ainda não tiver)**
+### 4️⃣ **Instalar PM2 (se ainda nêo tiver)**
 ```bash
 npm install -g pm2
 ```
@@ -56,11 +56,11 @@ chmod +x prod-start.sh
 - ✅ Executar `npm run build`
 - ✅ Iniciar Dashboard com PM2 (porta 3000)
 - ✅ Iniciar Bot Telegram com PM2
-- ✅ Salvar configuração do PM2
+- ✅ Salvar configuraçêo do PM2
 
 **Saída esperada:**
 ```
-🚀 Iniciando TLGrupos (PRODUÇÃO com PM2)
+🚀 Iniciando TLGrupos (PRODUÇêO com PM2)
 ═══════════════════════════════════════════════════
 📦 Verificando dependências...
 🔨 Fazendo build do projeto...
@@ -75,8 +75,8 @@ chmod +x prod-start.sh
    ✅ Dashboard iniciado com PM2
 🤖 Iniciando Bot do Telegram com PM2...
    ✅ Bot iniciado com PM2
-💾 Salvando configuração do PM2...
-✅ Sistema iniciado em PRODUÇÃO com sucesso!
+💾 Salvando configuraçêo do PM2...
+✅ Sistema iniciado em PRODUÇêO com sucesso!
 ```
 
 ---
@@ -224,7 +224,7 @@ lsof -i :3000
 ./prod-start.sh
 ```
 
-### **Permissão negada nos scripts**
+### **Permissêo negada nos scripts**
 ```bash
 chmod +x prod-start.sh
 chmod +x prod-stop.sh
@@ -232,7 +232,7 @@ chmod +x prod-restart.sh
 chmod +x prod-status.sh
 ```
 
-### **PM2 não salvou a configuração**
+### **PM2 nêo salvou a configuraçêo**
 ```bash
 pm2 save
 pm2 startup
@@ -265,7 +265,7 @@ pm2 delete tlgrupos-bot
 - [ ] Git pull executado (`git pull origin main`)
 - [ ] PM2 instalado (`npm install -g pm2`)
 - [ ] `.env.local` configurado com credenciais corretas
-- [ ] Scripts com permissão de execução (`chmod +x prod-*.sh`)
+- [ ] Scripts com permissêo de execuçêo (`chmod +x prod-*.sh`)
 - [ ] Build executado com sucesso (`npm run build`)
 - [ ] Processos rodando (`pm2 status`)
 - [ ] Dashboard acessível (http://157.180.72.42)
@@ -319,7 +319,7 @@ pm2 describe tlgrupos-dashboard
 
 ## ✅ Tudo Pronto!
 
-Após seguir este guia, seu sistema estará rodando em produção na VPS! 🎉
+Após seguir este guia, seu sistema estará rodando em produçêo na VPS! 🎉
 
 **Links úteis:**
 - Dashboard: http://157.180.72.42

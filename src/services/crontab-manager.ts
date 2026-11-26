@@ -1,6 +1,6 @@
 /**
  * Serviço para gerenciar crontab na VPS via web
- * Atualiza automaticamente o crontab quando alterações são feitas via interface
+ * Atualiza automaticamente o crontab quando alterações sêo feitas via interface
  */
 
 import { createClient } from '@supabase/supabase-js';
@@ -15,7 +15,7 @@ function getSupabaseClient() {
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    throw new Error('Configuração do Supabase não encontrada');
+    throw new Error('Configuraçêo do Supabase nêo encontrada');
   }
 
   return createClient(supabaseUrl, supabaseKey);
@@ -43,8 +43,8 @@ export async function atualizarCrontab() {
     // 2. Gerar conteúdo do crontab
     let crontabContent = `# ═══════════════════════════════════════════════════════════
 # TLGrupos - Processos Automáticos (Gerenciado via Web)
-# ⚠️  NÃO EDITE MANUALMENTE - Use /admin/cron-jobs
-# Última atualização: ${new Date().toLocaleString('pt-BR')}
+# ⚠️  NêO EDITE MANUALMENTE - Use /admin/cron-jobs
+# Última atualizaçêo: ${new Date().toLocaleString('pt-BR')}
 # ═══════════════════════════════════════════════════════════
 
 `;
@@ -75,12 +75,12 @@ ${job.frequencia} curl -s -X POST http://localhost:3000${job.endpoint} -H "Autho
     const tempFile = '/tmp/tlgrupos-crontab.txt';
     await fs.writeFile(tempFile, crontabContent);
 
-    // 4. Instalar no crontab (apenas em produção/VPS)
+    // 4. Instalar no crontab (apenas em produçêo/VPS)
     if (process.env.NODE_ENV === 'production') {
       await execAsync(`crontab ${tempFile}`);
       console.log('✅ Crontab atualizado com sucesso!');
     } else {
-      console.log('⚠️  Modo desenvolvimento - crontab NÃO foi instalado');
+      console.log('⚠️  Modo desenvolvimento - crontab NêO foi instalado');
       console.log('📄 Conteúdo que seria instalado:');
       console.log(crontabContent);
     }
@@ -89,7 +89,7 @@ ${job.frequencia} curl -s -X POST http://localhost:3000${job.endpoint} -H "Autho
     try {
       await fs.unlink(tempFile);
     } catch (err) {
-      // Ignorar erro se arquivo não existir
+      // Ignorar erro se arquivo nêo existir
     }
 
     return {
@@ -109,7 +109,7 @@ ${job.frequencia} curl -s -X POST http://localhost:3000${job.endpoint} -H "Autho
 }
 
 /**
- * Traduz expressão cron para texto legível
+ * Traduz expressêo cron para texto legível
  */
 export function traduzirFrequencia(cronExpr: string): string {
   const traducoes: { [key: string]: string } = {
@@ -133,8 +133,8 @@ export function traduzirFrequencia(cronExpr: string): string {
 }
 
 /**
- * Calcula próxima execução baseada na expressão cron
- * (Implementação simplificada - em produção usar biblioteca como 'cron-parser')
+ * Calcula próxima execuçêo baseada na expressêo cron
+ * (Implementaçêo simplificada - em produçêo usar biblioteca como 'cron-parser')
  */
 export function calcularProximaExecucao(cronExpr: string): Date {
   // Para simplificar, vou retornar estimativas aproximadas
@@ -164,7 +164,7 @@ export function calcularProximaExecucao(cronExpr: string): Date {
     proxima.setMinutes(0);
     proxima.setSeconds(0);
 
-    // Se já passou hoje, agendar para amanhã
+    // Se já passou hoje, agendar para amanhê
     if (proxima <= agora) {
       proxima.setDate(proxima.getDate() + 1);
     }

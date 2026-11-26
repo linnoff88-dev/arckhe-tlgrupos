@@ -1,6 +1,6 @@
 /**
  * API para gerenciar cron jobs via web
- * CRUD completo + atualização automática do crontab
+ * CRUD completo + atualizaçêo automática do crontab
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -12,7 +12,7 @@ function getSupabaseClient() {
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
-    throw new Error('Configuração do Supabase não encontrada');
+    throw new Error('Configuraçêo do Supabase nêo encontrada');
   }
 
   return createClient(supabaseUrl, supabaseKey);
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Calcular próxima execução
+    // Calcular próxima execuçêo
     const proximaExec = calcularProximaExecucao(frequencia);
 
     // Inserir no banco
@@ -133,7 +133,7 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    // Preparar objeto de atualização
+    // Preparar objeto de atualizaçêo
     const updates: any = { updated_at: new Date().toISOString() };
 
     if (nome !== undefined) updates.nome = nome;

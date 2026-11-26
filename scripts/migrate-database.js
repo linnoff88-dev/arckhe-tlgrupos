@@ -2,7 +2,7 @@ const { Client } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
-// Configuração do banco usando connection pooler
+// Configuraçêo do banco usando connection pooler
 const client = new Client({
   host: 'aws-0-us-east-1.pooler.supabase.com',
   port: 6543,
@@ -46,7 +46,7 @@ async function runMigrations() {
       }
     }
 
-    console.log('✅ Processo de migração concluído!');
+    console.log('✅ Processo de migraçêo concluído!');
     console.log('\n📋 VERIFICANDO TABELAS CRIADAS:');
 
     const { rows } = await client.query(`

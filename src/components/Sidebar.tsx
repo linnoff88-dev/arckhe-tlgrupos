@@ -58,14 +58,14 @@ export default function Sidebar() {
       href: '/membros',
       description: 'Gerenciar membros e cadastros',
     },
-    // Seção de Pagamentos (consolidada)
+    // Seçêo de Pagamentos (consolidada)
     {
       title: 'Pagamentos',
       icon: Wallet,
       href: '/pagamentos-new',
       description: 'Gerenciar pagamentos e planos',
     },
-    // Seção de Grupos (consolidada)
+    // Seçêo de Grupos (consolidada)
     {
       title: 'Grupos',
       icon: Layers,
@@ -187,7 +187,7 @@ export default function Sidebar() {
       <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 bg-gray-50">
         <div className="text-xs text-gray-500 text-center">
           <p className="font-medium">TLGrupos v1.3.0</p>
-          <p className="mt-1">Sistema de Gestão</p>
+          <p className="mt-1">Sistema de Gestêo</p>
         </div>
       </div>
     </aside>

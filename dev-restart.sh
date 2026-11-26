@@ -2,7 +2,7 @@
 
 # Script para reiniciar todo o sistema TLGrupos (DESENVOLVIMENTO)
 # Uso: ./dev-restart.sh
-# Produção: use pm2 restart all
+# Produçêo: use pm2 restart all
 
 echo "🔄 Reiniciando TLGrupos (DEV)"
 echo "═══════════════════════════════════════════════════"

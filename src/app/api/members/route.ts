@@ -3,7 +3,7 @@ import { getMembers, createMember, getStats } from '@/services/member-service';
 import { CreateMemberInput } from '@/types';
 import { z } from 'zod';
 
-// Schema de validação
+// Schema de validaçêo
 const createMemberSchema = z.object({
   telegram_user_id: z.number().optional(),
   telegram_username: z.string().optional(),

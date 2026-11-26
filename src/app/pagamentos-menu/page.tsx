@@ -14,7 +14,7 @@ export default function PagamentosMenuPage() {
       link: '/register',
       recursos: [
         'Link de acesso instantâneo',
-        'Sem validação de pagamento',
+        'Sem validaçêo de pagamento',
         'Ideal para testes ou convites',
         'Cadastro rápido'
       ]
@@ -29,14 +29,14 @@ export default function PagamentosMenuPage() {
       recursos: [
         'Gera QR Code PIX',
         'Upload de comprovante no site',
-        'Validação manual pelo admin',
-        'Link enviado após aprovação'
+        'Validaçêo manual pelo admin',
+        'Link enviado após aprovaçêo'
       ]
     },
     {
       id: 3,
       titulo: 'PIX por Email',
-      descricao: 'Envie o comprovante por email para validação',
+      descricao: 'Envie o comprovante por email para validaçêo',
       icon: Mail,
       cor: 'orange',
       link: '/register-pix-email',
@@ -44,20 +44,20 @@ export default function PagamentosMenuPage() {
         'Gera QR Code PIX',
         'Cliente envia comprovante por email',
         'Email: inemapix@gmail.com',
-        'Link enviado após validação'
+        'Link enviado após validaçêo'
       ]
     },
     {
       id: 4,
       titulo: 'PIX Automático via API',
-      descricao: 'Confirmação instantânea via integração com banco',
+      descricao: 'Confirmaçêo instantânea via integraçêo com banco',
       icon: Zap,
       cor: 'green',
       link: '/register-pix-auto',
       recursos: [
-        'Confirmação em segundos',
+        'Confirmaçêo em segundos',
         'Totalmente automatizado',
-        'Sem intervenção manual',
+        'Sem intervençêo manual',
         'Link liberado automaticamente'
       ],
       badge: 'Mais Rápido'
@@ -73,7 +73,7 @@ export default function PagamentosMenuPage() {
         'Banco envia email automático',
         'Sistema processa emails',
         'Valida e libera automaticamente',
-        'Sem ação do cliente'
+        'Sem açêo do cliente'
       ],
       badge: 'Automático'
     },
@@ -191,7 +191,7 @@ export default function PagamentosMenuPage() {
                   </div>
                 </div>
 
-                {/* Descrição */}
+                {/* Descriçêo */}
                 <p className="text-gray-700 mb-6">
                   {opcao.descricao}
                 </p>
@@ -206,7 +206,7 @@ export default function PagamentosMenuPage() {
                   ))}
                 </ul>
 
-                {/* Botão */}
+                {/* Botêo */}
                 <Link
                   href={opcao.link}
                   className={`${cores.button} text-white px-6 py-4 rounded-lg font-semibold flex items-center justify-center gap-2 transition-colors w-full`}
@@ -232,7 +232,7 @@ export default function PagamentosMenuPage() {
                   <th className="text-left py-3 px-2 font-semibold text-gray-700">Método</th>
                   <th className="text-center py-3 px-2 font-semibold text-gray-700">Velocidade</th>
                   <th className="text-center py-3 px-2 font-semibold text-gray-700">Pagamento</th>
-                  <th className="text-center py-3 px-2 font-semibold text-gray-700">Automação</th>
+                  <th className="text-center py-3 px-2 font-semibold text-gray-700">Automaçêo</th>
                   <th className="text-center py-3 px-2 font-semibold text-gray-700">Melhor Para</th>
                 </tr>
               </thead>
@@ -240,7 +240,7 @@ export default function PagamentosMenuPage() {
                 <tr>
                   <td className="py-3 px-2 text-blue-700 font-medium">Direto</td>
                   <td className="py-3 px-2 text-center">⚡ Instantâneo</td>
-                  <td className="py-3 px-2 text-center">❌ Não</td>
+                  <td className="py-3 px-2 text-center">❌ Nêo</td>
                   <td className="py-3 px-2 text-center">100%</td>
                   <td className="py-3 px-2 text-center">Testes/Convites</td>
                 </tr>
@@ -263,7 +263,7 @@ export default function PagamentosMenuPage() {
                   <td className="py-3 px-2 text-center">⚡ Segundos</td>
                   <td className="py-3 px-2 text-center">✅ Sim</td>
                   <td className="py-3 px-2 text-center">100%</td>
-                  <td className="py-3 px-2 text-center">Produção</td>
+                  <td className="py-3 px-2 text-center">Produçêo</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-2 text-teal-700 font-medium">Email Banco</td>
@@ -277,7 +277,7 @@ export default function PagamentosMenuPage() {
                   <td className="py-3 px-2 text-center">⚙️ Manual</td>
                   <td className="py-3 px-2 text-center">➖ N/A</td>
                   <td className="py-3 px-2 text-center">0%</td>
-                  <td className="py-3 px-2 text-center">Administração</td>
+                  <td className="py-3 px-2 text-center">Administraçêo</td>
                 </tr>
               </tbody>
             </table>

@@ -24,7 +24,7 @@ Quando o usuário digitar `/cadastro` no Telegram, o bot envia um link personali
 
 - ✅ Salva `telegram_user_id` em `cadastros_pendentes`
 - ✅ Salva `telegram_username`
-- ✅ Validação completa com Zod
+- ✅ Validaçêo completa com Zod
 
 ### 4. Formulário /dashboard/new Atualizado
 **Arquivo:** `src/components/MemberForm.tsx`
@@ -33,7 +33,7 @@ Adicionados todos os novos campos:
 - ✅ Cidade
 - ✅ UF (select)
 - ✅ Data de Nascimento
-- ✅ Nicho / Área de Atuação
+- ✅ Nicho / Área de Atuaçêo
 - ✅ Principais Interesses
 - ✅ Grupo Favorito
 
@@ -47,14 +47,14 @@ Adicionados todos os novos campos:
 1. Usuário digita /cadastro no Telegram
         ↓
 2. Bot envia link personalizado
-   http://localhost:3000/cadastro?telegram_id=123456&username=joao&nome=João Silva
+   http://localhost:3000/cadastro?telegram_id=123456&username=joao&nome=Joêo Silva
         ↓
 3. Usuário clica no link
         ↓
 4. Página abre com:
    - Badge verde "Telegram Conectado"
    - Nome já preenchido
-   - telegram_id capturado (não visível)
+   - telegram_id capturado (nêo visível)
         ↓
 5. Usuário preenche os demais campos:
    - Email *
@@ -84,13 +84,13 @@ Quando o usuário digitar `/cadastro` no Telegram, ele receberá:
 ```
 📝 Cadastro Completo
 
-Olá João! 👋
+Olá Joêo! 👋
 
 Para completar seu cadastro, clique no link abaixo e preencha o formulário:
 
-🔗 http://localhost:3000/cadastro?telegram_id=123456&username=joao&nome=João Silva
+🔗 http://localhost:3000/cadastro?telegram_id=123456&username=joao&nome=Joêo Silva
 
-✅ Seus dados do Telegram já estão vinculados!
+✅ Seus dados do Telegram já estêo vinculados!
 📋 Basta preencher suas informações pessoais.
 
 ⚡ O processo leva menos de 2 minutos!
@@ -100,7 +100,7 @@ Para completar seu cadastro, clique no link abaixo e preencha o formulário:
 
 ## 🧪 Como Testar:
 
-### Opção 1: Testar no Telegram (REQUER MIGRAÇÕES)
+### Opçêo 1: Testar no Telegram (REQUER MIGRAÇÕES)
 
 **ANTES DE TESTAR:**
 1. Execute as migrações SQL no Supabase (veja `EXECUTAR_MIGRACOES_FORMULARIO.sql`)
@@ -112,7 +112,7 @@ Para completar seu cadastro, clique no link abaixo e preencha o formulário:
 4. Preencha o formulário
 5. Verifique se foi salvo com `telegram_user_id`
 
-### Opção 2: Testar Manualmente (SEM BOT)
+### Opçêo 2: Testar Manualmente (SEM BOT)
 
 ```bash
 # Abra no navegador:
@@ -134,10 +134,10 @@ http://localhost:3000/cadastro?telegram_id=999888&username=teste&nome=Usuario%20
 ```sql
 {
   id: uuid,
-  nome: "João Silva",
+  nome: "Joêo Silva",
   email: "joao@email.com",
   telefone: "(11) 99999-9999",
-  cidade: "São Paulo",
+  cidade: "Sêo Paulo",
   uf: "SP",
   data_nascimento: "1990-01-01",
   nicho: "Marketing Digital",
@@ -152,7 +152,7 @@ http://localhost:3000/cadastro?telegram_id=999888&username=teste&nome=Usuario%20
 
 ---
 
-## 🔧 Configuração do Bot:
+## 🔧 Configuraçêo do Bot:
 
 O bot usa a variável de ambiente `NEXTAUTH_URL` para gerar o link:
 
@@ -160,7 +160,7 @@ O bot usa a variável de ambiente `NEXTAUTH_URL` para gerar o link:
 # .env.local
 NEXTAUTH_URL=http://localhost:3000
 
-# Em produção:
+# Em produçêo:
 NEXTAUTH_URL=https://seudominio.com
 ```
 
@@ -177,13 +177,13 @@ NEXTAUTH_URL=https://seudominio.com
    ├── 018_add_user_profile_fields.sql
    └── 019_add_profile_fields_to_cadastros.sql
 
-📖 COMANDO_CADASTRO_TELEGRAM.md         - Esta documentação
+📖 COMANDO_CADASTRO_TELEGRAM.md         - Esta documentaçêo
 📖 EXECUTAR_MIGRACOES_FORMULARIO.sql    - SQL para executar
 ```
 
 ---
 
-## ⚠️ AÇÃO NECESSÁRIA:
+## ⚠️ AÇêO NECESSÁRIA:
 
 **ANTES DE USAR, EXECUTE AS MIGRAÇÕES:**
 
@@ -204,7 +204,7 @@ NEXTAUTH_URL=https://seudominio.com
 - [x] Comando /cadastro criado no bot
 - [x] Página /cadastro captura telegram_id
 - [x] API salva telegram_user_id
-- [x] Badge visual mostrando conexão
+- [x] Badge visual mostrando conexêo
 - [x] Formulário /dashboard/new atualizado
 - [x] Todos os novos campos implementados
 - [ ] **PENDENTE: Executar migrações no Supabase** ⚠️

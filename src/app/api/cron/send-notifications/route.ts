@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Não autorizado',
+          error: 'Nêo autorizado',
         },
         { status: 401 }
       );
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
 
     const result = await sendAllScheduledNotifications();
 
-    // Registrar execução na tabela cron_jobs
+    // Registrar execuçêo na tabela cron_jobs
     await trackCronExecution('/api/cron/send-notifications', true);
 
     return NextResponse.json({
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
   } catch (error: any) {
     console.error('Erro ao enviar notificações:', error);
 
-    // Registrar execução com erro
+    // Registrar execuçêo com erro
     await trackCronExecution('/api/cron/send-notifications', false);
 
     return NextResponse.json(

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Script de Deploy/Atualização do TLGrupos
+# Script de Deploy/Atualizaçêo do TLGrupos
 # Uso: ./deploy.sh
 
 set -e  # Parar em caso de erro
@@ -22,7 +22,7 @@ npm run build
 
 # 4. Verificar se PM2 está instalado
 if ! command -v pm2 &> /dev/null; then
-    echo "❌ PM2 não está instalado!"
+    echo "❌ PM2 nêo está instalado!"
     echo "   Instale com: npm install -g pm2"
     exit 1
 fi
@@ -47,7 +47,7 @@ else
     pm2 start npm --name "tlgrupos-bot" -- run start:bot
 fi
 
-# 6. Salvar configuração PM2
+# 6. Salvar configuraçêo PM2
 pm2 save
 
 echo ""

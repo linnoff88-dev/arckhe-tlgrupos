@@ -7,7 +7,7 @@ const supabase = createClient(
 );
 
 async function checkNotifications() {
-  console.log('🔍 Verificando configurações de notificação...\n');
+  console.log('🔍 Verificando configurações de notificaçêo...\n');
 
   const { data, error } = await supabase
     .from('system_config')
@@ -27,19 +27,19 @@ async function checkNotifications() {
     return;
   }
 
-  console.log('📋 Configurações de Notificação:\n');
+  console.log('📋 Configurações de Notificaçêo:\n');
   data.forEach(config => {
     const status = config.valor === 'true' ? '✅ ATIVO' : '❌ INATIVO';
     console.log(`${status} - ${config.chave}: ${config.valor}`);
   });
 
-  console.log('\n📧 Verificando configuração de email...');
+  console.log('\n📧 Verificando configuraçêo de email...');
   const emailConfigs = await supabase
     .from('system_config')
     .select('chave, valor')
     .in('chave', ['email_provider', 'email_from', 'gmail_user']);
 
-  console.log('\nConfiguração de Email:');
+  console.log('\nConfiguraçêo de Email:');
   if (emailConfigs.data) {
     emailConfigs.data.forEach(c => {
       const display = c.valor || '(vazio)';

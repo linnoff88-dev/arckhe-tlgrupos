@@ -1,7 +1,7 @@
 # 🎯 Proposta V2: Sistema Completo com Tabela de Códigos
 
 **Data:** 2025-12-03
-**Versão:** 2.0 - Com Tabela de Códigos de Acesso
+**Versêo:** 2.0 - Com Tabela de Códigos de Acesso
 
 ---
 
@@ -38,7 +38,7 @@ CREATE TABLE access_codes (
   payment_id UUID REFERENCES payments(id) ON DELETE SET NULL,
   plan_id UUID REFERENCES plans(id) ON DELETE SET NULL,
 
-  -- Dados do Usuário (snapshot no momento da geração)
+  -- Dados do Usuário (snapshot no momento da geraçêo)
   usuario_nome TEXT NOT NULL,
   usuario_email TEXT,
   usuario_telefone TEXT,
@@ -88,7 +88,7 @@ CREATE INDEX idx_access_codes_telegram_user ON access_codes(telegram_user_id_uso
 COMMENT ON TABLE access_codes IS 'Tabela centralizada de todos os códigos/links de acesso gerados';
 COMMENT ON COLUMN access_codes.code IS 'Código texto opcional (ex: ABC123) para usar no bot';
 COMMENT ON COLUMN access_codes.invite_link IS 'Link do Telegram gerado';
-COMMENT ON COLUMN access_codes.data_expiracao IS 'Quando o LINK expira (não pode mais usar)';
+COMMENT ON COLUMN access_codes.data_expiracao IS 'Quando o LINK expira (nêo pode mais usar)';
 COMMENT ON COLUMN access_codes.data_vencimento_acesso IS 'Quando o ACESSO vence (precisa renovar)';
 ```
 
@@ -173,7 +173,7 @@ COMMENT ON COLUMN members.ultimo_access_code_id IS 'Último código de acesso us
                     ↓
 ┌─────────────────────────────────────────────────────┐
 │ 4. TRIGGER AUTOMÁTICO                               │
-│    Detecta aprovação e chama:                       │
+│    Detecta aprovaçêo e chama:                       │
 │    POST /api/processar-aprovacao                    │
 └───────────────────┬─────────────────────────────────┘
                     ↓
@@ -204,7 +204,7 @@ COMMENT ON COLUMN members.ultimo_access_code_id IS 'Último código de acesso us
 │      member_id,                                     │
 │      payment_id,                                    │
 │      plan_id,                                       │
-│      usuario_nome: 'João Silva',                    │
+│      usuario_nome: 'Joêo Silva',                    │
 │      usuario_email: 'joao@email.com',               │
 │      usuario_telefone: '11999999999',               │
 │      data_expiracao: NOW() + 24h,                   │
@@ -221,7 +221,7 @@ COMMENT ON COLUMN members.ultimo_access_code_id IS 'Último código de acesso us
 │ 7. ATUALIZA payment                                 │
 │    UPDATE payments                                  │
 │    SET access_code_id = access_code_id,             │
-│        link_enviado = FALSE (ainda não)             │
+│        link_enviado = FALSE (ainda nêo)             │
 │    WHERE id = payment_id                            │
 └───────────────────┬─────────────────────────────────┘
                     ↓
@@ -275,7 +275,7 @@ COMMENT ON COLUMN members.ultimo_access_code_id IS 'Último código de acesso us
 │       -- Telegram                                   │
 │       telegram_user_id = 123456789,                 │
 │       telegram_username = 'joaosilva',              │
-│       telegram_first_name = 'João',                 │
+│       telegram_first_name = 'Joêo',                 │
 │       telegram_last_name = 'Silva',                 │
 │       no_grupo = TRUE,                              │
 │       data_entrada_grupo = NOW(),                   │
@@ -444,7 +444,7 @@ COMMENT ON COLUMN payments.entrada_confirmada IS 'Se entrou no grupo';
 COMMENT ON COLUMN members.ultimo_pagamento_id IS 'Último pagamento realizado';
 COMMENT ON COLUMN members.ultimo_pagamento_data IS 'Data do último pagamento';
 COMMENT ON COLUMN members.ultimo_pagamento_valor IS 'Valor do último pagamento';
-COMMENT ON COLUMN members.ultimo_pagamento_tipo IS 'PIX, Boleto, Cartão, etc';
+COMMENT ON COLUMN members.ultimo_pagamento_tipo IS 'PIX, Boleto, Cartêo, etc';
 COMMENT ON COLUMN members.tipo_assinatura IS 'mensal, trimestral, anual, vitalicio';
 COMMENT ON COLUMN members.ultimo_access_code_id IS 'Último código usado';
 COMMENT ON COLUMN members.data_entrada_grupo IS 'Quando entrou no grupo';
@@ -452,7 +452,7 @@ COMMENT ON COLUMN members.data_entrada_grupo IS 'Quando entrou no grupo';
 
 ---
 
-## 💻 CÓDIGO: Processar Aprovação
+## 💻 CÓDIGO: Processar Aprovaçêo
 
 ### **Arquivo: src/app/api/processar-aprovacao/route.ts**
 
@@ -481,7 +481,7 @@ export async function POST(request: NextRequest) {
       .single();
 
     if (paymentError || !payment) {
-      throw new Error('Pagamento não encontrado');
+      throw new Error('Pagamento nêo encontrado');
     }
 
     // 2. Calcular datas
@@ -530,7 +530,7 @@ export async function POST(request: NextRequest) {
         // Detalhes
         dias_acesso: payment.dias_acesso,
         valor_pago: payment.valor,
-        forma_pagamento: payment.formas_pagamento?.nome || 'Não especificado',
+        forma_pagamento: payment.formas_pagamento?.nome || 'Nêo especificado',
 
         status: 'ativo'
       })
@@ -563,7 +563,7 @@ export async function POST(request: NextRequest) {
         ultimo_pagamento_data: dataAtual.toISOString(),
         ultimo_pagamento_valor: payment.valor,
         ultimo_pagamento_tipo: payment.formas_pagamento?.nome,
-        tipo_assinatura: payment.plans?.nome || 'Padrão'
+        tipo_assinatura: payment.plans?.nome || 'Padrêo'
       })
       .eq('id', payment.member_id);
 
@@ -573,7 +573,7 @@ export async function POST(request: NextRequest) {
       payment.members.nome,
       inviteLink,
       dataVencimentoAcesso,
-      payment.plans?.nome || 'Padrão',
+      payment.plans?.nome || 'Padrêo',
       payment.valor
     );
 
@@ -613,7 +613,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error: any) {
-    console.error('Erro ao processar aprovação:', error);
+    console.error('Erro ao processar aprovaçêo:', error);
     return NextResponse.json(
       { success: false, error: error.message },
       { status: 500 }
@@ -653,7 +653,7 @@ bot.on('new_chat_members', async (ctx) => {
       .single();
 
     if (accessCodeError || !accessCode) {
-      console.log('⚠️ Código não encontrado para este link');
+      console.log('⚠️ Código nêo encontrado para este link');
       return;
     }
 
@@ -697,7 +697,7 @@ bot.on('new_chat_members', async (ctx) => {
         no_grupo: true,
         data_entrada_grupo: new Date().toISOString(),
 
-        // Data de vencimento já foi atualizada na aprovação
+        // Data de vencimento já foi atualizada na aprovaçêo
         // mas confirmar status
         status: 'ativo',
 
@@ -810,7 +810,7 @@ GROUP BY m.id, m.nome, m.email, m.ultimo_pagamento_data,
          m.tipo_assinatura, m.data_vencimento;
 ```
 
-### **4. Códigos Expirados Não Usados (alerta)**
+### **4. Códigos Expirados Nêo Usados (alerta)**
 
 ```sql
 SELECT
@@ -860,7 +860,7 @@ ORDER BY ac.data_expiracao DESC;
 
 ### **4. Relatórios Fáceis**
 ```
-✅ Taxa de conversão (gerado → usado)
+✅ Taxa de conversêo (gerado → usado)
 ✅ Tempo médio até uso
 ✅ Códigos pendentes
 ✅ Histórico por membro
@@ -869,7 +869,7 @@ ORDER BY ac.data_expiracao DESC;
 
 ---
 
-## ✅ CHECKLIST DE IMPLEMENTAÇÃO
+## ✅ CHECKLIST DE IMPLEMENTAÇêO
 
 ### **Fase 1: Banco de Dados**
 - [ ] Executar migration 021
@@ -880,17 +880,17 @@ ORDER BY ac.data_expiracao DESC;
 
 ### **Fase 2: API**
 - [ ] Criar `/api/processar-aprovacao/route.ts`
-- [ ] Testar geração de código
-- [ ] Testar geração de link
+- [ ] Testar geraçêo de código
+- [ ] Testar geraçêo de link
 - [ ] Testar salvamento em `access_codes`
-- [ ] Testar atualização de `members`
+- [ ] Testar atualizaçêo de `members`
 
 ### **Fase 3: Bot**
 - [ ] Atualizar `telegram-webhook.ts`
-- [ ] Testar detecção de entrada
-- [ ] Testar atualização de `access_codes`
-- [ ] Testar atualização de `payments`
-- [ ] Testar atualização de `members`
+- [ ] Testar detecçêo de entrada
+- [ ] Testar atualizaçêo de `access_codes`
+- [ ] Testar atualizaçêo de `payments`
+- [ ] Testar atualizaçêo de `members`
 - [ ] Testar mensagem de boas-vindas
 
 ### **Fase 4: Email**
@@ -899,14 +899,14 @@ ORDER BY ac.data_expiracao DESC;
 - [ ] Testar link no email
 
 ### **Fase 5: Dashboard**
-- [ ] Adicionar visualização de `access_codes`
+- [ ] Adicionar visualizaçêo de `access_codes`
 - [ ] Adicionar status detalhado
-- [ ] Adicionar botão reenviar
+- [ ] Adicionar botêo reenviar
 - [ ] Adicionar alertas
 
 ### **Fase 6: Testes Completos**
-- [ ] Fluxo completo: pagamento → aprovação → entrada
-- [ ] Testar renovação
+- [ ] Fluxo completo: pagamento → aprovaçêo → entrada
+- [ ] Testar renovaçêo
 - [ ] Testar múltiplos pagamentos
 - [ ] Testar código expirado
 - [ ] Testar código já usado
@@ -920,7 +920,7 @@ access_codes (centralizado)
     ↓
     ├─ Rastreia TODOS os códigos/links
     ├─ Snapshot dos dados do usuário
-    ├─ Datas de expiração e vencimento
+    ├─ Datas de expiraçêo e vencimento
     ├─ Status de uso
     └─ Vincula payment + member + plan
 
@@ -942,7 +942,7 @@ members
 ---
 
 **Documento criado em:** 2025-12-03
-**Versão:** 2.0 - Com Tabela Centralizada
+**Versêo:** 2.0 - Com Tabela Centralizada
 **Status:** 📋 Proposta Completa
 **Complexidade:** Média-Alta
 **Tempo estimado:** 3-4 dias de desenvolvimento

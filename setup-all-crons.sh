@@ -18,7 +18,7 @@ PROJECT_DIR="/var/www/TLGrupos"
 
 # Verificar se o projeto existe
 if [ ! -d "$PROJECT_DIR" ]; then
-    echo "❌ Diretório do projeto não encontrado: $PROJECT_DIR"
+    echo "❌ Diretório do projeto nêo encontrado: $PROJECT_DIR"
     exit 1
 fi
 
@@ -49,7 +49,7 @@ chmod 666 /var/log/tlgrupos/*.log
 echo "   ✅ Logs criados em /var/log/tlgrupos/"
 echo ""
 
-# Dar permissão aos scripts
+# Dar permissêo aos scripts
 echo "🔓 Configurando permissões..."
 chmod +x "$PROJECT_DIR/cron-process-payments.sh"
 echo "   ✅ Permissões configuradas"
@@ -112,14 +112,14 @@ if systemctl is-active --quiet cron 2>/dev/null; then
 elif systemctl is-active --quiet crond 2>/dev/null; then
     echo "   ✅ Serviço crond está ativo"
 else
-    echo "   ⚠️  Serviço cron não detectado, reiniciando..."
+    echo "   ⚠️  Serviço cron nêo detectado, reiniciando..."
     systemctl restart cron 2>/dev/null || systemctl restart crond 2>/dev/null || true
 fi
 echo ""
 
 # Resumo
 echo "═════════════════════════════════════════════════════════"
-echo "✅ CONFIGURAÇÃO CONCLUÍDA!"
+echo "✅ CONFIGURAÇêO CONCLUÍDA!"
 echo "═════════════════════════════════════════════════════════"
 echo ""
 echo "📊 Processos Configurados:"
@@ -141,5 +141,5 @@ echo "   Ver cron jobs ativos:  crontab -l"
 echo "   Editar manualmente:    crontab -e"
 echo "   Testar processo:       $PROJECT_DIR/cron-process-payments.sh"
 echo ""
-echo "💡 Os processos começarão a rodar automaticamente!"
+echo "💡 Os processos começarêo a rodar automaticamente!"
 echo ""

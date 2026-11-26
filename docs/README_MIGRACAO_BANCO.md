@@ -1,4 +1,4 @@
-# 🎯 Migração do Banco Supabase - RESUMO EXECUTIVO
+# 🎯 Migraçêo do Banco Supabase - RESUMO EXECUTIVO
 
 ## ✅ STATUS: Pronto para Executar
 
@@ -9,9 +9,9 @@ Você encontrou o erro:
 ERROR: column "no_grupo" does not exist
 ```
 
-**Causa:** As migrações 006, 007 e 008 usavam a coluna `no_grupo`, mas ela só era criada na migração 010.
+**Causa:** As migrações 006, 007 e 008 usavam a coluna `no_grupo`, mas ela só era criada na migraçêo 010.
 
-**Solução:** Reordenamos as migrações para criar a coluna ANTES de usá-la.
+**Soluçêo:** Reordenamos as migrações para criar a coluna ANTES de usá-la.
 
 ---
 
@@ -19,7 +19,7 @@ ERROR: column "no_grupo" does not exist
 
 **Use este arquivo:** `EXECUTAR_MIGRACOES_CORRIGIDO.sql` (39KB)
 
-❌ **NÃO use:** `EXECUTAR_TODAS_MIGRACOES.sql` (foi deletado)
+❌ **NêO use:** `EXECUTAR_TODAS_MIGRACOES.sql` (foi deletado)
 
 ---
 
@@ -50,7 +50,7 @@ GRANT ALL ON SCHEMA public TO public;
 
 5. Clique em **"Run"** ou pressione `Ctrl+Enter`
 
-6. Aguarde a execução (pode levar 30-60 segundos)
+6. Aguarde a execuçêo (pode levar 30-60 segundos)
 
 ### 3️⃣ Verificar Sucesso
 
@@ -84,10 +84,10 @@ Você deve ver estas tabelas:
 
 ---
 
-## 🧪 Testar a Aplicação
+## 🧪 Testar a Aplicaçêo
 
 ```bash
-# Testar conexão
+# Testar conexêo
 node scripts/test-connection.js
 
 # Iniciar servidor
@@ -121,19 +121,19 @@ A ordem foi ajustada para:
 2. Ignorar o erro e continuar
 
 ### "permission denied"
-Use a **Service Role Key** no `.env.local`, não a Anon Key.
+Use a **Service Role Key** no `.env.local`, nêo a Anon Key.
 
-### Tabelas não aparecem
+### Tabelas nêo aparecem
 1. Atualize a página do Dashboard (F5)
 2. Verifique a aba **Table Editor**
-3. Execute a query de verificação acima
+3. Execute a query de verificaçêo acima
 
 ---
 
 ## 📞 Arquivos Importantes
 
 - ✅ `EXECUTAR_MIGRACOES_CORRIGIDO.sql` - Migrações consolidadas (USE ESTE!)
-- 📖 `ATUALIZAR_BANCO_SUPABASE.md` - Documentação completa
+- 📖 `ATUALIZAR_BANCO_SUPABASE.md` - Documentaçêo completa
 - 🧪 `scripts/test-connection.js` - Script de teste
 - 📂 `supabase/migrations/` - Migrações individuais
 
@@ -147,7 +147,7 @@ Antes de considerar concluído:
 - [ ] Verifiquei que todas as 13+ tabelas foram criadas
 - [ ] Executei `node scripts/test-connection.js` com sucesso
 - [ ] Reiniciei o servidor (`npm run dev`)
-- [ ] A aplicação carrega sem erros
+- [ ] A aplicaçêo carrega sem erros
 - [ ] Consigo fazer login/acessar as páginas
 
 ---

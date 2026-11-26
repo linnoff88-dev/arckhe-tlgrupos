@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { serviceSupabase as supabase } from '@/lib/supabase';
 
-// GET /api/health - Verificação completa de saúde do sistema
+// GET /api/health - Verificaçêo completa de saúde do sistema
 export async function GET() {
   try {
     const checks: any = {
@@ -47,7 +47,7 @@ export async function GET() {
       checks.checks.push({
         name: 'Notificações',
         status: 'warning',
-        message: 'Não foi possível verificar histórico de notificações'
+        message: 'Nêo foi possível verificar histórico de notificações'
       });
     }
 
@@ -99,7 +99,7 @@ export async function GET() {
       });
     }
 
-    // 4. Verificar membros vencidos não removidos
+    // 4. Verificar membros vencidos nêo removidos
     const { data: vencidosAtivos } = await supabase
       .from('members')
       .select('id, nome, data_vencimento, status, no_grupo')
@@ -110,13 +110,13 @@ export async function GET() {
       const noGrupo = vencidosAtivos.filter(m => m.no_grupo).length;
 
       checks.checks.push({
-        name: 'Remoção Automática',
+        name: 'Remoçêo Automática',
         status: noGrupo > 5 ? 'error' : noGrupo > 0 ? 'warning' : 'success',
         details: {
           membros_vencidos_ativos: vencidosAtivos.length,
           ainda_no_grupo: noGrupo,
           removidos_corretamente: vencidosAtivos.length - noGrupo,
-          acao: noGrupo > 0 ? 'Verificar script de auto-remoção' : 'Sistema funcionando'
+          acao: noGrupo > 0 ? 'Verificar script de auto-remoçêo' : 'Sistema funcionando'
         }
       });
     }
@@ -147,7 +147,7 @@ export async function GET() {
       });
     }
 
-    // 6. Verificar membros com erro de remoção
+    // 6. Verificar membros com erro de remoçêo
     const { data: erroRemocao } = await supabase
       .from('members')
       .select('id, nome, data_vencimento')
@@ -155,7 +155,7 @@ export async function GET() {
 
     if (erroRemocao) {
       checks.checks.push({
-        name: 'Erros de Remoção',
+        name: 'Erros de Remoçêo',
         status: erroRemocao.length > 0 ? 'warning' : 'success',
         details: {
           total: erroRemocao.length,
@@ -184,7 +184,7 @@ export async function GET() {
         details: {
           ativos_sem_email: semEmail.length,
           ativos_sem_telegram_id: semTelegramId.length,
-          observacao: 'Membros sem email ou Telegram ID não receberão notificações'
+          observacao: 'Membros sem email ou Telegram ID nêo receberêo notificações'
         }
       });
     }

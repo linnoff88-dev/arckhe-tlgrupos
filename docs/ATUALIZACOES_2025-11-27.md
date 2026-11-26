@@ -6,32 +6,32 @@ Este documento descreve as atualizações realizadas no sistema TLGrupos em 27/1
 
 ---
 
-## 1. Correção da Exclusão de Membros
+## 1. Correçêo da Exclusêo de Membros
 
 ### Problema Anterior
-O endpoint DELETE de membros apenas marcava o status como "removido", mas não excluía permanentemente do banco de dados.
+O endpoint DELETE de membros apenas marcava o status como "removido", mas nêo excluía permanentemente do banco de dados.
 
-### Solução Implementada
+### Soluçêo Implementada
 
-Implementada a distinção correta entre **remover** e **excluir**:
+Implementada a distinçêo correta entre **remover** e **excluir**:
 
-#### **Excluir (DELETE) - Exclusão Permanente**
-- **Função**: `deleteMember()` em `src/services/member-service.ts:293`
+#### **Excluir (DELETE) - Exclusêo Permanente**
+- **Funçêo**: `deleteMember()` em `src/services/member-service.ts:293`
 - **Comportamento**: Deleta permanentemente o membro do banco de dados
 - **Auditoria**: Registra log antes de deletar para rastreamento
 - **Endpoint**: `DELETE /api/members/[id]` em `src/app/api/members/[id]/route.ts:90`
-- **Interface**: Aviso claro de que a ação é IRREVERSÍVEL
+- **Interface**: Aviso claro de que a açêo é IRREVERSÍVEL
 
 ```typescript
 /**
  * Exclui permanentemente um membro do banco de dados
- * ATENÇÃO: Esta ação é irreversível
+ * ATENÇêO: Esta açêo é irreversível
  */
 export async function deleteMember(id: string) {
   const member = await getMemberById(id);
 
   if (!member) {
-    throw new Error('Membro não encontrado');
+    throw new Error('Membro nêo encontrado');
   }
 
   // Registrar log antes de deletar
@@ -61,23 +61,23 @@ export async function deleteMember(id: string) {
 ```
 
 #### **Removido (Status) - Marca como Removido**
-- **Função**: `removeMember()` em `src/services/member-service.ts:259`
+- **Funçêo**: `removeMember()` em `src/services/member-service.ts:259`
 - **Comportamento**:
   - Remove do grupo Telegram
   - Marca status como "removido"
-  - NÃO deleta do banco de dados
-- **Uso**: Quando o sistema remove do grupo ou quando membro não está em nenhum grupo
+  - NêO deleta do banco de dados
+- **Uso**: Quando o sistema remove do grupo ou quando membro nêo está em nenhum grupo
 
 ```typescript
 /**
  * Marca membro como removido (remove do grupo mas mantém no banco)
- * Usado quando: sistema remove do grupo, não está em grupo, ou erro de remoção
+ * Usado quando: sistema remove do grupo, nêo está em grupo, ou erro de remoçêo
  */
 export async function removeMember(id: string) {
   const member = await getMemberById(id);
 
   if (!member) {
-    throw new Error('Membro não encontrado');
+    throw new Error('Membro nêo encontrado');
   }
 
   // Remover do grupo Telegram
@@ -88,7 +88,7 @@ export async function removeMember(id: string) {
     }
   }
 
-  // Marcar como removido no banco (mas NÃO deleta)
+  // Marcar como removido no banco (mas NêO deleta)
   const { data, error } = await supabase
     .from('members')
     .update({ status: 'removido' })
@@ -107,30 +107,30 @@ export async function removeMember(id: string) {
 #### **Interface do Dashboard**
 Alterado em `src/app/dashboard/members/page.tsx`:
 
-- **Confirmação de exclusão**: Aviso claro sobre irreversibilidade
+- **Confirmaçêo de exclusêo**: Aviso claro sobre irreversibilidade
 ```javascript
-if (!confirm(`⚠️ ATENÇÃO: Esta ação é IRREVERSÍVEL!\n\nDeseja EXCLUIR PERMANENTEMENTE ${member.nome} do banco de dados?\n\nEsta ação NÃO apenas marca como "removido", mas DELETE o registro completamente.\n\nPara apenas remover do grupo, altere o status para "removido" na edição.`)) {
+if (!confirm(`⚠️ ATENÇêO: Esta açêo é IRREVERSÍVEL!\n\nDeseja EXCLUIR PERMANENTEMENTE ${member.nome} do banco de dados?\n\nEsta açêo NêO apenas marca como "removido", mas DELETE o registro completamente.\n\nPara apenas remover do grupo, altere o status para "removido" na ediçêo.`)) {
   return;
 }
 ```
 
-- **Tooltip do botão**: "Excluir permanentemente (IRREVERSÍVEL)"
+- **Tooltip do botêo**: "Excluir permanentemente (IRREVERSÍVEL)"
 
 ### Arquivos Alterados
-- `src/services/member-service.ts` - Adicionada função `deleteMember()`
+- `src/services/member-service.ts` - Adicionada funçêo `deleteMember()`
 - `src/app/api/members/[id]/route.ts` - Endpoint DELETE atualizado
 - `src/app/dashboard/members/page.tsx` - Interface com avisos claros
 
 ---
 
-## 2. Scripts de Produção com PM2
+## 2. Scripts de Produçêo com PM2
 
 ### Contexto
-O sistema tinha apenas scripts de desenvolvimento (`dev-start.sh`, `dev-stop.sh`, etc.). Era necessário criar scripts específicos para produção usando PM2.
+O sistema tinha apenas scripts de desenvolvimento (`dev-start.sh`, `dev-stop.sh`, etc.). Era necessário criar scripts específicos para produçêo usando PM2.
 
 ### Scripts Criados
 
-#### **`prod-start.sh`** - Iniciar Sistema em Produção
+#### **`prod-start.sh`** - Iniciar Sistema em Produçêo
 **Funcionalidades:**
 - Verifica se está no diretório correto
 - Valida presença do arquivo `.env.local`
@@ -139,7 +139,7 @@ O sistema tinha apenas scripts de desenvolvimento (`dev-start.sh`, `dev-stop.sh`
 - Faz build do projeto (obrigatório)
 - Inicia dashboard com PM2: `pm2 start npm --name "tlgrupos-dashboard" -- run start`
 - Inicia bot com PM2: `pm2 start npm --name "tlgrupos-bot" -- run start:bot`
-- Salva configuração do PM2
+- Salva configuraçêo do PM2
 - Exibe status e comandos úteis
 
 **Uso:**
@@ -147,7 +147,7 @@ O sistema tinha apenas scripts de desenvolvimento (`dev-start.sh`, `dev-stop.sh`
 ./prod-start.sh
 ```
 
-#### **`prod-stop.sh`** - Parar Sistema em Produção
+#### **`prod-stop.sh`** - Parar Sistema em Produçêo
 **Funcionalidades:**
 - Verifica se PM2 está instalado
 - Para processo do dashboard
@@ -160,12 +160,12 @@ O sistema tinha apenas scripts de desenvolvimento (`dev-start.sh`, `dev-stop.sh`
 ./prod-stop.sh
 ```
 
-#### **`prod-restart.sh`** - Reiniciar Sistema em Produção
+#### **`prod-restart.sh`** - Reiniciar Sistema em Produçêo
 **Funcionalidades:**
 - Verifica se PM2 está instalado
 - Reinicia dashboard com `pm2 restart`
 - Reinicia bot com `pm2 restart`
-- Se processo não existir, tenta iniciar
+- Se processo nêo existir, tenta iniciar
 - Salva estado do PM2
 - Exibe status final
 
@@ -174,17 +174,17 @@ O sistema tinha apenas scripts de desenvolvimento (`dev-start.sh`, `dev-stop.sh`
 ./prod-restart.sh
 ```
 
-#### **`prod-status.sh`** - Verificar Status em Produção
+#### **`prod-status.sh`** - Verificar Status em Produçêo
 **Funcionalidades:**
 - Verifica se PM2 está instalado
 - Exibe status dos processos PM2
 - Mostra status detalhado do dashboard:
-  - Status (online/stopped/não configurado)
+  - Status (online/stopped/nêo configurado)
   - PID do processo
   - Status da porta 3000
   - URL de acesso
 - Mostra status detalhado do bot:
-  - Status (online/stopped/não configurado)
+  - Status (online/stopped/nêo configurado)
   - PID do processo
 - Lista grupos do Telegram configurados
 - Exibe comandos úteis do PM2
@@ -196,16 +196,16 @@ O sistema tinha apenas scripts de desenvolvimento (`dev-start.sh`, `dev-stop.sh`
 
 ### Características dos Scripts
 
-✅ **Permissões**: Todos os scripts têm permissão de execução (`chmod +x`)
-✅ **Line Endings**: Todos usam LF (Unix), não CRLF (Windows)
+✅ **Permissões**: Todos os scripts têm permissêo de execuçêo (`chmod +x`)
+✅ **Line Endings**: Todos usam LF (Unix), nêo CRLF (Windows)
 ✅ **Mensagens**: Uso de emojis e cores para clareza
 ✅ **Validações**: Verificam pré-requisitos antes de executar
 ✅ **Error Handling**: Tratamento adequado de erros
-✅ **Documentação**: Comentários claros no início de cada script
+✅ **Documentaçêo**: Comentários claros no início de cada script
 
 ### Comandos PM2 Úteis
 
-Comandos disponíveis após iniciar com os scripts de produção:
+Comandos disponíveis após iniciar com os scripts de produçêo:
 
 ```bash
 # Ver status
@@ -241,7 +241,7 @@ pm2 save
 
 ---
 
-## 3. Organização dos Scripts
+## 3. Organizaçêo dos Scripts
 
 ### Scripts de Desenvolvimento
 Para uso local ou em ambiente de desenvolvimento:
@@ -250,8 +250,8 @@ Para uso local ou em ambiente de desenvolvimento:
 - `dev-stop.sh` - Mata processos nas portas 3000/3001
 - `dev-restart.sh` - Reinicia chamando stop + start
 
-### Scripts de Produção
-Para uso em servidor de produção com PM2:
+### Scripts de Produçêo
+Para uso em servidor de produçêo com PM2:
 
 - `prod-start.sh` - Inicia com PM2 após build
 - `prod-stop.sh` - Para processos PM2
@@ -259,33 +259,33 @@ Para uso em servidor de produção com PM2:
 - `prod-status.sh` - Status detalhado do sistema
 
 ### Scripts Utilitários
-- `status.sh` - Verificação geral do sistema
+- `status.sh` - Verificaçêo geral do sistema
 - `diagnostico.sh` - Diagnóstico completo
 
 ---
 
-## 4. Diferenças: Desenvolvimento vs Produção
+## 4. Diferenças: Desenvolvimento vs Produçêo
 
-| Aspecto | Desenvolvimento | Produção |
+| Aspecto | Desenvolvimento | Produçêo |
 |---------|----------------|----------|
 | **Gerenciamento** | Processos manuais (nohup) | PM2 |
 | **Build** | Opcional (pode usar dev) | Obrigatório |
 | **Comando Next.js** | `npm run dev` | `npm run start` |
-| **Auto-restart** | Não | Sim (PM2) |
+| **Auto-restart** | Nêo | Sim (PM2) |
 | **Logs** | `logs/nextjs.log`, `logs/bot.log` | PM2 logs |
 | **Monitoramento** | Manual | `pm2 monit` |
-| **Startup no boot** | Não | Sim (com `pm2 startup`) |
+| **Startup no boot** | Nêo | Sim (com `pm2 startup`) |
 
 ---
 
 ## Observações Importantes
 
-### Exclusão de Membros
-- A exclusão permanente cria um log para auditoria antes de deletar
-- Para apenas remover do grupo, use a edição e mude o status para "removido"
-- A exclusão é irreversível e não pode ser desfeita
+### Exclusêo de Membros
+- A exclusêo permanente cria um log para auditoria antes de deletar
+- Para apenas remover do grupo, use a ediçêo e mude o status para "removido"
+- A exclusêo é irreversível e nêo pode ser desfeita
 
-### PM2 em Produção
+### PM2 em Produçêo
 - É necessário ter PM2 instalado globalmente: `npm install -g pm2`
 - Configure PM2 para iniciar com o sistema: `pm2 startup` e `pm2 save`
 - Após mudanças no código, sempre faça build antes de reiniciar: `npm run build && ./prod-restart.sh`
@@ -295,7 +295,7 @@ Para uso em servidor de produção com PM2:
 - **removido**: Membro removido do grupo (por vencimento ou manualmente)
 - **pausado**: Membro temporariamente pausado
 - **erro_remocao**: Erro ao tentar remover do grupo Telegram
-- **sem_grupo**: Não está em nenhum grupo (campo `group_id` NULL)
+- **sem_grupo**: Nêo está em nenhum grupo (campo `group_id` NULL)
 
 ---
 
@@ -307,10 +307,10 @@ Para uso em servidor de produção com PM2:
 - `src/app/dashboard/members/page.tsx` - Interface do dashboard
 
 ### Arquivos Criados
-- `prod-start.sh` - Script de inicialização produção
-- `prod-stop.sh` - Script de parada produção
-- `prod-restart.sh` - Script de reinicialização produção
-- `prod-status.sh` - Script de status produção
+- `prod-start.sh` - Script de inicializaçêo produçêo
+- `prod-stop.sh` - Script de parada produçêo
+- `prod-restart.sh` - Script de reinicializaçêo produçêo
+- `prod-status.sh` - Script de status produçêo
 - `docs/ATUALIZACOES_2025-11-27.md` - Este documento
 
 ---
@@ -318,7 +318,7 @@ Para uso em servidor de produção com PM2:
 ## Comandos Rápidos
 
 ```bash
-# PRODUÇÃO
+# PRODUÇêO
 ./prod-start.sh      # Iniciar sistema
 ./prod-stop.sh       # Parar sistema
 ./prod-restart.sh    # Reiniciar sistema
@@ -329,7 +329,7 @@ Para uso em servidor de produção com PM2:
 ./dev-stop.sh        # Parar processos dev
 ./dev-restart.sh     # Reiniciar dev
 
-# PM2 (quando em produção)
+# PM2 (quando em produçêo)
 pm2 logs            # Ver todos os logs
 pm2 monit           # Monitor interativo
 pm2 status          # Status dos processos
@@ -337,6 +337,6 @@ pm2 status          # Status dos processos
 
 ---
 
-**Data da Atualização**: 27/11/2025
+**Data da Atualizaçêo**: 27/11/2025
 **Autor**: Claude Code
-**Versão do Sistema**: TLGrupos v1.0
+**Versêo do Sistema**: TLGrupos v1.0

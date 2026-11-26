@@ -25,7 +25,7 @@ const supabase = getServiceSupabase();
 
 console.log(`🤖 [Webhook] Monitorando ${GROUP_IDS.length} grupo(s):`, GROUP_IDS);
 
-// Configuração padrão
+// Configuraçêo padrêo
 const DEFAULT_EXPIRY_DAYS = 30;
 
 // Cache das mensagens configuráveis (atualiza a cada 5 minutos)
@@ -201,7 +201,7 @@ async function atualizarBancoDadosEntrada(inviteLinkUsed: string, member: any) {
     .single();
 
   if (erroBusca) throw new Error(`Erro ao buscar access code: ${erroBusca.message}`);
-  if (!accessCode) throw new Error('Access code não encontrado no banco');
+  if (!accessCode) throw new Error('Access code nêo encontrado no banco');
 
   // 2. Atualiza payment_access_codes (marca como usado)
   const { error: erroAccessCode } = await supabase
@@ -216,7 +216,7 @@ async function atualizarBancoDadosEntrada(inviteLinkUsed: string, member: any) {
 
   if (erroAccessCode) throw new Error(`Erro ao atualizar access_code: ${erroAccessCode.message}`);
 
-  // 3. Atualiza payments (APENAS registra acesso, NÃO atualiza datas)
+  // 3. Atualiza payments (APENAS registra acesso, NêO atualiza datas)
   const { error: erroPayment } = await supabase
     .from('payments')
     .update({
@@ -228,7 +228,7 @@ async function atualizarBancoDadosEntrada(inviteLinkUsed: string, member: any) {
 
   if (erroPayment) throw new Error(`Erro ao atualizar payment: ${erroPayment.message}`);
 
-  // 4. Atualiza members (APENAS registra acesso, NÃO atualiza data_vencimento)
+  // 4. Atualiza members (APENAS registra acesso, NêO atualiza data_vencimento)
   const { data: memberData } = await supabase
     .from('members')
     .select('total_acessos, data_primeiro_acesso')
@@ -252,7 +252,7 @@ async function atualizarBancoDadosEntrada(inviteLinkUsed: string, member: any) {
 
   if (erroMember) throw new Error(`Erro ao atualizar member: ${erroMember.message}`);
 
-  // 5. Log da ação
+  // 5. Log da açêo
   await supabase.from('logs').insert({
     member_id: accessCode.member_id,
     acao: 'entrada_via_pagamento',
@@ -339,7 +339,7 @@ bot.on('new_chat_members', async (ctx) => {
                     `🔗 Link usado: ${inviteLinkUsed}\n` +
                     `❌ Erro: ${error.message}\n\n` +
                     `✅ O usuário JÁ ESTÁ NO GRUPO\n` +
-                    `⚠️ Mas NÃO foi registrado no banco de dados\n\n` +
+                    `⚠️ Mas NêO foi registrado no banco de dados\n\n` +
                     `🔧 Tentativas: ${MAX_RETRIES}x\n` +
                     `💰 Payment ID: ${paymentAccessCode.payment_id}`
                   );
@@ -376,9 +376,9 @@ bot.on('new_chat_members', async (ctx) => {
     // Verificar se o membro já existe no banco pelo telegram_user_id
     let existing = await getMemberByTelegramId(member.id);
 
-    // Se não encontrou por ID, tentar por telegram_username
+    // Se nêo encontrou por ID, tentar por telegram_username
     if (!existing && member.username) {
-      console.log(`[Webhook] Não encontrado por ID, buscando por username: @${member.username}`);
+      console.log(`[Webhook] Nêo encontrado por ID, buscando por username: @${member.username}`);
       const { data } = await supabase
         .from('members')
         .select('*')
@@ -391,9 +391,9 @@ bot.on('new_chat_members', async (ctx) => {
       }
     }
 
-    // Se não encontrou ainda, tentar pelo invite_link usado (sistema antigo)
+    // Se nêo encontrou ainda, tentar pelo invite_link usado (sistema antigo)
     if (!existing && inviteLinkUsed) {
-      console.log(`[Webhook] Não encontrado, buscando por invite_link: ${inviteLinkUsed}`);
+      console.log(`[Webhook] Nêo encontrado, buscando por invite_link: ${inviteLinkUsed}`);
       const { data } = await supabase
         .from('members')
         .select('*')
@@ -410,7 +410,7 @@ bot.on('new_chat_members', async (ctx) => {
       // Verificar se o membro estava removido e precisa ser reativado
       const foiRemovido = existing.status === 'removido';
 
-      // Preparar dados de atualização
+      // Preparar dados de atualizaçêo
       const updateData: any = {
         no_grupo: true,
         telegram_user_id: member.id, // Vincular/atualizar ID
@@ -452,7 +452,7 @@ bot.on('new_chat_members', async (ctx) => {
             `Use /status para verificar sua data de vencimento.`
           );
         } catch (err) {
-          console.error('[Webhook] Erro ao enviar mensagem de reativação:', err);
+          console.error('[Webhook] Erro ao enviar mensagem de reativaçêo:', err);
         }
       } else {
         console.log(`[Webhook] Membro ${member.first_name} atualizado: no_grupo=true, telegram_user_id=${member.id}`);
@@ -483,7 +483,7 @@ bot.on('new_chat_members', async (ctx) => {
         executado_por: 'sistema',
       });
     } else {
-      // Auto-cadastrar se não existir
+      // Auto-cadastrar se nêo existir
       const result = await autoRegisterMember(
         member.id,
         member.first_name,
@@ -509,7 +509,7 @@ bot.on('new_chat_members', async (ctx) => {
           dataVencimento.setDate(dataVencimento.getDate() + diasAcesso);
 
           const msgTemplate = messages.msg_boas_vindas ||
-            `🎉 Bem-vindo(a) ao grupo, {nome}!\n\n✅ Você foi cadastrado automaticamente no sistema.\n📅 Seu acesso é válido por {dias} dias.\n\nUse /status para verificar sua situação a qualquer momento.`;
+            `🎉 Bem-vindo(a) ao grupo, {nome}!\n\n✅ Você foi cadastrado automaticamente no sistema.\n📅 Seu acesso é válido por {dias} dias.\n\nUse /status para verificar sua situaçêo a qualquer momento.`;
 
           const msgFormatada = formatMessage(msgTemplate, {
             nome: member.first_name,
@@ -546,7 +546,7 @@ bot.on('left_chat_member', async (ctx) => {
   const existing = await getMemberByTelegramId(leftMember.id);
 
   if (existing) {
-    // Atualizar para marcar que NÃO está mais no grupo
+    // Atualizar para marcar que NêO está mais no grupo
     await supabase
       .from('members')
       .update({ no_grupo: false })
@@ -592,11 +592,11 @@ bot.command('cadastro', async (ctx) => {
     `Para completar seu cadastro, COPIE e COLE o link abaixo no navegador:\n\n` +
     `${cadastroUrl}\n\n` +
     `📱 Ou toque LONGO no link acima e escolha "Abrir"\n\n` +
-    `✅ Seus dados do Telegram já estão vinculados!\n` +
+    `✅ Seus dados do Telegram já estêo vinculados!\n` +
     `📋 Basta preencher suas informações pessoais.\n` +
     `⚡ O processo leva menos de 2 minutos!`;
 
-  // Calcular posição do link na mensagem
+  // Calcular posiçêo do link na mensagem
   const linkInicio = mensagemTexto.indexOf(cadastroUrl);
   const linkFim = linkInicio + cadastroUrl.length;
 
@@ -930,14 +930,14 @@ bot.command('status', async (ctx) => {
       try {
         await ctx.telegram.sendMessage(
           user.id,
-          `⚠️ Você não está cadastrado no sistema.\n\n` +
+          `⚠️ Você nêo está cadastrado no sistema.\n\n` +
           `Use /registrar para se cadastrar automaticamente.`
         );
       } catch (err) {
         // Se falhar enviar no privado (usuário bloqueou bot), avisar no grupo
         console.error('[/status] Erro ao enviar mensagem privada:', err);
         await ctx.reply(
-          `⚠️ ${user.first_name}, não consegui te enviar mensagem privada!\n\n` +
+          `⚠️ ${user.first_name}, nêo consegui te enviar mensagem privada!\n\n` +
           `Inicie uma conversa comigo primeiro: @${(await ctx.telegram.getMe()).username}`,
           { reply_to_message_id: ctx.message.message_id }
         );
@@ -945,7 +945,7 @@ bot.command('status', async (ctx) => {
     } else {
       // Se já é privado, responder normalmente
       await ctx.reply(
-        `⚠️ Você não está cadastrado no sistema.\n\n` +
+        `⚠️ Você nêo está cadastrado no sistema.\n\n` +
         `Use /registrar para se cadastrar automaticamente.`
       );
     }
@@ -979,7 +979,7 @@ bot.command('status', async (ctx) => {
     `⏰ Dias restantes: ${diasRestantes > 0 ? diasRestantes : 'VENCIDO'}\n` +
     `📊 Status: ${statusMsg}\n` +
     `${diasRestantes <= 7 && diasRestantes > 0 ? '\n⚠️ Seu acesso está próximo de vencer!' : ''}` +
-    `${diasRestantes < 0 ? '\n❌ Seu acesso está vencido. Solicite renovação.' : ''}` +
+    `${diasRestantes < 0 ? '\n❌ Seu acesso está vencido. Solicite renovaçêo.' : ''}` +
     gruposText +
     `\n\n🔗 *Links Úteis:*\n` +
     `🌐 [INEMA.VIP](https://inema.vip)\n` +
@@ -995,7 +995,7 @@ bot.command('status', async (ctx) => {
     }
 
     try {
-      // Enviar status no privado (com parse_mode para formatação)
+      // Enviar status no privado (com parse_mode para formataçêo)
       await ctx.telegram.sendMessage(user.id, statusMessage, { parse_mode: 'Markdown' });
 
       // Avisar no grupo que foi enviado no privado (mensagem auto-deletável)
@@ -1004,12 +1004,12 @@ bot.command('status', async (ctx) => {
         { reply_to_message_id: ctx.message.message_id }
       );
 
-      // Deletar notificação após 5 segundos
+      // Deletar notificaçêo após 5 segundos
       setTimeout(async () => {
         try {
           await ctx.telegram.deleteMessage(ctx.chat.id, notification.message_id);
         } catch (err) {
-          console.error('[/status] Erro ao deletar notificação:', err);
+          console.error('[/status] Erro ao deletar notificaçêo:', err);
         }
       }, 5000);
 
@@ -1017,14 +1017,14 @@ bot.command('status', async (ctx) => {
       // Se falhar enviar no privado (usuário bloqueou bot)
       console.error('[/status] Erro ao enviar mensagem privada:', err);
       await ctx.reply(
-        `⚠️ ${user.first_name}, não consegui te enviar mensagem privada!\n\n` +
+        `⚠️ ${user.first_name}, nêo consegui te enviar mensagem privada!\n\n` +
         `Inicie uma conversa comigo primeiro: @${(await ctx.telegram.getMe()).username}\n` +
         `Depois use /status novamente.`,
         { reply_to_message_id: ctx.message.message_id }
       );
     }
   } else {
-    // Se já é privado, responder normalmente (com parse_mode para formatação)
+    // Se já é privado, responder normalmente (com parse_mode para formataçêo)
     await ctx.reply(statusMessage, { parse_mode: 'Markdown' });
   }
 });
@@ -1068,7 +1068,7 @@ bot.on(message('text'), async (ctx) => {
       })
       .eq('id', existing.id);
 
-    // Registrar log de reativação
+    // Registrar log de reativaçêo
     await supabase.from('logs').insert({
       member_id: existing.id,
       acao: 'reativacao_por_interacao',
@@ -1085,7 +1085,7 @@ bot.on(message('text'), async (ctx) => {
 
     console.log(`[Webhook] ✅ Membro ${user.first_name} REATIVADO! Nova data: ${novaDataVencimento.toLocaleDateString()}`);
 
-    // Enviar mensagem de reativação (opcional, silenciosa)
+    // Enviar mensagem de reativaçêo (opcional, silenciosa)
     try {
       const msgTemplate = messages.msg_boas_vindas ||
         `🎉 Bem-vindo(a) de volta, {nome}!\n\nSeu acesso foi reativado automaticamente.\n📅 Válido por {dias} dias até {data_vencimento}.\n\nUse /status para verificar.`;
@@ -1098,10 +1098,10 @@ bot.on(message('text'), async (ctx) => {
 
       await ctx.reply(msgFormatada, { reply_to_message_id: ctx.message.message_id });
     } catch (err) {
-      console.error('[Webhook] Erro ao enviar msg de reativação:', err);
+      console.error('[Webhook] Erro ao enviar msg de reativaçêo:', err);
     }
 
-    return; // Não precisa fazer auto-registro, já tratou
+    return; // Nêo precisa fazer auto-registro, já tratou
   }
 
   // Auto-registrar (silenciosamente se já existir)

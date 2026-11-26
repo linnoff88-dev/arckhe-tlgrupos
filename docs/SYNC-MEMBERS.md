@@ -1,18 +1,18 @@
-# 🔄 Sincronização de Membros do Telegram
+# 🔄 Sincronizaçêo de Membros do Telegram
 
-## ⚠️ Limitação Importante da API do Telegram
+## ⚠️ Limitaçêo Importante da API do Telegram
 
 A **Bot API do Telegram** tem limitações de privacidade que impedem listar todos os membros de um grupo:
 
 - ✅ **Pode**: Listar administradores
 - ✅ **Pode**: Buscar info de um membro específico (se souber o ID)
-- ❌ **NÃO pode**: Listar todos os membros regulares automaticamente
+- ❌ **NêO pode**: Listar todos os membros regulares automaticamente
 
 Por isso, você tem **3 opções** para sincronizar membros:
 
 ---
 
-## 📋 Opção 1: Sincronizar Administradores (Automático)
+## 📋 Opçêo 1: Sincronizar Administradores (Automático)
 
 Esta é a forma mais simples. Sincroniza automaticamente todos os administradores do grupo.
 
@@ -35,14 +35,14 @@ curl -X POST http://localhost:3001/api/sync \
 
 **Vantagens:**
 - ✅ Totalmente automático
-- ✅ Não precisa de IDs
+- ✅ Nêo precisa de IDs
 
 **Desvantagens:**
-- ❌ Só pega administradores (não membros comuns)
+- ❌ Só pega administradores (nêo membros comuns)
 
 ---
 
-## 📋 Opção 2: Sincronizar Lista de IDs Específicos
+## 📋 Opçêo 2: Sincronizar Lista de IDs Específicos
 
 Você fornece os IDs dos membros e o sistema busca as informações deles.
 
@@ -102,7 +102,7 @@ curl -X POST http://localhost:3001/api/sync \
 
 ---
 
-## 📋 Opção 3: Auto-Captura (Webhook do Bot)
+## 📋 Opçêo 3: Auto-Captura (Webhook do Bot)
 
 Configure o bot para **automaticamente cadastrar** novos membros quando eles entram no grupo.
 
@@ -111,7 +111,7 @@ Configure o bot para **automaticamente cadastrar** novos membros quando eles ent
 Funcionaria assim:
 1. Bot monitora eventos do grupo
 2. Quando alguém entra → Automaticamente cria no banco
-3. Você só define a data de vencimento padrão
+3. Você só define a data de vencimento padrêo
 
 ---
 
@@ -125,7 +125,7 @@ npm run sync:members -- --admins --days 90
 
 Resultado:
 ```
-🎯 TLGrupos - Sincronização de Membros
+🎯 TLGrupos - Sincronizaçêo de Membros
 
 📊 Total de membros no grupo: 45
 
@@ -133,12 +133,12 @@ Resultado:
 
 📊 Encontrados 3 administradores (excluindo bots)
 
-  ✅ Criado: João Silva (123456789) - vence em 09/02/2026
+  ✅ Criado: Joêo Silva (123456789) - vence em 09/02/2026
   ⏭️  Membro Maria Santos (987654321) já existe - pulando
   ✅ Criado: Pedro Costa (555666777) - vence em 09/02/2026
 
 ==================================================
-📊 RESULTADO DA SINCRONIZAÇÃO
+📊 RESULTADO DA SINCRONIZAÇêO
 
 Total processados: 3
 ✅ Criados: 2
@@ -228,12 +228,12 @@ Resposta:
 
 ### Para Novos Membros:
 
-**Opção A: Manual**
+**Opçêo A: Manual**
 - Use o formulário web em `/dashboard`
 - Preencha nome, data, Telegram ID
 - Sistema gera link de convite
 
-**Opção B: Automático (Implementar webhook)**
+**Opçêo B: Automático (Implementar webhook)**
 - Bot detecta quando alguém entra
 - Cria automaticamente no banco
 - Você só ajusta data de vencimento depois
@@ -244,9 +244,9 @@ Resposta:
 
 ### Erro: "Unauthorized" ou "Forbidden"
 
-**Causa**: Bot não tem permissão de administrador
+**Causa**: Bot nêo tem permissêo de administrador
 
-**Solução**:
+**Soluçêo**:
 1. Vá em configurações do grupo
 2. Administradores → Adicionar administrador
 3. Adicione seu bot
@@ -256,24 +256,24 @@ Resposta:
 
 **Causa**: GROUP_ID incorreto no `.env.local`
 
-**Solução**:
+**Soluçêo**:
 1. Adicione @RawDataBot ao grupo
 2. Copie o `chat_id`
 3. Atualize `TELEGRAM_GROUP_ID` no `.env.local`
 
-### Membros não aparecem
+### Membros nêo aparecem
 
 **Causa**: API do Telegram só lista admins automaticamente
 
-**Solução**: Use a Opção 2 (sincronizar com IDs)
+**Soluçêo**: Use a Opçêo 2 (sincronizar com IDs)
 
 ---
 
 ## ❓ FAQ
 
-**P: Por que não consigo ver todos os membros do grupo?**
+**P: Por que nêo consigo ver todos os membros do grupo?**
 
-R: A Bot API do Telegram não permite isso por privacidade. Você precisa ter os IDs dos membros.
+R: A Bot API do Telegram nêo permite isso por privacidade. Você precisa ter os IDs dos membros.
 
 **P: Como obter os IDs de todos os membros?**
 
@@ -283,13 +283,13 @@ R: Peça para cada membro enviar uma mensagem para @userinfobot. Ele responderá
 
 R: Sim! Posso criar um webhook que auto-cadastra quando alguém entra no grupo.
 
-**P: Quanto tempo os membros têm por padrão?**
+**P: Quanto tempo os membros têm por padrêo?**
 
 R: 30 dias, mas você pode mudar com `--days 60` ou no parâmetro `defaultExpiryDays`.
 
 **P: E se eu adicionar alguém que já existe?**
 
-R: O sistema detecta e pula (não duplica).
+R: O sistema detecta e pula (nêo duplica).
 
 ---
 
@@ -299,7 +299,7 @@ Quer que eu implemente alguma dessas funcionalidades?
 
 1. **Webhook automático** - Auto-cadastrar quando alguém entra
 2. **Bot auxiliar de coleta** - Bot que responde com ID quando recebe /start
-3. **Interface web de sincronização** - Botão no dashboard para sincronizar
-4. **Importação de CSV** - Upload de planilha com dados dos membros
+3. **Interface web de sincronizaçêo** - Botêo no dashboard para sincronizar
+4. **Importaçêo de CSV** - Upload de planilha com dados dos membros
 
 Me diga o que você precisa! 🚀

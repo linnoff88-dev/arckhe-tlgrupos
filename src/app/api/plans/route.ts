@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Nome, valor e duração são obrigatórios',
+          error: 'Nome, valor e duraçêo sêo obrigatórios',
         },
         { status: 400 }
       );
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Duração deve ser maior que zero',
+          error: 'Duraçêo deve ser maior que zero',
         },
         { status: 400 }
       );

@@ -20,7 +20,7 @@ Acesse o SQL Editor do seu projeto Supabase:
 
 🔗 **https://supabase.com/dashboard/project/xdvetjrrrifddoowuqhz/sql/new**
 
-#### Opção A: Arquivo Consolidado CORRIGIDO (RECOMENDADO) ✅
+#### Opçêo A: Arquivo Consolidado CORRIGIDO (RECOMENDADO) ✅
 
 ```bash
 # 1. Abra o arquivo EXECUTAR_MIGRACOES_CORRIGIDO.sql
@@ -29,9 +29,9 @@ Acesse o SQL Editor do seu projeto Supabase:
 # 4. Clique em "Run" ou pressione Ctrl+Enter
 ```
 
-**IMPORTANTE:** Use o arquivo `EXECUTAR_MIGRACOES_CORRIGIDO.sql`, NÃO o `EXECUTAR_TODAS_MIGRACOES.sql` (que tinha problema de ordem)
+**IMPORTANTE:** Use o arquivo `EXECUTAR_MIGRACOES_CORRIGIDO.sql`, NêO o `EXECUTAR_TODAS_MIGRACOES.sql` (que tinha problema de ordem)
 
-#### Opção B: Migração por Migração
+#### Opçêo B: Migraçêo por Migraçêo
 
 Execute na **ordem correta** (respeitando dependências):
 1. `001_initial_schema.sql`
@@ -77,7 +77,7 @@ WHERE table_schema = 'public'
 ORDER BY table_name;
 ```
 
-### 3. Testar Aplicação
+### 3. Testar Aplicaçêo
 
 ```bash
 # Reinicie o servidor de desenvolvimento
@@ -85,8 +85,8 @@ npm run dev
 ```
 
 Acesse `http://localhost:3000` e verifique se:
-- A conexão com o banco está funcionando
-- Não há erros no console
+- A conexêo com o banco está funcionando
+- Nêo há erros no console
 - As páginas carregam normalmente
 
 ### 4. Verificar Políticas RLS (Row Level Security)
@@ -94,7 +94,7 @@ Acesse `http://localhost:3000` e verifique se:
 As migrações já criam as políticas necessárias, mas verifique:
 
 1. Acesse: **Authentication > Policies**
-2. Confirme que as políticas estão ativas para cada tabela
+2. Confirme que as políticas estêo ativas para cada tabela
 
 ### 5. (Opcional) Migrar Dados do Banco Antigo
 
@@ -117,23 +117,23 @@ DROP SCHEMA public CASCADE;
 CREATE SCHEMA public;
 ```
 
-### Erro de permissão
+### Erro de permissêo
 
-Certifique-se de estar usando a **Service Role Key**, não a Anon Key.
+Certifique-se de estar usando a **Service Role Key**, nêo a Anon Key.
 
-### Tabelas não aparecem na interface
+### Tabelas nêo aparecem na interface
 
 1. Atualize a página do Dashboard
 2. Verifique a aba **Table Editor**
-3. Execute a query de verificação acima
+3. Execute a query de verificaçêo acima
 
 ## 📞 Suporte
 
 Se encontrar problemas:
 
 1. Verifique os logs no Supabase Dashboard
-2. Confira se as credenciais em `.env.local` estão corretas
-3. Teste a conexão com:
+2. Confira se as credenciais em `.env.local` estêo corretas
+3. Teste a conexêo com:
 
 ```bash
 node scripts/test-connection.js
@@ -144,4 +144,4 @@ node scripts/test-connection.js
 **Banco Antigo:** `xetowlvhhnxewvglxklo.supabase.co`
 **Banco Novo:** `xdvetjrrrifddoowuqhz.supabase.co` ✅
 
-**Status:** Credenciais atualizadas, aguardando execução das migrações
+**Status:** Credenciais atualizadas, aguardando execuçêo das migrações

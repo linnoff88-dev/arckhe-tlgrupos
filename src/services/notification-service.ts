@@ -7,7 +7,7 @@ import { sendEmail, sendInviteLink, sendRejectionEmail } from './email-service';
 const supabase = getServiceSupabase();
 
 /**
- * Verifica se email e telegram estão ativos nas configurações
+ * Verifica se email e telegram estêo ativos nas configurações
  */
 async function getActiveChannels(): Promise<{ email: boolean; telegram: boolean }> {
   const { data, error } = await supabase
@@ -16,7 +16,7 @@ async function getActiveChannels(): Promise<{ email: boolean; telegram: boolean 
     .in('chave', ['notif_enviar_email', 'notif_enviar_telegram']);
 
   if (error || !data) {
-    console.warn('[Notification] Erro ao buscar configurações de canais, usando padrão (ambos ativos)');
+    console.warn('[Notification] Erro ao buscar configurações de canais, usando padrêo (ambos ativos)');
     return { email: true, telegram: true };
   }
 
@@ -30,7 +30,7 @@ async function getActiveChannels(): Promise<{ email: boolean; telegram: boolean 
 }
 
 /**
- * Verifica configurações de avisos de vencimento (quais estão ativos)
+ * Verifica configurações de avisos de vencimento (quais estêo ativos)
  */
 async function getExpiryWarningsConfig(): Promise<{
   enabled: boolean;
@@ -50,7 +50,7 @@ async function getExpiryWarningsConfig(): Promise<{
     ]);
 
   if (error || !data) {
-    console.warn('[Notification] Erro ao buscar configurações de vencimento, usando padrão');
+    console.warn('[Notification] Erro ao buscar configurações de vencimento, usando padrêo');
     return {
       enabled: true,
       warnings: [
@@ -91,7 +91,7 @@ async function getExpiryWarningsConfig(): Promise<{
 }
 
 /**
- * Verifica se notificação já foi enviada
+ * Verifica se notificaçêo já foi enviada
  */
 async function checkNotificationSent(
   memberId: string,
@@ -117,7 +117,7 @@ async function checkNotificationSent(
 }
 
 /**
- * Registra notificação no histórico
+ * Registra notificaçêo no histórico
  */
 async function createNotificationRecord(params: {
   memberId: string;
@@ -149,8 +149,8 @@ async function createNotificationRecord(params: {
     .single();
 
   if (error) {
-    console.error('[Notification] Erro ao criar registro de notificação:', error);
-    throw new Error('Erro ao criar registro de notificação');
+    console.error('[Notification] Erro ao criar registro de notificaçêo:', error);
+    throw new Error('Erro ao criar registro de notificaçêo');
   }
 
   return data.id;
@@ -203,7 +203,7 @@ async function updateTelegramStatus(
 }
 
 /**
- * Obtém template de mensagem da configuração
+ * Obtém template de mensagem da configuraçêo
  */
 async function getMessageTemplate(key: string): Promise<string> {
   const { data, error } = await supabase
@@ -213,7 +213,7 @@ async function getMessageTemplate(key: string): Promise<string> {
     .single();
 
   if (error || !data) {
-    // Template padrão
+    // Template padrêo
     return 'Olá {nome}! Seu acesso ao grupo vence em {dias} dias ({data}). Entre em contato para renovar.';
   }
 
@@ -221,7 +221,7 @@ async function getMessageTemplate(key: string): Promise<string> {
 }
 
 /**
- * Envia notificação para um membro específico
+ * Envia notificaçêo para um membro específico
  */
 export async function sendNotificationToMember(
   memberId: string,
@@ -235,7 +235,7 @@ export async function sendNotificationToMember(
     .single();
 
   if (memberError || !member) {
-    throw new Error('Membro não encontrado');
+    throw new Error('Membro nêo encontrado');
   }
 
   // Buscar canais ativos
@@ -248,7 +248,7 @@ export async function sendNotificationToMember(
     { locale: ptBR }
   );
 
-  // Mensagem padrão
+  // Mensagem padrêo
   const message = `⚠️ *Aviso de Vencimento*
 
 Olá *${member.nome}*!
@@ -259,11 +259,11 @@ Seu acesso ao grupo VIP vence em *${daysBeforeExpiry} dias*.
 
 💡 Para renovar seu acesso e continuar no grupo, entre em contato.
 
-Não perca! 🚀`;
+Nêo perca! 🚀`;
 
   const subject = `Aviso de Vencimento - ${daysBeforeExpiry} dias`;
 
-  // Criar registro de notificação
+  // Criar registro de notificaçêo
   const notificationId = await createNotificationRecord({
     memberId,
     notificationType: 'expiry_warning',
@@ -318,7 +318,7 @@ Não perca! 🚀`;
 
   return {
     success: true,
-    message: 'Notificação enviada com sucesso',
+    message: 'Notificaçêo enviada com sucesso',
     email: result.email,
     telegram: result.telegram,
   };
@@ -333,7 +333,7 @@ export async function sendExpiryNotifications(daysBeforeExpiry: number) {
   targetDate.setDate(targetDate.getDate() + daysBeforeExpiry);
 
   // Buscar membros ativos que vencem nesta data
-  // Não usar mais flags de notificação, usar notification_history
+  // Nêo usar mais flags de notificaçêo, usar notification_history
   const startDate = targetDate.toISOString().split('T')[0];
   const endDate = new Date(targetDate.getTime() + 24 * 60 * 60 * 1000)
     .toISOString()
@@ -368,7 +368,7 @@ export async function sendExpiryNotifications(daysBeforeExpiry: number) {
   // Enviar notificações
   for (const member of members) {
     try {
-      // Verificar se já enviou notificação para este período
+      // Verificar se já enviou notificaçêo para este período
       const alreadySent = await checkNotificationSent(
         member.id,
         'expiry_warning',
@@ -444,7 +444,7 @@ export async function sendAllScheduledNotifications() {
 }
 
 /**
- * Envia notificação de pagamento aprovado (Email + Telegram + Link)
+ * Envia notificaçêo de pagamento aprovado (Email + Telegram + Link)
  */
 export async function sendPaymentApprovedNotification(
   memberId: string,
@@ -462,14 +462,14 @@ export async function sendPaymentApprovedNotification(
     .single();
 
   if (memberError || !member) {
-    console.error('[Notification] Membro não encontrado:', memberId);
+    console.error('[Notification] Membro nêo encontrado:', memberId);
     return result;
   }
 
   // Verificar canais ativos
   const activeChannels = await getActiveChannels();
 
-  // Verificar se já enviou esta notificação
+  // Verificar se já enviou esta notificaçêo
   const alreadySent = await checkNotificationSent(memberId, 'payment_approved');
   if (alreadySent.alreadySent) {
     console.log(`[Notification] Pagamento aprovado já notificado para membro ${memberId}`);
@@ -514,7 +514,7 @@ ${inviteLink}
 
 Aproveite! 🚀`;
 
-  // Criar registro de notificação
+  // Criar registro de notificaçêo
   try {
     const notificationId = await createNotificationRecord({
       memberId,
@@ -606,14 +606,14 @@ Aproveite! 🚀`;
       }
     }
   } catch (error: any) {
-    console.error('[Notification] Erro ao processar notificação:', error);
+    console.error('[Notification] Erro ao processar notificaçêo:', error);
   }
 
   return result;
 }
 
 /**
- * Envia notificação de pagamento rejeitado
+ * Envia notificaçêo de pagamento rejeitado
  */
 export async function sendPaymentRejectedNotification(
   memberId: string,
@@ -629,7 +629,7 @@ export async function sendPaymentRejectedNotification(
     .single();
 
   if (memberError || !member) {
-    console.error('[Notification] Membro não encontrado:', memberId);
+    console.error('[Notification] Membro nêo encontrado:', memberId);
     return result;
   }
 
@@ -642,20 +642,20 @@ export async function sendPaymentRejectedNotification(
         motivo,
       });
 
-      console.log(`[Notification] Email de rejeição enviado para ${member.email}: ${result.email ? 'Sucesso' : 'Falha'}`);
+      console.log(`[Notification] Email de rejeiçêo enviado para ${member.email}: ${result.email ? 'Sucesso' : 'Falha'}`);
     } catch (error) {
-      console.error('[Notification] Erro ao enviar email de rejeição:', error);
+      console.error('[Notification] Erro ao enviar email de rejeiçêo:', error);
     }
   }
 
   // Enviar Telegram
   if (member.telegram_user_id) {
     try {
-      const message = `❌ *Pagamento Não Aprovado*
+      const message = `❌ *Pagamento Nêo Aprovado*
 
 Olá *${member.nome}*,
 
-Infelizmente não conseguimos aprovar seu comprovante de pagamento.
+Infelizmente nêo conseguimos aprovar seu comprovante de pagamento.
 
 📝 *Motivo:*
 ${motivo}
@@ -670,9 +670,9 @@ Por favor, verifique os dados e tente novamente. Se precisar de ajuda, entre em 
       const telegramResult = await sendPrivateMessage(member.telegram_user_id, message);
       result.telegram = telegramResult.success;
 
-      console.log(`[Notification] Telegram de rejeição enviado para ${member.telegram_user_id}: ${result.telegram ? 'Sucesso' : 'Falha'}`);
+      console.log(`[Notification] Telegram de rejeiçêo enviado para ${member.telegram_user_id}: ${result.telegram ? 'Sucesso' : 'Falha'}`);
     } catch (error) {
-      console.error('[Notification] Erro ao enviar Telegram de rejeição:', error);
+      console.error('[Notification] Erro ao enviar Telegram de rejeiçêo:', error);
     }
   }
 
@@ -761,7 +761,7 @@ export async function sendBroadcastNotification(params: {
   // Enviar para cada membro
   for (const member of members) {
     try {
-      // Criar registro de notificação
+      // Criar registro de notificaçêo
       const notificationId = await createNotificationRecord({
         memberId: member.id,
         notificationType: 'broadcast',

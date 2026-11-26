@@ -2,7 +2,7 @@
 
 ## ⚠️ IMPORTANTE
 
-Estas colunas são necessárias para a revogação automática de links genéricos.
+Estas colunas sêo necessárias para a revogaçêo automática de links genéricos.
 
 ## 🔗 ACESSE O SUPABASE
 

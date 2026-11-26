@@ -17,7 +17,7 @@ Para usar seu próprio email (ex: `noreply@seudominio.com`):
    - SPF
    - DKIM
    - DMARC
-5. Aguarde validação (pode levar até 48h)
+5. Aguarde validaçêo (pode levar até 48h)
 
 ---
 
@@ -50,7 +50,7 @@ PORT=3020 npm run dev
 
 ## ✅ PRONTO!
 
-Agora os emails sairão do seu domínio personalizado.
+Agora os emails sairêo do seu domínio personalizado.
 
 ---
 
@@ -60,11 +60,11 @@ Se você quer manter `onboarding@resend.dev`:
 
 ✅ **Vantagens:**
 - Já está funcionando
-- Não precisa configurar DNS
+- Nêo precisa configurar DNS
 - 100 emails/dia grátis
 
 ⚠️ **Desvantagens:**
-- Não é seu domínio
+- Nêo é seu domínio
 - Pode cair em spam
 - Menos profissional
 

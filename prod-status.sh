@@ -1,15 +1,15 @@
 #!/bin/bash
 
-# Script para verificar status do sistema em PRODUÇÃO
+# Script para verificar status do sistema em PRODUÇêO
 # Uso: ./prod-status.sh
 
-echo "📊 Status do TLGrupos (PRODUÇÃO)"
+echo "📊 Status do TLGrupos (PRODUÇêO)"
 echo "═══════════════════════════════════════════════════"
 echo ""
 
 # Verificar se PM2 está instalado
 if ! command -v pm2 &> /dev/null; then
-    echo "❌ Erro: PM2 não está instalado"
+    echo "❌ Erro: PM2 nêo está instalado"
     echo "   Instale com: npm install -g pm2"
     exit 1
 fi
@@ -36,12 +36,12 @@ if [ "$DASHBOARD_STATUS" = "online" ]; then
         echo "   ✅ Porta 3000: ATIVA"
         echo "   🌐 URL: http://157.180.72.42"
     else
-        echo "   ⚠️  Porta 3000: NÃO ATIVA"
+        echo "   ⚠️  Porta 3000: NêO ATIVA"
     fi
 elif [ "$DASHBOARD_STATUS" = "stopped" ]; then
     echo "   🛑 Status: STOPPED"
 elif [ -z "$DASHBOARD_STATUS" ]; then
-    echo "   ❌ Status: NÃO CONFIGURADO"
+    echo "   ❌ Status: NêO CONFIGURADO"
 else
     echo "   ⚠️  Status: $DASHBOARD_STATUS"
 fi
@@ -58,7 +58,7 @@ if [ "$BOT_STATUS" = "online" ]; then
 elif [ "$BOT_STATUS" = "stopped" ]; then
     echo "   🛑 Status: STOPPED"
 elif [ -z "$BOT_STATUS" ]; then
-    echo "   ❌ Status: NÃO CONFIGURADO"
+    echo "   ❌ Status: NêO CONFIGURADO"
 else
     echo "   ⚠️  Status: $BOT_STATUS"
 fi
@@ -73,7 +73,7 @@ if [ -f ".env.local" ]; then
     echo "   📋 Total: $NUM_GROUPS grupo(s)"
     echo "   🆔 IDs: $GROUPS"
 else
-    echo "   ⚠️  Arquivo .env.local não encontrado"
+    echo "   ⚠️  Arquivo .env.local nêo encontrado"
 fi
 
 echo ""

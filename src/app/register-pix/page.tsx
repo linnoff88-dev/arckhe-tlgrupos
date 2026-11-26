@@ -84,7 +84,7 @@ export default function RegisterPixPage() {
             <h1 className="text-3xl font-bold">Cadastro com PIX</h1>
           </div>
           <p className="text-blue-100">
-            Acesso ao grupo após confirmação de pagamento
+            Acesso ao grupo após confirmaçêo de pagamento
           </p>
         </div>
 
@@ -266,7 +266,7 @@ export default function RegisterPixPage() {
               <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
                 <p className="text-sm text-red-800">
                   <strong>⚠️ Importante:</strong> Após realizar o pagamento, aguarde até 30 minutos
-                  para a confirmação. O link de acesso será enviado automaticamente para o seu email
+                  para a confirmaçêo. O link de acesso será enviado automaticamente para o seu email
                   <strong> {formData.email}</strong>
                 </p>
               </div>
@@ -300,7 +300,7 @@ export default function RegisterPixPage() {
             </div>
           )}
 
-          {/* Step 3: Aguardando Confirmação */}
+          {/* Step 3: Aguardando Confirmaçêo */}
           {step === 'aguardando' && (
             <div className="text-center">
               <div className="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -308,7 +308,7 @@ export default function RegisterPixPage() {
               </div>
 
               <h2 className="text-3xl font-bold text-gray-900 mb-4">
-                Aguardando Confirmação
+                Aguardando Confirmaçêo
               </h2>
 
               <p className="text-gray-600 mb-8">
@@ -332,7 +332,7 @@ export default function RegisterPixPage() {
                   </li>
                   <li className="flex gap-3">
                     <span className="font-bold min-w-[24px]">2.</span>
-                    <span>Aguarde até 30 minutos para a confirmação automática</span>
+                    <span>Aguarde até 30 minutos para a confirmaçêo automática</span>
                   </li>
                   <li className="flex gap-3">
                     <span className="font-bold min-w-[24px]">3.</span>

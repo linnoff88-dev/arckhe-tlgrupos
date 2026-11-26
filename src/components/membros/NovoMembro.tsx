@@ -97,7 +97,7 @@ function NovoMembroContent() {
         dataToSend.observacoes = formData.observacoes.trim();
       }
 
-      // Adicionar data de vencimento (sempre envia, com valor padrão 01/01/2000)
+      // Adicionar data de vencimento (sempre envia, com valor padrêo 01/01/2000)
       if (formData.data_vencimento) {
         dataToSend.data_vencimento = formData.data_vencimento;
       }
@@ -227,7 +227,7 @@ function NovoMembroContent() {
                 onChange={handleChange}
                 required
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                placeholder="João Silva"
+                placeholder="Joêo Silva"
               />
             </div>
           </div>
@@ -329,7 +329,7 @@ function NovoMembroContent() {
                   value={formData.cidade}
                   onChange={handleChange}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="São Paulo"
+                  placeholder="Sêo Paulo"
                 />
               </div>
               <div>
@@ -369,7 +369,7 @@ function NovoMembroContent() {
             {/* Nicho */}
             <div>
               <label htmlFor="nicho" className="block text-sm font-medium text-gray-700 mb-1">
-                Nicho / Área de Atuação
+                Nicho / Área de Atuaçêo
               </label>
               <input
                 type="text"

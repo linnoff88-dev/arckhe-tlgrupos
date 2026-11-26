@@ -2,7 +2,7 @@
 
 # Script para iniciar todo o sistema TLGrupos (DESENVOLVIMENTO)
 # Uso: ./dev-start.sh
-# Produção: use pm2 start all
+# Produçêo: use pm2 start all
 
 echo "🚀 Iniciando TLGrupos"
 echo "═══════════════════════════════════════════════════"
@@ -16,7 +16,7 @@ fi
 
 # Verificar .env.local
 if [ ! -f ".env.local" ]; then
-    echo "❌ Erro: Arquivo .env.local não encontrado"
+    echo "❌ Erro: Arquivo .env.local nêo encontrado"
     exit 1
 fi
 
@@ -75,7 +75,7 @@ sleep 3
 if lsof -Pi :3000 -sTCP:LISTEN -t >/dev/null 2>&1; then
     echo "   ✅ Dashboard disponível em http://157.180.72.42"
 else
-    echo "   ⚠️  Dashboard pode não ter iniciado. Verifique logs/nextjs.log"
+    echo "   ⚠️  Dashboard pode nêo ter iniciado. Verifique logs/nextjs.log"
 fi
 
 echo ""

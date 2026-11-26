@@ -1,22 +1,22 @@
 # 🔗 CONFIGURAR LINK GENÉRICO DO GRUPO
 
-## ⚠️ ATUALIZAÇÃO
+## ⚠️ ATUALIZAÇêO
 
 **Agora o sistema gera links automaticamente via API do Telegram!**
 
-Não é mais necessário configurar link manualmente. O sistema usa a mesma configuração do bot (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_GROUP_ID`) para gerar links dinamicamente.
+Nêo é mais necessário configurar link manualmente. O sistema usa a mesma configuraçêo do bot (`TELEGRAM_BOT_TOKEN` + `TELEGRAM_GROUP_ID`) para gerar links dinamicamente.
 
 ---
 
 ## 🎯 COMO FUNCIONA AGORA
 
-### **Fluxo de Geração de Link:**
+### **Fluxo de Geraçêo de Link:**
 
 ```
 1. Criar membro na API
 2. API retorna inviteLink?
    ├─ SIM → Usar link retornado (link único, 1 uso)
-   └─ NÃO → Gerar via API /telegram/invite-link com generic: true
+   └─ NêO → Gerar via API /telegram/invite-link com generic: true
        ├─ Sucesso → Usar link genérico gerado (múltiplos usos)
        └─ Falha → Mostrar erro ao usuário
 ```
@@ -28,16 +28,16 @@ Não é mais necessário configurar link manualmente. O sistema usa a mesma conf
    - Apenas 1 pessoa pode usar
    - Mais seguro
 
-2. **Link Genérico** (quando NÃO há `telegram_username`):
-   - Permanente (não expira)
+2. **Link Genérico** (quando NêO há `telegram_username`):
+   - Permanente (nêo expira)
    - Múltiplas pessoas podem usar
    - Útil para registro público
 
 ---
 
-## 🔧 CONFIGURAÇÃO NECESSÁRIA
+## 🔧 CONFIGURAÇêO NECESSÁRIA
 
-Apenas certifique-se que no `.env.local` estão configurados:
+Apenas certifique-se que no `.env.local` estêo configurados:
 
 ```env
 TELEGRAM_BOT_TOKEN=seu_token_aqui
@@ -50,7 +50,7 @@ TELEGRAM_GROUP_ID=seu_group_id_aqui
 
 ## 📋 CÓDIGO RELEVANTE
 
-- `src/lib/telegram.ts:51` - Função `createGenericInviteLink()`
+- `src/lib/telegram.ts:51` - Funçêo `createGenericInviteLink()`
 - `src/app/api/telegram/invite-link/route.ts:17` - API com parâmetro `generic`
 - `src/app/register/page.tsx:79` - Página de registro usando a API
 
@@ -59,7 +59,7 @@ TELEGRAM_GROUP_ID=seu_group_id_aqui
 ## ✅ BENEFÍCIOS
 
 - ✅ Links gerados automaticamente
-- ✅ Usa mesma configuração do bot
+- ✅ Usa mesma configuraçêo do bot
 - ✅ Links únicos quando possível
 - ✅ Links genéricos como fallback
-- ✅ Sem configuração manual
+- ✅ Sem configuraçêo manual

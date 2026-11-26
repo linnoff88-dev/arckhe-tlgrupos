@@ -6,12 +6,12 @@
 echo "🔄 Sincronizando grupos do banco de dados..."
 echo ""
 
-# Executar script de sincronização
+# Executar script de sincronizaçêo
 node scripts/sync-grupos-to-env.js
 
 if [ $? -eq 0 ]; then
     echo ""
-    echo "✅ Sincronização concluída!"
+    echo "✅ Sincronizaçêo concluída!"
     echo ""
 
     # Perguntar se quer reiniciar o bot

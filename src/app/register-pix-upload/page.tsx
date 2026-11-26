@@ -30,7 +30,7 @@ export default function RegisterPixUploadPage() {
     plan_id: '',
   });
 
-  // Buscar planos disponíveis e configuração PIX
+  // Buscar planos disponíveis e configuraçêo PIX
   useEffect(() => {
     async function fetchData() {
       try {
@@ -41,7 +41,7 @@ export default function RegisterPixUploadPage() {
           setPlans(plansData.data);
         }
 
-        // Buscar configuração PIX
+        // Buscar configuraçêo PIX
         const configRes = await fetch('/api/forma-pagamentos?tipo=pix&ativo=true');
         const configData = await configRes.json();
         if (configData.success && configData.data.length > 0) {

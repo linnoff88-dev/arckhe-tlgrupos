@@ -22,7 +22,7 @@ export async function GET(
         return NextResponse.json(
           {
             success: false,
-            error: 'Plano não encontrado',
+            error: 'Plano nêo encontrado',
           },
           { status: 404 }
         );
@@ -71,13 +71,13 @@ export async function PUT(
       return NextResponse.json(
         {
           success: false,
-          error: 'Duração deve ser maior que zero',
+          error: 'Duraçêo deve ser maior que zero',
         },
         { status: 400 }
       );
     }
 
-    // Monta objeto de atualização apenas com campos fornecidos
+    // Monta objeto de atualizaçêo apenas com campos fornecidos
     const updateData: any = {};
     if (body.nome !== undefined) updateData.nome = body.nome;
     if (body.descricao !== undefined) updateData.descricao = body.descricao;
@@ -108,7 +108,7 @@ export async function PUT(
         return NextResponse.json(
           {
             success: false,
-            error: 'Plano não encontrado',
+            error: 'Plano nêo encontrado',
           },
           { status: 404 }
         );

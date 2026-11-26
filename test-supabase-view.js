@@ -45,7 +45,7 @@ async function testStatsView() {
     console.log(`   Removidos: ${removidosCount}`);
   }
 
-  console.log('\n🎯 Conclusão:');
+  console.log('\n🎯 Conclusêo:');
   if (statsData && membersData) {
     if (statsData.total_cadastros === membersData.length) {
       console.log('   ✅ View stats está CORRETA (mesma quantidade da tabela)');

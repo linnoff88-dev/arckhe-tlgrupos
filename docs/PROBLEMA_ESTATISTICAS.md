@@ -1,6 +1,6 @@
 # 🔍 Problema com Estatísticas do Dashboard
 
-## Situação Atual
+## Situaçêo Atual
 
 O dashboard está mostrando **0 cadastros** quando você relatou que existem **2 pessoas cadastradas**.
 
@@ -13,18 +13,18 @@ O dashboard está mostrando **0 cadastros** quando você relatou que existem **2
 
 ❌ **O problema identificado:**
 - A tabela `members` no Supabase está retornando 0 registros
-- Isso significa que ou não há membros salvos, ou há um problema de conexão/permissões
+- Isso significa que ou nêo há membros salvos, ou há um problema de conexêo/permissões
 
 ## Possíveis Causas
 
-### 1. Membros foram cadastrados pelo bot mas não salvos no banco
+### 1. Membros foram cadastrados pelo bot mas nêo salvos no banco
 - O bot do Telegram pode ter registrado as pessoas
-- Mas a integração com o Supabase pode não estar funcionando
+- Mas a integraçêo com o Supabase pode nêo estar funcionando
 - Verificar logs do bot para confirmar se há erros de salvamento
 
 ### 2. Membros foram salvos em outra tabela
 - Pode existir outra tabela de membros (ex: `cadastro_pendente`)
-- Verificar se as pessoas estão na tabela `cadastro_pendente` aguardando aprovação
+- Verificar se as pessoas estêo na tabela `cadastro_pendente` aguardando aprovaçêo
 
 ### 3. Problema de permissões no Supabase
 - A tabela `members` pode existir mas sem permissões de leitura
@@ -41,10 +41,10 @@ node scripts/check-database.js
 Este script vai verificar:
 - Se há dados na tabela `members`
 - Se há dados na tabela `cadastro_pendente`
-- As configurações de conexão com Supabase
+- As configurações de conexêo com Supabase
 - Se a view `stats` está retornando dados corretos
 
-## Solução Temporária
+## Soluçêo Temporária
 
 Enquanto investigamos, você pode:
 

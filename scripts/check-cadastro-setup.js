@@ -1,6 +1,6 @@
 /**
- * Script de verificação: Sistema de Cadastro Externo
- * Verifica se a tabela e configurações estão corretas
+ * Script de verificaçêo: Sistema de Cadastro Externo
+ * Verifica se a tabela e configurações estêo corretas
  */
 
 const { createClient } = require('@supabase/supabase-js');
@@ -17,7 +17,7 @@ if (!supabaseUrl || !supabaseKey) {
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function checkSetup() {
-  console.log('🔍 Verificando configuração do Sistema de Cadastro Externo...\n');
+  console.log('🔍 Verificando configuraçêo do Sistema de Cadastro Externo...\n');
 
   let allOk = true;
 
@@ -29,7 +29,7 @@ async function checkSetup() {
     .limit(1);
 
   if (tableError) {
-    console.error('   ❌ Tabela system_config NÃO EXISTE!');
+    console.error('   ❌ Tabela system_config NêO EXISTE!');
     console.error('   📝 Execute o SQL em: migrations/create-system-config.sql');
     console.error('   🔗 Ou veja: SETUP-CADASTRO-EXTERNO.md\n');
     allOk = false;
@@ -45,7 +45,7 @@ async function checkSetup() {
     .in('chave', ['cadastro_url', 'cadastro_externo', 'nome_sistema']);
 
   if (configError || !configs || configs.length === 0) {
-    console.error('   ❌ Configurações não encontradas!');
+    console.error('   ❌ Configurações nêo encontradas!');
     console.error('   📝 Execute o INSERT no SQL do SETUP-CADASTRO-EXTERNO.md\n');
     allOk = false;
   } else {
@@ -60,12 +60,12 @@ async function checkSetup() {
     const cadastroExterno = configs.find(c => c.chave === 'cadastro_externo');
 
     if (!cadastroUrl) {
-      console.error('   ⚠️  Falta configuração: cadastro_url');
+      console.error('   ⚠️  Falta configuraçêo: cadastro_url');
       allOk = false;
     }
 
     if (!cadastroExterno) {
-      console.error('   ⚠️  Falta configuração: cadastro_externo');
+      console.error('   ⚠️  Falta configuraçêo: cadastro_externo');
       allOk = false;
     }
   }
@@ -85,7 +85,7 @@ async function checkSetup() {
     if (fs.existsSync(fullPath)) {
       console.log(`   ✅ ${file}`);
     } else {
-      console.error(`   ❌ ${file} NÃO ENCONTRADO!`);
+      console.error(`   ❌ ${file} NêO ENCONTRADO!`);
       allOk = false;
     }
   });
@@ -99,10 +99,10 @@ async function checkSetup() {
     if (content.includes('getCadastroUrl') || content.includes('cadastro_url')) {
       console.log('   ✅ Dashboard settings atualizado\n');
     } else {
-      console.error('   ⚠️  Dashboard pode estar desatualizado (não encontrou referências ao cadastro_url)\n');
+      console.error('   ⚠️  Dashboard pode estar desatualizado (nêo encontrou referências ao cadastro_url)\n');
     }
   } else {
-    console.error('   ❌ Dashboard settings não encontrado!\n');
+    console.error('   ❌ Dashboard settings nêo encontrado!\n');
     allOk = false;
   }
 
@@ -112,12 +112,12 @@ async function checkSetup() {
     const testUrl = process.env.NEXTAUTH_URL || process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
     console.log(`   🔗 URL base: ${testUrl}`);
 
-    // Não vamos fazer fetch real aqui, só mostrar como testar
+    // Nêo vamos fazer fetch real aqui, só mostrar como testar
     console.log('   💡 Para testar manualmente:');
     console.log(`      curl ${testUrl}/api/config`);
     console.log('');
   } catch (error) {
-    console.error('   ⚠️  Não foi possível testar API (normal se servidor não estiver rodando)\n');
+    console.error('   ⚠️  Nêo foi possível testar API (normal se servidor nêo estiver rodando)\n');
   }
 
   // Resumo final

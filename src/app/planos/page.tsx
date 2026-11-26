@@ -204,10 +204,10 @@ export default function PlanosPage() {
                 />
               </div>
 
-              {/* Duração */}
+              {/* Duraçêo */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Duração (dias) *
+                  Duraçêo (dias) *
                 </label>
                 <input
                   type="number"
@@ -223,7 +223,7 @@ export default function PlanosPage() {
               {/* Ordem */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Ordem de Exibição
+                  Ordem de Exibiçêo
                 </label>
                 <input
                   type="number"
@@ -236,16 +236,16 @@ export default function PlanosPage() {
               </div>
             </div>
 
-            {/* Descrição */}
+            {/* Descriçêo */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Descrição
+                Descriçêo
               </label>
               <textarea
                 value={formData.descricao}
                 onChange={(e) => setFormData({ ...formData, descricao: e.target.value })}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="Descrição do plano..."
+                placeholder="Descriçêo do plano..."
                 rows={3}
               />
             </div>
@@ -263,7 +263,7 @@ export default function PlanosPage() {
                 placeholder="email@exemplo.com ou CPF ou telefone"
               />
               <p className="text-xs text-gray-500 mt-1">
-                Se não preenchida, será usada a chave PIX global configurada nas configurações do sistema
+                Se nêo preenchida, será usada a chave PIX global configurada nas configurações do sistema
               </p>
             </div>
 
@@ -328,13 +328,13 @@ export default function PlanosPage() {
                     Nome
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Descrição
+                    Descriçêo
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Valor
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    Duração
+                    Duraçêo
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Status

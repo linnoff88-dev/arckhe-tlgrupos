@@ -1,6 +1,6 @@
 /**
  * Script para enviar notificações de vencimento
- * Executar diariamente via cron: 0 9 * * * (9h da manhã)
+ * Executar diariamente via cron: 0 9 * * * (9h da manhê)
  */
 
 import { sendAllScheduledNotifications } from '../src/services/notification-service';

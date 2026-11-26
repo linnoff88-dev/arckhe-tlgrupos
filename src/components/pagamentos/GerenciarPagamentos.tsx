@@ -207,7 +207,7 @@ export default function GerenciarPagamentos() {
     if (!selectedPayment) return;
 
     if (!rejectReason.trim()) {
-      alert('Por favor, informe o motivo da rejeição');
+      alert('Por favor, informe o motivo da rejeiçêo');
       return;
     }
 
@@ -244,7 +244,7 @@ export default function GerenciarPagamentos() {
   };
 
   const handleDelete = async (payment: Payment) => {
-    if (!confirm(`⚠️ ATENÇÃO: Deseja realmente EXCLUIR permanentemente este pagamento?\n\nMembro: ${payment.member?.nome}\nValor: R$ ${payment.valor}\n\nEsta ação NÃO pode ser desfeita!`)) {
+    if (!confirm(`⚠️ ATENÇêO: Deseja realmente EXCLUIR permanentemente este pagamento?\n\nMembro: ${payment.member?.nome}\nValor: R$ ${payment.valor}\n\nEsta açêo NêO pode ser desfeita!`)) {
       return;
     }
 
@@ -822,11 +822,11 @@ export default function GerenciarPagamentos() {
 
             {/* Conteúdo do Modal */}
             {editMode ? (
-              // Modo de Edição - Formulário
+              // Modo de Ediçêo - Formulário
               <form onSubmit={handleUpdatePayment} className="p-6 space-y-6">
-                {/* SEÇÃO: CAMPOS NÃO EDITÁVEIS (SOMENTE VISUALIZAÇÃO) */}
+                {/* SEÇêO: CAMPOS NêO EDITÁVEIS (SOMENTE VISUALIZAÇêO) */}
                 <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                  <h4 className="text-sm font-semibold text-gray-700 mb-3">Informações do Sistema (Somente Visualização)</h4>
+                  <h4 className="text-sm font-semibold text-gray-700 mb-3">Informações do Sistema (Somente Visualizaçêo)</h4>
 
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     {/* ID */}
@@ -843,13 +843,13 @@ export default function GerenciarPagamentos() {
 
                     {/* Created At */}
                     <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Data de Criação</label>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Data de Criaçêo</label>
                       <p className="text-gray-900">{selectedPayment?.created_at ? new Date(selectedPayment.created_at).toLocaleString('pt-BR') : '-'}</p>
                     </div>
 
                     {/* Updated At */}
                     <div>
-                      <label className="block text-xs font-medium text-gray-600 mb-1">Última Atualização</label>
+                      <label className="block text-xs font-medium text-gray-600 mb-1">Última Atualizaçêo</label>
                       <p className="text-gray-900">{selectedPayment?.updated_at ? new Date(selectedPayment.updated_at).toLocaleString('pt-BR') : '-'}</p>
                     </div>
 
@@ -861,10 +861,10 @@ export default function GerenciarPagamentos() {
                       </div>
                     )}
 
-                    {/* Data Aprovação */}
+                    {/* Data Aprovaçêo */}
                     {formData.data_aprovacao && (
                       <div>
-                        <label className="block text-xs font-medium text-gray-600 mb-1">Data de Aprovação</label>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Data de Aprovaçêo</label>
                         <p className="text-gray-900">{new Date(formData.data_aprovacao).toLocaleString('pt-BR')}</p>
                       </div>
                     )}
@@ -877,10 +877,10 @@ export default function GerenciarPagamentos() {
                       </div>
                     )}
 
-                    {/* Motivo Rejeição */}
+                    {/* Motivo Rejeiçêo */}
                     {formData.motivo_rejeicao && (
                       <div className="col-span-2">
-                        <label className="block text-xs font-medium text-gray-600 mb-1">Motivo da Rejeição</label>
+                        <label className="block text-xs font-medium text-gray-600 mb-1">Motivo da Rejeiçêo</label>
                         <p className="text-red-700">{formData.motivo_rejeicao}</p>
                       </div>
                     )}
@@ -912,7 +912,7 @@ export default function GerenciarPagamentos() {
                   </div>
                 </div>
 
-                {/* SEÇÃO: CAMPOS EDITÁVEIS */}
+                {/* SEÇêO: CAMPOS EDITÁVEIS */}
                 <div className="space-y-4">
                   <h4 className="text-sm font-semibold text-gray-700 border-b border-gray-200 pb-2">Informações Editáveis</h4>
 
@@ -1017,10 +1017,10 @@ export default function GerenciarPagamentos() {
                     </div>
                   </div>
 
-                  {/* Descrição */}
+                  {/* Descriçêo */}
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Descrição
+                      Descriçêo
                     </label>
                     <input
                       type="text"
@@ -1092,14 +1092,14 @@ export default function GerenciarPagamentos() {
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        PIX TXID (ID da Transação)
+                        PIX TXID (ID da Transaçêo)
                       </label>
                       <input
                         type="text"
                         value={formData.pix_txid}
                         onChange={(e) => setFormData({ ...formData, pix_txid: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
-                        placeholder="ID da transação PIX"
+                        placeholder="ID da transaçêo PIX"
                       />
                     </div>
 
@@ -1148,7 +1148,7 @@ export default function GerenciarPagamentos() {
 
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                          Data de Expiração do Acesso
+                          Data de Expiraçêo do Acesso
                         </label>
                         <input
                           type="datetime-local"
@@ -1181,7 +1181,7 @@ export default function GerenciarPagamentos() {
                 </div>
               </form>
             ) : (
-              // Modo de Visualização
+              // Modo de Visualizaçêo
               <>
                 <div className="p-6 space-y-6">
                   {/* Status */}
@@ -1236,10 +1236,10 @@ export default function GerenciarPagamentos() {
                     </div>
                   )}
 
-                  {/* Descrição */}
+                  {/* Descriçêo */}
                   {selectedPayment.descricao && (
                     <div>
-                      <label className="text-sm font-medium text-gray-700">Descrição</label>
+                      <label className="text-sm font-medium text-gray-700">Descriçêo</label>
                       <p className="mt-1 text-gray-900">{selectedPayment.descricao}</p>
                     </div>
                   )}
@@ -1276,10 +1276,10 @@ export default function GerenciarPagamentos() {
                     </div>
                   )}
 
-                  {/* Status de Notificação */}
+                  {/* Status de Notificaçêo */}
                   {selectedPayment.status === 'aprovado' && (
                     <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
-                      <h4 className="text-sm font-medium text-blue-900 mb-2">Status de Notificação</h4>
+                      <h4 className="text-sm font-medium text-blue-900 mb-2">Status de Notificaçêo</h4>
                       <div className="space-y-2 text-sm">
                         <div className="flex items-center gap-2">
                           {selectedPayment.invite_link ? (
@@ -1290,7 +1290,7 @@ export default function GerenciarPagamentos() {
                           ) : (
                             <>
                               <XCircle className="w-4 h-4 text-orange-600" />
-                              <span className="text-orange-700 font-medium">Link de convite não gerado</span>
+                              <span className="text-orange-700 font-medium">Link de convite nêo gerado</span>
                             </>
                           )}
                         </div>
@@ -1303,7 +1303,7 @@ export default function GerenciarPagamentos() {
                           ) : (
                             <>
                               <XCircle className="w-4 h-4 text-red-600" />
-                              <span className="text-red-700 font-medium">Email não enviado</span>
+                              <span className="text-red-700 font-medium">Email nêo enviado</span>
                             </>
                           )}
                         </div>
@@ -1311,12 +1311,12 @@ export default function GerenciarPagamentos() {
                           {selectedPayment.notification_sent ? (
                             <>
                               <CheckCircle className="w-4 h-4 text-green-600" />
-                              <span className="text-green-700 font-medium">Notificação enviada (Email/Telegram)</span>
+                              <span className="text-green-700 font-medium">Notificaçêo enviada (Email/Telegram)</span>
                             </>
                           ) : (
                             <>
                               <XCircle className="w-4 h-4 text-red-600" />
-                              <span className="text-red-700 font-medium">Notificação não enviada</span>
+                              <span className="text-red-700 font-medium">Notificaçêo nêo enviada</span>
                             </>
                           )}
                         </div>
@@ -1358,7 +1358,7 @@ export default function GerenciarPagamentos() {
                     </div>
                   </div>
 
-                  {/* Informações de Aprovação/Rejeição */}
+                  {/* Informações de Aprovaçêo/Rejeiçêo */}
                   {selectedPayment.status === 'aprovado' && selectedPayment.aprovado_por && (
                     <div className="bg-green-50 p-4 rounded-lg">
                       <p className="text-sm text-green-800">
@@ -1448,7 +1448,7 @@ export default function GerenciarPagamentos() {
         </div>
       )}
 
-      {/* Modal de Rejeição */}
+      {/* Modal de Rejeiçêo */}
       {showRejectModal && selectedPayment && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full">
@@ -1458,13 +1458,13 @@ export default function GerenciarPagamentos() {
 
             <div className="p-6">
               <p className="text-gray-700 mb-4">
-                Informe o motivo da rejeição do pagamento de <strong>{selectedPayment.member?.nome}</strong>:
+                Informe o motivo da rejeiçêo do pagamento de <strong>{selectedPayment.member?.nome}</strong>:
               </p>
 
               <textarea
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
-                placeholder="Motivo da rejeição..."
+                placeholder="Motivo da rejeiçêo..."
                 rows={4}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
               />
@@ -1485,7 +1485,7 @@ export default function GerenciarPagamentos() {
                 disabled={actionLoading || !rejectReason.trim()}
                 className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
               >
-                {actionLoading ? 'Rejeitando...' : 'Confirmar Rejeição'}
+                {actionLoading ? 'Rejeitando...' : 'Confirmar Rejeiçêo'}
               </button>
             </div>
           </div>
@@ -1594,10 +1594,10 @@ export default function GerenciarPagamentos() {
                 </div>
               </div>
 
-              {/* Descrição */}
+              {/* Descriçêo */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Descrição
+                  Descriçêo
                 </label>
                 <input
                   type="text"

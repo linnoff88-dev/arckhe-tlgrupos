@@ -30,15 +30,15 @@ export async function POST(request: NextRequest) {
     }
 
     if (!emailData) {
-      console.log('Email inválido ou não reconhecido');
+      console.log('Email inválido ou nêo reconhecido');
       return NextResponse.json({ success: false, error: 'Email inválido' });
     }
 
-    // Verificar se é um email de confirmação de pagamento do banco
+    // Verificar se é um email de confirmaçêo de pagamento do banco
     const isPaymentConfirmation = detectPaymentConfirmation(emailData);
 
     if (!isPaymentConfirmation) {
-      console.log('Não é um email de confirmação de pagamento');
+      console.log('Nêo é um email de confirmaçêo de pagamento');
       return NextResponse.json({ success: true, message: 'Ignorado' });
     }
 
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
     const paymentInfo = extractPaymentInfo(emailData);
 
     if (!paymentInfo || !paymentInfo.valor) {
-      console.log('Não foi possível extrair informações de pagamento');
+      console.log('Nêo foi possível extrair informações de pagamento');
       return NextResponse.json({ success: true, message: 'Sem dados de pagamento' });
     }
 
@@ -175,7 +175,7 @@ function parseGeneric(body: any) {
 }
 
 /**
- * Detecta se o email é uma confirmação de pagamento
+ * Detecta se o email é uma confirmaçêo de pagamento
  */
 function detectPaymentConfirmation(emailData: any): boolean {
   const subject = emailData.subject?.toLowerCase() || '';
@@ -188,7 +188,7 @@ function detectPaymentConfirmation(emailData: any): boolean {
     'transferência recebida',
     'crédito em conta',
     'comprovante',
-    'transação aprovada',
+    'transaçêo aprovada',
   ];
 
   return keywords.some((keyword) => subject.includes(keyword) || text.includes(keyword));

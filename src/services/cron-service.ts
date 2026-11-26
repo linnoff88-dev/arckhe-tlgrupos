@@ -6,7 +6,7 @@ const supabase = getServiceSupabase();
 /**
  * Remove membros que já venceram do grupo Telegram
  * Status 'vencido' é calculado dinamicamente (data_vencimento < NOW)
- * Esta função apenas remove do Telegram e atualiza status para 'removido'
+ * Esta funçêo apenas remove do Telegram e atualiza status para 'removido'
  */
 export async function removeExpiredMembers() {
   // Buscar membros ATIVOS com data de vencimento já passada
@@ -112,7 +112,7 @@ export async function removeExpiredMembers() {
  * Inclui membros elegíveis no grupo automaticamente
  */
 export async function includeEligibleMembers() {
-  // Buscar membros elegíveis (ativos com telegram_user_id e não vencidos)
+  // Buscar membros elegíveis (ativos com telegram_user_id e nêo vencidos)
   const { data: members, error } = await supabase
     .from('members')
     .select('*')
@@ -128,7 +128,7 @@ export async function includeEligibleMembers() {
     return {
       success: true,
       count: 0,
-      message: 'Nenhum membro elegível para inclusão',
+      message: 'Nenhum membro elegível para inclusêo',
     };
   }
 
@@ -151,7 +151,7 @@ export async function includeEligibleMembers() {
         throw new Error(linkResult.error || 'Erro ao criar invite link');
       }
 
-      // Registrar log de inclusão
+      // Registrar log de inclusêo
       await supabase.from('logs').insert({
         member_id: member.id,
         acao: 'adicao',
@@ -184,8 +184,8 @@ export async function includeEligibleMembers() {
 }
 
 /**
- * Executa todas as tarefas de manutenção diária
- * Nota: Status 'vencido' é calculado dinamicamente, não precisa atualização
+ * Executa todas as tarefas de manutençêo diária
+ * Nota: Status 'vencido' é calculado dinamicamente, nêo precisa atualizaçêo
  */
 export async function runDailyMaintenance() {
   const results = {
@@ -194,7 +194,7 @@ export async function runDailyMaintenance() {
     timestamp: new Date().toISOString(),
   };
 
-  // Registrar execução no log
+  // Registrar execuçêo no log
   await supabase.from('logs').insert({
     acao: 'manutencao_diaria',
     detalhes: results,

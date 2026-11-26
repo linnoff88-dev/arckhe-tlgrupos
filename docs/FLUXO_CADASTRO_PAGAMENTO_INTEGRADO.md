@@ -5,15 +5,15 @@
 
 ---
 
-## 📋 Visão Geral
+## 📋 Visêo Geral
 
 Sistema unificado onde o usuário preenche seus dados, escolhe um plano, faz o pagamento PIX e envia comprovante por email. O sistema:
 
 1. **Verifica se o email já existe** no sistema
 2. **Cria ou reutiliza o cadastro** do membro
 3. **Cria o pagamento** com status pendente
-4. **Aguarda aprovação** do admin
-5. **Gera link de acesso automaticamente** após aprovação
+4. **Aguarda aprovaçêo** do admin
+5. **Gera link de acesso automaticamente** após aprovaçêo
 
 ---
 
@@ -194,12 +194,12 @@ bot.on('new_chat_members', async (ctx) => {
 
 ### `payment_access_codes`
 - Link de acesso único
-- Criado automaticamente na aprovação
+- Criado automaticamente na aprovaçêo
 - Relacionado com payment_id, member_id, group_id
 
 ### `plans`
 - Planos disponíveis
-- Define valor e duração (dias)
+- Define valor e duraçêo (dias)
 
 ---
 
@@ -211,10 +211,10 @@ bot.on('new_chat_members', async (ctx) => {
 - Mostra QR Code PIX
 
 ### Estado 2: Aguardando Comprovante
-- Membro criado (se não existe)
+- Membro criado (se nêo existe)
 - Pagamento criado com status `pendente`
 - Usuário recebe código de referência
-- Instrução para enviar email
+- Instruçêo para enviar email
 
 ### Estado 3: Comprovante Recebido
 - Admin vê na lista de pagamentos pendentes
@@ -235,8 +235,8 @@ bot.on('new_chat_members', async (ctx) => {
 
 ## ✅ Vantagens do Novo Fluxo
 
-1. **Unificado**: Não usa mais `cadastros_pendentes`
-2. **Automático**: Gera link automaticamente na aprovação
+1. **Unificado**: Nêo usa mais `cadastros_pendentes`
+2. **Automático**: Gera link automaticamente na aprovaçêo
 3. **Rastreável**: Tudo registrado em `payments` e `payment_access_codes`
 4. **Resiliente**: Bot tenta 3x atualizar, avisa admin se falhar
 5. **Flexível**: Reutiliza membros existentes ou cria novos
@@ -273,7 +273,7 @@ bot.on('new_chat_members', async (ctx) => {
 
 1. **Envio automático de email** com link de acesso
 2. **Upload de comprovante** direto na página
-3. **Webhook PIX** para aprovação automática
+3. **Webhook PIX** para aprovaçêo automática
 4. **Dashboard do usuário** para ver status do pagamento
 5. **Notificações** por email em cada etapa
 
@@ -297,7 +297,7 @@ bot.on('new_chat_members', async (ctx) => {
 ## ⚠️ Importante
 
 - **Email é a chave única** para verificar membros existentes
-- **payment_id** é usado como código de referência (não gera código separado)
+- **payment_id** é usado como código de referência (nêo gera código separado)
 - **Link nunca expira** por tempo, só quando usado (member_limit: 1)
-- **Datas são calculadas** a partir da aprovação do pagamento
+- **Datas sêo calculadas** a partir da aprovaçêo do pagamento
 - **Bot tenta 3x** atualizar banco, avisa admin se falhar

@@ -1,10 +1,10 @@
 # 📊 Sistema de Controle de Notificações - TLGrupos
 
-## 🎯 Visão Geral
+## 🎯 Visêo Geral
 
 Sistema robusto de rastreamento e controle de notificações que garante:
 
-✅ **Nenhuma notificação duplicada**
+✅ **Nenhuma notificaçêo duplicada**
 ✅ **Controle por canal** (email/telegram separadamente)
 ✅ **Respeita configurações** (só envia se canal estiver ativo)
 ✅ **Histórico completo** de todas as tentativas
@@ -17,27 +17,27 @@ Sistema robusto de rastreamento e controle de notificações que garante:
 
 ### 1. Verificações Antes de Enviar
 
-Antes de enviar qualquer notificação, o sistema verifica:
+Antes de enviar qualquer notificaçêo, o sistema verifica:
 
 ```typescript
 // 1. Canais ativos nas configurações
 const activeChannels = await getActiveChannels();
 // Retorna: { email: true/false, telegram: true/false }
 
-// 2. Se já foi enviada essa notificação
+// 2. Se já foi enviada essa notificaçêo
 const alreadySent = await checkNotificationSent(memberId, 'payment_approved');
 // Retorna: { alreadySent: true/false, emailSent: true/false, telegramSent: true/false }
 ```
 
 **Exemplo prático:**
-- Se `notif_enviar_email = false` → Não envia email
+- Se `notif_enviar_email = false` → Nêo envia email
 - Se `notif_enviar_telegram = true` → Envia telegram
-- Se membro não tem email → Não tenta enviar email
-- Se já enviou antes → Não envia de novo
+- Se membro nêo tem email → Nêo tenta enviar email
+- Se já enviou antes → Nêo envia de novo
 
-### 2. Registro de Notificação
+### 2. Registro de Notificaçêo
 
-Cada notificação é registrada na tabela `notification_history`:
+Cada notificaçêo é registrada na tabela `notification_history`:
 
 ```sql
 {
@@ -110,9 +110,9 @@ Cada notificação é registrada na tabela `notification_history`:
 
 ### Estrutura
 
-| Campo | Tipo | Descrição |
+| Campo | Tipo | Descriçêo |
 |-------|------|-----------|
-| `id` | UUID | ID único da notificação |
+| `id` | UUID | ID único da notificaçêo |
 | `member_id` | UUID | ID do membro |
 | `payment_id` | UUID | ID do pagamento (se aplicável) |
 | `notification_type` | VARCHAR | Tipo: `payment_approved`, `payment_rejected`, `expiry_warning`, `news`, `removal` |
@@ -144,7 +144,7 @@ idx_notification_history_member_id
 idx_notification_history_type
 idx_notification_history_scheduled
 
--- Buscar notificações pendentes (email OU telegram não enviado)
+-- Buscar notificações pendentes (email OU telegram nêo enviado)
 idx_notification_pending
 WHERE (email_sent = false OR telegram_sent = false)
 ```
@@ -174,8 +174,8 @@ SELECT * FROM pending_notifications LIMIT 10;
 ```
 
 Mostra notificações que:
-- Email OU telegram não foi enviado
-- Menos de 3 tentativas (não desistiu ainda)
+- Email OU telegram nêo foi enviado
+- Menos de 3 tentativas (nêo desistiu ainda)
 
 ### 3. Notificações Falhadas (`failed_notifications`)
 
@@ -191,7 +191,7 @@ Mostra notificações que falharam após 3 tentativas.
 
 ### `getActiveChannels()`
 
-**Objetivo:** Verificar quais canais estão ativos nas configurações
+**Objetivo:** Verificar quais canais estêo ativos nas configurações
 
 ```typescript
 const channels = await getActiveChannels();
@@ -206,7 +206,7 @@ WHERE chave IN ('notif_enviar_email', 'notif_enviar_telegram')
 
 ### `checkNotificationSent()`
 
-**Objetivo:** Verificar se notificação já foi enviada
+**Objetivo:** Verificar se notificaçêo já foi enviada
 
 ```typescript
 const status = await checkNotificationSent(
@@ -227,7 +227,7 @@ SELECT * FROM check_notification_already_sent(
 
 ### `createNotificationRecord()`
 
-**Objetivo:** Criar registro de notificação
+**Objetivo:** Criar registro de notificaçêo
 
 ```typescript
 const notificationId = await createNotificationRecord({
@@ -251,18 +251,18 @@ await updateTelegramStatus(notificationId, false, 'Bot bloqueado'); // Falha
 
 ## 🎛️ Configurações do Sistema
 
-### Canais de Notificação
+### Canais de Notificaçêo
 
-**Localização:** Configurações > Notificações
+**Localizaçêo:** Configurações > Notificações
 
-| Chave | Valor | Descrição |
+| Chave | Valor | Descriçêo |
 |-------|-------|-----------|
 | `notif_enviar_email` | true/false | Ativar envio de emails |
 | `notif_enviar_telegram` | true/false | Ativar envio de mensagens Telegram |
 
 ### Avisos de Vencimento
 
-| Chave | Valor | Descrição |
+| Chave | Valor | Descriçêo |
 |-------|-------|-----------|
 | `notif_vencimento_ativo` | true/false | Sistema de avisos ativo |
 | `notif_vencimento_1_ativo` | true/false | Aviso 1 ativo |
@@ -276,7 +276,7 @@ await updateTelegramStatus(notificationId, false, 'Bot bloqueado'); // Falha
 
 ## 🧪 Exemplos Práticos
 
-### Exemplo 1: Aprovação de Pagamento
+### Exemplo 1: Aprovaçêo de Pagamento
 
 **Cenário:** Admin aprova pagamento, sistema deve notificar membro
 
@@ -285,7 +285,7 @@ await updateTelegramStatus(notificationId, false, 'Bot bloqueado'); // Falha
 // config: notif_enviar_email = true, notif_enviar_telegram = true
 
 // 2. Verificar se já notificou
-// Resultado: não notificou ainda
+// Resultado: nêo notificou ainda
 
 // 3. Criar registro
 // INSERT INTO notification_history (...)
@@ -325,7 +325,7 @@ await updateTelegramStatus(notificationId, false, 'Bot bloqueado'); // Falha
 ```json
 {
   "notification_type": "payment_approved",
-  "email_sent": false,  // Não tentou enviar (desativado)
+  "email_sent": false,  // Nêo tentou enviar (desativado)
   "email_sent_at": null,
   "telegram_sent": true,
   "telegram_sent_at": "2024-12-05 10:30:00"
@@ -334,14 +334,14 @@ await updateTelegramStatus(notificationId, false, 'Bot bloqueado'); // Falha
 
 ### Exemplo 3: Membro Sem Email
 
-**Cenário:** Membro não cadastrou email
+**Cenário:** Membro nêo cadastrou email
 
 ```typescript
 // membro: { email: null, telegram_user_id: '123456' }
 
 // 1. Verificar canais → { email: true, telegram: true }
 // 2. Criar registro
-// 3. Pular email (membro não tem)
+// 3. Pular email (membro nêo tem)
 // 4. Enviar telegram → ✓ Sucesso
 ```
 
@@ -424,7 +424,7 @@ ORDER BY nh.created_at DESC;
 ### 1. Sem Duplicações
 
 ✓ Antes de enviar, verifica no histórico se já enviou
-✓ Função `check_notification_already_sent()` garante unicidade
+✓ Funçêo `check_notification_already_sent()` garante unicidade
 ✓ Índice composto na tabela evita duplicatas
 
 ### 2. Respeita Configurações
@@ -454,7 +454,7 @@ ORDER BY nh.created_at DESC;
 
 ---
 
-## 🔄 Migração
+## 🔄 Migraçêo
 
 Para ativar este sistema, execute no Supabase:
 
@@ -475,9 +475,9 @@ Para ativar este sistema, execute no Supabase:
 1. **Dashboard de Monitoramento** - Visualizar taxas de sucesso em tempo real
 2. **Alertas de Falha** - Notificar admins quando taxa cai abaixo de 90%
 3. **Retry Inteligente** - Backoff exponencial para tentativas
-4. **Webhook de Falha** - Integração com sistemas externos
+4. **Webhook de Falha** - Integraçêo com sistemas externos
 
 ---
 
-**Documentação criada em:** 05/12/2024
-**Versão:** 1.0
+**Documentaçêo criada em:** 05/12/2024
+**Versêo:** 1.0

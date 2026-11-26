@@ -57,7 +57,7 @@ async function sendEmailResend(params: SendEmailParams): Promise<boolean> {
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
 
   if (!RESEND_API_KEY) {
-    console.error('RESEND_API_KEY não configurada');
+    console.error('RESEND_API_KEY nêo configurada');
     return false;
   }
 
@@ -97,7 +97,7 @@ async function sendEmailSendGrid(params: SendEmailParams): Promise<boolean> {
   const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
 
   if (!SENDGRID_API_KEY) {
-    console.error('SENDGRID_API_KEY não configurada');
+    console.error('SENDGRID_API_KEY nêo configurada');
     return false;
   }
 
@@ -243,7 +243,7 @@ export async function sendInviteLink(params: SendInviteLinkParams): Promise<bool
               </div>
 
               <p style="font-size: 16px; color: #333; margin: 20px 0;">
-                Clique no botão abaixo para entrar no grupo:
+                Clique no botêo abaixo para entrar no grupo:
               </p>
 
               <div style="text-align: center; margin: 30px 0;">
@@ -278,7 +278,7 @@ export async function sendInviteLink(params: SendInviteLinkParams): Promise<bool
           <tr>
             <td style="background-color: #f8f9fa; padding: 20px 30px; text-align: center;">
               <p style="font-size: 12px; color: #999; margin: 0;">
-                Este email foi enviado automaticamente. Por favor, não responda.
+                Este email foi enviado automaticamente. Por favor, nêo responda.
               </p>
               <p style="font-size: 12px; color: #999; margin: 10px 0 0;">
                 © ${new Date().getFullYear()} TLGrupos - Sistema de Gerenciamento Telegram
@@ -341,7 +341,7 @@ TLGrupos - Sistema de Gerenciamento Telegram
 }
 
 /**
- * Envia email de notificação de expiração próxima
+ * Envia email de notificaçêo de expiraçêo próxima
  */
 export async function sendExpirationWarning(
   to: string,
@@ -375,7 +375,7 @@ export interface SendRejectionEmailParams {
 }
 
 /**
- * Envia email de reprovação de pagamento
+ * Envia email de reprovaçêo de pagamento
  */
 export async function sendRejectionEmail(params: SendRejectionEmailParams): Promise<boolean> {
   const html = `
@@ -384,7 +384,7 @@ export async function sendRejectionEmail(params: SendRejectionEmailParams): Prom
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pagamento Não Aprovado</title>
+  <title>Pagamento Nêo Aprovado</title>
 </head>
 <body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 20px;">
@@ -394,7 +394,7 @@ export async function sendRejectionEmail(params: SendRejectionEmailParams): Prom
           <!-- Header -->
           <tr>
             <td style="background: linear-gradient(135deg, #fc5c7d 0%, #6a82fb 100%); padding: 40px 30px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 28px;">❌ Pagamento Não Aprovado</h1>
+              <h1 style="color: #ffffff; margin: 0; font-size: 28px;">❌ Pagamento Nêo Aprovado</h1>
             </td>
           </tr>
 
@@ -406,7 +406,7 @@ export async function sendRejectionEmail(params: SendRejectionEmailParams): Prom
               </p>
 
               <p style="font-size: 16px; color: #333; margin: 0 0 20px;">
-                Infelizmente não conseguimos aprovar seu comprovante de pagamento.
+                Infelizmente nêo conseguimos aprovar seu comprovante de pagamento.
               </p>
 
               <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0;">
@@ -457,7 +457,7 @@ export async function sendRejectionEmail(params: SendRejectionEmailParams): Prom
   const text = `
 Olá ${params.nome},
 
-Infelizmente não conseguimos aprovar seu comprovante de pagamento.
+Infelizmente nêo conseguimos aprovar seu comprovante de pagamento.
 
 Motivo: ${params.motivo}
 
@@ -474,7 +474,7 @@ TLGrupos - Sistema de Gerenciamento Telegram
 
   const success = await sendEmail({
     to: params.to,
-    subject: '❌ Comprovante de Pagamento Não Aprovado',
+    subject: '❌ Comprovante de Pagamento Nêo Aprovado',
     html,
     text,
   });
@@ -483,14 +483,14 @@ TLGrupos - Sistema de Gerenciamento Telegram
   if (success) {
     await supabase.from('emails_enviados').insert({
       destinatario: params.to,
-      assunto: '❌ Comprovante de Pagamento Não Aprovado',
+      assunto: '❌ Comprovante de Pagamento Nêo Aprovado',
       tipo: 'rejection',
       status: 'enviado',
     });
   } else {
     await supabase.from('emails_enviados').insert({
       destinatario: params.to,
-      assunto: '❌ Comprovante de Pagamento Não Aprovado',
+      assunto: '❌ Comprovante de Pagamento Nêo Aprovado',
       tipo: 'rejection',
       status: 'erro',
     });

@@ -81,7 +81,7 @@ export default function StatsPage() {
             <p className="text-3xl font-bold text-gray-900">
               {stats?.vencendo_7dias || 0}
             </p>
-            <p className="text-xs text-yellow-600 mt-1">Necessitam atenção</p>
+            <p className="text-xs text-yellow-600 mt-1">Necessitam atençêo</p>
           </div>
 
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
@@ -92,7 +92,7 @@ export default function StatsPage() {
             <p className="text-3xl font-bold text-gray-900">
               {stats?.total_vencidos || 0}
             </p>
-            <p className="text-xs text-red-600 mt-1">Requerem ação</p>
+            <p className="text-xs text-red-600 mt-1">Requerem açêo</p>
           </div>
 
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
@@ -110,7 +110,7 @@ export default function StatsPage() {
           {/* Status Distribution */}
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <h3 className="text-lg font-bold text-gray-900 mb-4">
-              Distribuição por Status
+              Distribuiçêo por Status
             </h3>
             <div className="space-y-4">
               <div>
@@ -213,7 +213,7 @@ export default function StatsPage() {
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
           <h3 className="font-bold text-blue-900 mb-3">📊 Sobre as Estatísticas</h3>
           <ul className="text-sm text-blue-800 space-y-2">
-            <li>• As estatísticas são atualizadas em tempo real</li>
+            <li>• As estatísticas sêo atualizadas em tempo real</li>
             <li>• Membros ativos: Com data de vencimento futura</li>
             <li>• Vencendo em 7 dias: Próximos de expirar</li>
             <li>• Vencidos: Ultrapassaram a data de vencimento</li>

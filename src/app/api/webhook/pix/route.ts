@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (!paymentData || !paymentData.approved) {
-      console.log('Pagamento não aprovado ou dados inválidos');
+      console.log('Pagamento nêo aprovado ou dados inválidos');
       return NextResponse.json({ success: true, message: 'Ignorado' });
     }
 
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
 
     if (searchError || !cadastros || cadastros.length === 0) {
       console.log('Nenhum cadastro pendente encontrado para este valor');
-      return NextResponse.json({ success: true, message: 'Cadastro não encontrado' });
+      return NextResponse.json({ success: true, message: 'Cadastro nêo encontrado' });
     }
 
     const cadastro = cadastros[0];

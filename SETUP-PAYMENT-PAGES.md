@@ -1,13 +1,13 @@
 # 💰 Setup: Páginas de Pagamento Externas
 
-## 📝 Visão Geral
+## 📝 Visêo Geral
 
 Assim como o formulário de cadastro, as páginas de pagamento podem ser hospedadas externamente (fora do servidor principal). Isso oferece:
 
 - **Isolamento**: Páginas de pagamento em domínio/servidor separado
 - **Segurança**: Reduz superfície de ataque no servidor principal
 - **Escalabilidade**: Hospede em CDN gratuitos (Netlify, Vercel, GitHub Pages)
-- **Custo Zero**: Não precisa de servidor adicional, apenas hospedagem estática
+- **Custo Zero**: Nêo precisa de servidor adicional, apenas hospedagem estática
 - **HTTPS Gratuito**: CDNs fornecem certificado SSL automaticamente
 
 ---
@@ -37,7 +37,7 @@ Assim como o formulário de cadastro, as páginas de pagamento podem ser hospeda
 
 **Vantagens**:
 - Página estática (HTML puro) hospedada em CDN
-- Comunicação direta com Supabase para leitura/escrita
+- Comunicaçêo direta com Supabase para leitura/escrita
 - Sem necessidade de servidor Node.js adicional
 - HTTPS gratuito via CDN
 - Baixa latência (CDN global)
@@ -66,7 +66,7 @@ Isso criará as seguintes configurações:
 ### 2. Baixar Arquivo HTML
 
 1. Acesse: `http://157.180.72.42/dashboard/settings`
-2. Role até a seção **"URLs de Pagamento PIX"**
+2. Role até a seçêo **"URLs de Pagamento PIX"**
 3. Clique em **"Baixar payment-pix.html"**
 4. Salve o arquivo no seu computador
 
@@ -74,7 +74,7 @@ Isso criará as seguintes configurações:
 
 Você tem várias opções gratuitas:
 
-#### Opção A: Netlify (Recomendado)
+#### Opçêo A: Netlify (Recomendado)
 
 1. Crie uma conta em https://www.netlify.com/
 2. Arraste e solte o arquivo `payment-pix.html`
@@ -87,21 +87,21 @@ Você tem várias opções gratuitas:
 - CDN global
 - Domínio customizado gratuito
 
-#### Opção B: Vercel
+#### Opçêo B: Vercel
 
 1. Crie uma conta em https://vercel.com/
 2. Crie novo projeto
 3. Faça upload do `payment-pix.html`
 4. URL gerada: `https://seu-projeto.vercel.app/payment-pix.html`
 
-#### Opção C: GitHub Pages
+#### Opçêo C: GitHub Pages
 
 1. Crie repositório no GitHub
 2. Faça upload do arquivo
 3. Ative GitHub Pages nas configurações
 4. URL: `https://seuusuario.github.io/repo/payment-pix.html`
 
-#### Opção D: Seu Próprio Servidor
+#### Opçêo D: Seu Próprio Servidor
 
 Se você já tem um servidor web (Apache, Nginx, etc):
 
@@ -113,7 +113,7 @@ sudo cp payment-pix.html /var/www/html/
 ### 4. Configurar no Dashboard
 
 1. Acesse: `http://157.180.72.42/dashboard/settings`
-2. Na seção **"URLs de Pagamento PIX"**:
+2. Na seçêo **"URLs de Pagamento PIX"**:
    - Cole a URL onde você hospedou (ex: `https://seu-site.netlify.app/payment-pix.html`)
    - Ative o toggle **"Usar URL Externa"**
    - (Opcional) Edite os textos da página
@@ -130,9 +130,9 @@ sudo cp payment-pix.html /var/www/html/
 
 ---
 
-## 🔧 Configuração de CORS
+## 🔧 Configuraçêo de CORS
 
-Se a página externa não conseguir se comunicar com a API, configure CORS:
+Se a página externa nêo conseguir se comunicar com a API, configure CORS:
 
 ### Next.js (arquivo: `next.config.js`)
 
@@ -163,14 +163,14 @@ module.exports = {
 
 ## 📊 Como Funciona Internamente
 
-### 1. Geração do HTML
+### 1. Geraçêo do HTML
 
 A API `GET /api/generate-payment-pix-html`:
 - Busca textos configuráveis do banco
 - Gera HTML standalone com CSS e JS inline
 - Retorna arquivo para download
 
-### 2. Comunicação com a API
+### 2. Comunicaçêo com a API
 
 O HTML gerado faz requisições para:
 
@@ -226,7 +226,7 @@ Sistema libera acesso ao grupo
 ✅ **HTTPS**: CDNs fornecem certificado SSL gratuito
 ✅ **Supabase RLS**: Políticas de acesso no banco
 
-### Dados Não Expostos
+### Dados Nêo Expostos
 
 ❌ Dados sensíveis do cadastro (CPF, documentos)
 ❌ Service Role Key do Supabase
@@ -243,7 +243,7 @@ Sistema libera acesso ao grupo
 
 ## 🧪 Testes
 
-### Teste 1: Geração do HTML
+### Teste 1: Geraçêo do HTML
 
 ```bash
 curl http://157.180.72.42/api/generate-payment-pix-html -o payment-pix.html
@@ -269,7 +269,7 @@ Use a interface web para testar o fluxo completo.
 
 ### Caso 1: Sistema Principal Fora do Ar
 
-Se `http://157.180.72.42` cair, a página de pagamento (hospedada no Netlify) continua funcionando. Assim que o sistema voltar, as requisições são processadas normalmente.
+Se `http://157.180.72.42` cair, a página de pagamento (hospedada no Netlify) continua funcionando. Assim que o sistema voltar, as requisições sêo processadas normalmente.
 
 ### Caso 2: Múltiplos Domínios
 
@@ -279,7 +279,7 @@ Você pode hospedar várias cópias:
 
 Todas apontando para a mesma API central.
 
-### Caso 3: Personalização por Cliente
+### Caso 3: Personalizaçêo por Cliente
 
 Edite o HTML baixado:
 - Adicione logo do cliente
@@ -290,7 +290,7 @@ Depois hospede em domínio do cliente.
 
 ---
 
-## 🎨 Personalização
+## 🎨 Personalizaçêo
 
 ### Editar Cores
 
@@ -318,7 +318,7 @@ Adicione antes do `<h1>`:
 
 ### Mudar Textos Dinamicamente
 
-Edite no dashboard (seção "Textos da Página PIX") e baixe novamente o HTML atualizado.
+Edite no dashboard (seçêo "Textos da Página PIX") e baixe novamente o HTML atualizado.
 
 ---
 
@@ -341,31 +341,31 @@ Edite no dashboard (seção "Textos da Página PIX") e baixe novamente o HTML at
 
 ### Erro: "Failed to fetch"
 
-**Causa**: CORS não configurado
+**Causa**: CORS nêo configurado
 
-**Solução**: Configure headers CORS no Next.js (veja seção acima)
+**Soluçêo**: Configure headers CORS no Next.js (veja seçêo acima)
 
-### Erro: "Cadastro não encontrado"
+### Erro: "Cadastro nêo encontrado"
 
 **Causa**: URL sem parâmetro `cadastro_id` ou ID inválido
 
-**Solução**: Certifique-se que a URL é: `https://site.com/payment-pix.html?cadastro_id=XXX`
+**Soluçêo**: Certifique-se que a URL é: `https://site.com/payment-pix.html?cadastro_id=XXX`
 
 ### Erro: "Bucket not found" no upload
 
-**Causa**: Bucket 'comprovantes' não existe no Supabase Storage
+**Causa**: Bucket 'comprovantes' nêo existe no Supabase Storage
 
-**Solução**: Veja o guia `SETUP-STORAGE-COMPROVANTES.md`
+**Soluçêo**: Veja o guia `SETUP-STORAGE-COMPROVANTES.md`
 
-### Página não carrega CSS
+### Página nêo carrega CSS
 
-**Causa**: HTML não foi baixado corretamente
+**Causa**: HTML nêo foi baixado corretamente
 
-**Solução**: Baixe novamente do dashboard. O CSS está inline no HTML.
+**Soluçêo**: Baixe novamente do dashboard. O CSS está inline no HTML.
 
 ---
 
-## 🔄 Atualização de Textos
+## 🔄 Atualizaçêo de Textos
 
 Se você mudar os textos no dashboard:
 
@@ -418,7 +418,7 @@ Após configurar a página PIX:
 1. Configure chave PIX nos planos (tabela `planos`)
 2. Ou configure chave PIX global em `system_config`
 3. Teste o fluxo completo com um cadastro real
-4. Configure outras páginas de pagamento (cartão, etc)
+4. Configure outras páginas de pagamento (cartêo, etc)
 5. Personalize o HTML conforme sua marca
 
 ---
@@ -435,5 +435,5 @@ Se precisar de ajuda:
 ---
 
 **Criado em**: 2025-11-27
-**Versão**: 1.0.0
+**Versêo**: 1.0.0
 **Sistema**: TLGrupos - Gerenciador de Membros Telegram

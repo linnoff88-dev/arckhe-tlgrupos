@@ -4,7 +4,7 @@
  * Script para sincronizar membros do grupo Telegram com o banco de dados
  *
  * IMPORTANTE: A API Bot do Telegram tem limitações de privacidade:
- * - Não é possível listar TODOS os membros de um grupo
+ * - Nêo é possível listar TODOS os membros de um grupo
  * - Apenas administradores podem ser listados automaticamente
  * - Para membros regulares, você precisa fornecer os IDs
  *
@@ -63,7 +63,7 @@ async function syncMember(
       return 'skipped';
     }
 
-    // Calcular data de vencimento padrão (30 dias a partir de hoje)
+    // Calcular data de vencimento padrêo (30 dias a partir de hoje)
     const expiryDate = new Date();
     expiryDate.setDate(expiryDate.getDate() + defaultExpiryDays);
 
@@ -204,7 +204,7 @@ function readIdsFromFile(filePath: string): number[] {
  * Main
  */
 async function main() {
-  console.log('🎯 TLGrupos - Sincronização de Membros\n');
+  console.log('🎯 TLGrupos - Sincronizaçêo de Membros\n');
 
   // Parse argumentos
   const args = process.argv.slice(2);
@@ -263,12 +263,12 @@ async function main() {
     syncResult = await syncMemberIds(ids, defaultExpiryDays);
   } else {
     // Nenhum modo especificado
-    console.log('❌ Erro: você precisa especificar um modo de sincronização\n');
+    console.log('❌ Erro: você precisa especificar um modo de sincronizaçêo\n');
     console.log('Opções disponíveis:\n');
     console.log('  --admins                  Sincronizar apenas administradores');
     console.log('  --ids "id1,id2,id3"       Sincronizar IDs específicos');
     console.log('  --file members.txt        Sincronizar IDs de um arquivo');
-    console.log('  --days 60                 Dias até vencimento (padrão: 30)\n');
+    console.log('  --days 60                 Dias até vencimento (padrêo: 30)\n');
     console.log('Exemplos:\n');
     console.log('  npm run sync:members -- --admins');
     console.log('  npm run sync:members -- --ids "123456789,987654321"');
@@ -278,7 +278,7 @@ async function main() {
 
   // Exibir resultado
   console.log('\n' + '='.repeat(50));
-  console.log('📊 RESULTADO DA SINCRONIZAÇÃO\n');
+  console.log('📊 RESULTADO DA SINCRONIZAÇêO\n');
   console.log(`Total processados: ${syncResult.total}`);
   console.log(`✅ Criados: ${syncResult.created}`);
   console.log(`🔄 Atualizados: ${syncResult.updated}`);

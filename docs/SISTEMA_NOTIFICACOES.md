@@ -1,8 +1,8 @@
-# 📧 Sistema de Notificações e Automação - TLGrupos
+# 📧 Sistema de Notificações e Automaçêo - TLGrupos
 
-## 🎯 Visão Geral
+## 🎯 Visêo Geral
 
-Sistema completo de notificações automáticas que integra aprovação de pagamentos, envio de links de acesso, notificações de vencimento e remoção automática de membros.
+Sistema completo de notificações automáticas que integra aprovaçêo de pagamentos, envio de links de acesso, notificações de vencimento e remoçêo automática de membros.
 
 ---
 
@@ -23,10 +23,10 @@ PATCH /api/payments
 
 **O que acontece automaticamente:**
 
-1. ✅ **Atualiza data de vencimento** do membro (função `approve_payment()` do banco)
+1. ✅ **Atualiza data de vencimento** do membro (funçêo `approve_payment()` do banco)
 2. ✅ **Gera link de convite** do Telegram:
    - Link único se tiver `telegram_user_id`
-   - Link genérico se não tiver
+   - Link genérico se nêo tiver
 3. ✅ **Salva o link** na coluna `payments.invite_link`
 4. ✅ **Envia notificações:**
    - 📧 **Email** com template bonito e link de acesso
@@ -55,7 +55,7 @@ PATCH /api/payments
 
 1. ✅ **Marca pagamento** como rejeitado
 2. ✅ **Envia notificações:**
-   - 📧 **Email** explicando motivo da rejeição
+   - 📧 **Email** explicando motivo da rejeiçêo
    - 📱 **Telegram** com dicas para corrigir
 3. ✅ **Registra logs** no banco
 
@@ -67,7 +67,7 @@ PATCH /api/payments
 
 **Cron job diário que verifica membros próximos do vencimento.**
 
-#### 📅 Configuração
+#### 📅 Configuraçêo
 
 No painel **Configurações > Notificações**, você pode configurar:
 
@@ -120,16 +120,16 @@ Ou configurar em [cron-job.org](https://cron-job.org):
 
 ---
 
-### 4️⃣ REMOÇÃO AUTOMÁTICA
+### 4️⃣ REMOÇêO AUTOMÁTICA
 
 **Cron job diário que remove membros vencidos dos grupos do Telegram.**
 
-#### 📅 Configuração
+#### 📅 Configuraçêo
 
 No painel **Configurações > Bot**, você pode configurar:
 
-- ✅ **Toggle** para ativar/desativar remoção automática
-- ✅ **Horário** de execução diária (formato 24h)
+- ✅ **Toggle** para ativar/desativar remoçêo automática
+- ✅ **Horário** de execuçêo diária (formato 24h)
 
 **Chaves no banco (`system_config`):**
 ```
@@ -167,7 +167,7 @@ Adicionar em `vercel.json`:
 
 1. ✅ Busca membros com `status='ativo'` e `data_vencimento < hoje`
 2. ✅ Remove de **todos os grupos** do Telegram
-3. ✅ Envia **notificação** informando a remoção
+3. ✅ Envia **notificaçêo** informando a remoçêo
 4. ✅ Atualiza `status='vencido'`
 5. ✅ Registra **logs** detalhados
 
@@ -185,14 +185,14 @@ src/
 │   └── cron-service.ts               # Funções dos cron jobs
 │
 ├── app/api/
-│   ├── payments/route.ts             # Aprovação/Rejeição de pagamentos
+│   ├── payments/route.ts             # Aprovaçêo/Rejeiçêo de pagamentos
 │   └── cron/
 │       ├── check-expirations/route.ts  # Verificar vencimentos
 │       └── remove-expired/route.ts     # Remover vencidos
 │
 └── lib/
     ├── telegram.ts                   # Funções do Telegram
-    └── email.ts                      # Configuração de email
+    └── email.ts                      # Configuraçêo de email
 
 scripts/
 └── add-invite-link-to-payments.sql  # Adicionar coluna invite_link
@@ -235,7 +235,7 @@ CRON_SECRET=uma_senha_secreta_aleatoria
 Email bonito com:
 - 🎉 Header com gradiente
 - 📅 Informações do plano
-- 🔗 Botão com link de acesso
+- 🔗 Botêo com link de acesso
 - ⚠️ Avisos importantes
 
 **Template:** `/src/services/email-service.ts` (linhas 141-231)
@@ -244,7 +244,7 @@ Email bonito com:
 
 Email com:
 - ❌ Header informativo
-- 📝 Motivo da rejeição
+- 📝 Motivo da rejeiçêo
 - 💡 Dicas para corrigir
 
 **Template:** `/src/services/email-service.ts` (linhas 317-437)
@@ -257,7 +257,7 @@ Email customizável via painel de configurações.
 
 ---
 
-## 🛠️ Configuração Pós-Deploy
+## 🛠️ Configuraçêo Pós-Deploy
 
 ### 1. **Executar Migration do Banco**
 
@@ -278,13 +278,13 @@ ON payments(invite_link);
 Escolha um provedor e configure as variáveis de ambiente.
 
 **Gmail (mais fácil para teste):**
-1. Ativar verificação em 2 etapas
+1. Ativar verificaçêo em 2 etapas
 2. Gerar senha de app em https://myaccount.google.com/apppasswords
 3. Adicionar ao `.env.local`
 
 ### 3. **Configurar Cron Jobs**
 
-**Opção A: Vercel Cron (recomendado para Vercel)**
+**Opçêo A: Vercel Cron (recomendado para Vercel)**
 
 Criar `vercel.json`:
 ```json
@@ -302,7 +302,7 @@ Criar `vercel.json`:
 }
 ```
 
-**Opção B: cron-job.org (funciona em qualquer host)**
+**Opçêo B: cron-job.org (funciona em qualquer host)**
 
 1. Criar conta em https://cron-job.org
 2. Adicionar dois cron jobs:
@@ -319,7 +319,7 @@ Criar `vercel.json`:
 Acessar **Configurações** e configurar:
 
 **Aba Bot:**
-- ✅ Remoção Automática: Ativado
+- ✅ Remoçêo Automática: Ativado
 - ⏰ Horário: 03:00
 
 **Aba Notificações:**
@@ -334,7 +334,7 @@ Acessar **Configurações** e configurar:
 
 ## 🧪 Testar o Sistema
 
-### 1. **Testar Aprovação de Pagamento**
+### 1. **Testar Aprovaçêo de Pagamento**
 
 1. Criar um pagamento pendente
 2. Aprovar via painel
@@ -351,7 +351,7 @@ Criar membro com data de vencimento em 5 dias e executar:
 curl http://localhost:3000/api/cron/check-expirations
 ```
 
-### 3. **Testar Remoção Automática**
+### 3. **Testar Remoçêo Automática**
 
 Criar membro com data de vencimento no passado e executar:
 ```bash
@@ -362,7 +362,7 @@ curl http://localhost:3000/api/cron/remove-expired
 
 ## 📈 Monitoramento
 
-Todos os eventos são registrados na tabela `logs`:
+Todos os eventos sêo registrados na tabela `logs`:
 
 ```sql
 SELECT *
@@ -374,28 +374,28 @@ LIMIT 50;
 
 **Tipos de log:**
 - `notificacao` → Envio de notificações
-- `remocao_automatica` → Remoção de membros vencidos
+- `remocao_automatica` → Remoçêo de membros vencidos
 - `broadcast` → Envio em massa
 
 ---
 
 ## ❓ Troubleshooting
 
-### Email não está enviando
+### Email nêo está enviando
 
 1. Verificar variáveis de ambiente
 2. Verificar logs do servidor
 3. Testar provedor manualmente
-4. Para Gmail: verificar senha de app (não a senha normal!)
+4. Para Gmail: verificar senha de app (nêo a senha normal!)
 
-### Telegram não está enviando
+### Telegram nêo está enviando
 
 1. Verificar `TELEGRAM_BOT_TOKEN`
-2. Verificar se bot tem permissão no grupo
+2. Verificar se bot tem permissêo no grupo
 3. Verificar `telegram_user_id` do membro
 4. Ver logs em `/api/payments` ou `/api/cron/*`
 
-### Cron jobs não estão executando
+### Cron jobs nêo estêo executando
 
 1. Verificar se configurou corretamente
 2. Verificar `CRON_SECRET`
@@ -414,4 +414,4 @@ LIMIT 50;
 
 ---
 
-**Documentação atualizada em:** 05/12/2024
+**Documentaçêo atualizada em:** 05/12/2024

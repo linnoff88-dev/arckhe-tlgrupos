@@ -24,7 +24,7 @@ export default function RegisterPage() {
   async function handleSubmitDados(e: React.FormEvent) {
     e.preventDefault();
 
-    // Validação básica
+    // Validaçêo básica
     if (!formData.nome || !formData.email) {
       alert('Preencha nome e email');
       return;
@@ -83,7 +83,7 @@ export default function RegisterPage() {
             if (linkData.success && linkData.link) {
               setInviteLink(linkData.link);
             } else {
-              throw new Error('Não foi possível gerar link de convite');
+              throw new Error('Nêo foi possível gerar link de convite');
             }
           } catch (err) {
             console.error('Erro ao gerar link:', err);
@@ -220,7 +220,7 @@ export default function RegisterPage() {
                     placeholder="@seuusuario"
                   />
                   <p className="text-xs text-gray-500 mt-1">
-                    Facilita a identificação no grupo
+                    Facilita a identificaçêo no grupo
                   </p>
                 </div>
 
@@ -277,7 +277,7 @@ export default function RegisterPage() {
                     <div className="text-left">
                       <h3 className="font-bold text-gray-900">Pagar com PIX</h3>
                       <p className="text-sm text-gray-600">
-                        Aprovação instantânea
+                        Aprovaçêo instantânea
                       </p>
                     </div>
                   </div>
@@ -296,9 +296,9 @@ export default function RegisterPage() {
                       <CreditCard className="w-6 h-6 text-white" />
                     </div>
                     <div className="text-left">
-                      <h3 className="font-bold text-gray-900">Cartão de Crédito</h3>
+                      <h3 className="font-bold text-gray-900">Cartêo de Crédito</h3>
                       <p className="text-sm text-gray-600">
-                        Aprovação em até 24h
+                        Aprovaçêo em até 24h
                       </p>
                     </div>
                   </div>
@@ -330,7 +330,7 @@ export default function RegisterPage() {
               </h2>
 
               <p className="text-gray-600 mb-8">
-                Seu cadastro foi realizado com sucesso! Clique no botão abaixo para entrar no grupo Telegram.
+                Seu cadastro foi realizado com sucesso! Clique no botêo abaixo para entrar no grupo Telegram.
               </p>
 
               <div className="bg-gradient-to-br from-green-500 to-green-600 rounded-lg p-8 mb-6 text-white shadow-xl">
@@ -373,7 +373,7 @@ export default function RegisterPage() {
                         alert('✅ Link copiado com sucesso!');
                       } catch (err) {
                         console.error('Fallback falhou:', err);
-                        alert('❌ Não foi possível copiar automaticamente.\n\nLink: ' + inviteLink);
+                        alert('❌ Nêo foi possível copiar automaticamente.\n\nLink: ' + inviteLink);
                       } finally {
                         document.body.removeChild(textArea);
                       }
@@ -406,7 +406,7 @@ export default function RegisterPage() {
 
               <div className="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                 <p className="text-sm text-yellow-800">
-                  <strong>⚠️ Importante:</strong> Este link é único e pode ser usado apenas uma vez. Não compartilhe com outras pessoas!
+                  <strong>⚠️ Importante:</strong> Este link é único e pode ser usado apenas uma vez. Nêo compartilhe com outras pessoas!
                 </p>
               </div>
 

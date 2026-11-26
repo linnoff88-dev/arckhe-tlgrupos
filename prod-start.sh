@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Script para iniciar todo o sistema TLGrupos em PRODUÇÃO
+# Script para iniciar todo o sistema TLGrupos em PRODUÇêO
 # Uso: ./prod-start.sh
 # Desenvolvimento: use ./dev-start.sh
 
-echo "🚀 Iniciando TLGrupos (PRODUÇÃO com PM2)"
+echo "🚀 Iniciando TLGrupos (PRODUÇêO com PM2)"
 echo "═══════════════════════════════════════════════════"
 echo ""
 
@@ -16,13 +16,13 @@ fi
 
 # Verificar .env.local
 if [ ! -f ".env.local" ]; then
-    echo "❌ Erro: Arquivo .env.local não encontrado"
+    echo "❌ Erro: Arquivo .env.local nêo encontrado"
     exit 1
 fi
 
 # Verificar se PM2 está instalado
 if ! command -v pm2 &> /dev/null; then
-    echo "❌ Erro: PM2 não está instalado"
+    echo "❌ Erro: PM2 nêo está instalado"
     echo "   Instale com: npm install -g pm2"
     exit 1
 fi
@@ -68,12 +68,12 @@ else
 fi
 
 echo ""
-echo "💾 Salvando configuração do PM2..."
+echo "💾 Salvando configuraçêo do PM2..."
 pm2 save
 
 echo ""
 echo "═══════════════════════════════════════════════════"
-echo "✅ Sistema iniciado em PRODUÇÃO com sucesso!"
+echo "✅ Sistema iniciado em PRODUÇêO com sucesso!"
 echo ""
 echo "📊 Status:"
 pm2 status

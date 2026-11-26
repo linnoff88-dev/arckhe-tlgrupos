@@ -25,7 +25,7 @@ sleep 2
 # Verificar se ainda existem processos
 REMAINING=$(ps aux | grep -E "start-bot|telegraf" | grep -v grep | wc -l)
 if [ $REMAINING -gt 0 ]; then
-    echo "⚠️  Alguns processos ainda estão rodando. Forçando..."
+    echo "⚠️  Alguns processos ainda estêo rodando. Forçando..."
     pkill -9 -f "start-bot"
     pkill -9 -f "telegraf"
 fi

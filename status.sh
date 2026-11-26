@@ -11,7 +11,7 @@ echo ""
 echo "🤖 Bot do Telegram:"
 BOT_PIDS=$(ps aux | grep -E "start-bot" | grep -v grep | awk '{print $2}')
 if [ -z "$BOT_PIDS" ]; then
-    echo "   ❌ Bot NÃO está rodando"
+    echo "   ❌ Bot NêO está rodando"
 else
     echo "   ✅ Bot está rodando (PID: $BOT_PIDS)"
 fi
@@ -21,7 +21,7 @@ echo ""
 echo "🌐 Next.js (Dashboard):"
 NEXT_PIDS=$(ps aux | grep -E "next|npm run dev" | grep -v grep | awk '{print $2}')
 if [ -z "$NEXT_PIDS" ]; then
-    echo "   ❌ Next.js NÃO está rodando"
+    echo "   ❌ Next.js NêO está rodando"
 else
     echo "   ✅ Next.js está rodando (PID: $NEXT_PIDS)"
 fi
@@ -35,7 +35,7 @@ if [ -f ".env.local" ]; then
     echo "   📋 Total: $NUM_GROUPS grupo(s)"
     echo "   IDs: $GROUPS"
 else
-    echo "   ⚠️  Arquivo .env.local não encontrado"
+    echo "   ⚠️  Arquivo .env.local nêo encontrado"
 fi
 echo ""
 
@@ -50,9 +50,9 @@ if [ ! -z "$PORT_3000" ]; then
 elif [ ! -z "$PORT_3001" ]; then
     echo "   ⚠️  Porta 3001 em uso (PID: $PORT_3001)"
     echo "   🌐 http://157.180.72.42 (se Nginx configurado para 3001)"
-    echo "   💡 Recomendação: execute ./restart-all.sh para usar porta 3000"
+    echo "   💡 Recomendaçêo: execute ./restart-all.sh para usar porta 3000"
 else
-    echo "   ❌ Portas 3000 e 3001 livres (Dashboard não está rodando)"
+    echo "   ❌ Portas 3000 e 3001 livres (Dashboard nêo está rodando)"
 fi
 echo ""
 

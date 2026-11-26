@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
       texts[config.chave] = config.valor || '';
     });
 
-    // Textos padrão caso não existam no banco
+    // Textos padrêo caso nêo existam no banco
     const titulo = texts.cadastro_titulo || '📝 Cadastro de Membro';
     const subtitulo = texts.cadastro_subtitulo || 'Preencha seus dados para se cadastrar';
     const infoTitulo = texts.cadastro_info_titulo || 'ℹ️ Como Funciona o Sistema';
@@ -296,7 +296,7 @@ export async function GET(request: NextRequest) {
         <form id="cadastroForm">
             <div class="form-group">
                 <label>Nome Completo <span class="required">*</span></label>
-                <input type="text" id="nome" name="nome" required placeholder="João da Silva">
+                <input type="text" id="nome" name="nome" required placeholder="Joêo da Silva">
             </div>
 
             <div class="row">
@@ -313,7 +313,7 @@ export async function GET(request: NextRequest) {
             <div class="row">
                 <div class="form-group">
                     <label>Cidade</label>
-                    <input type="text" id="cidade" name="cidade" placeholder="São Paulo">
+                    <input type="text" id="cidade" name="cidade" placeholder="Sêo Paulo">
                 </div>
                 <div class="form-group">
                     <label>UF</label>
@@ -338,7 +338,7 @@ export async function GET(request: NextRequest) {
             </div>
 
             <div class="form-group">
-                <label>Nicho / Área de Atuação</label>
+                <label>Nicho / Área de Atuaçêo</label>
                 <input type="text" id="nicho" name="nicho" placeholder="Ex: Marketing Digital, E-commerce...">
             </div>
 
@@ -355,7 +355,7 @@ export async function GET(request: NextRequest) {
             <button type="submit" id="submitBtn">Cadastrar</button>
         </form>
 
-        <!-- Aviso de Renovação -->
+        <!-- Aviso de Renovaçêo -->
         <div style="margin-top: 20px; background: #fef3c7; border: 2px solid #f59e0b; border-radius: 8px; padding: 15px;">
             <h4 style="margin: 0 0 10px 0; color: #92400e; font-size: 14px; font-weight: 600;">${avisoTitulo}</h4>
             <div style="font-size: 12px; color: #78350f; white-space: pre-wrap; line-height: 1.6;">${avisoTexto}</div>
@@ -364,7 +364,7 @@ export async function GET(request: NextRequest) {
         <!-- Box do Link de Convite (aparece após sucesso) -->
         <div id="inviteLinkBox" class="hidden invite-link-box">
             <h2>🎉 Cadastro Realizado!</h2>
-            <p style="text-align: center; margin-bottom: 20px; color: #666;">Clique no botão abaixo para entrar no grupo</p>
+            <p style="text-align: center; margin-bottom: 20px; color: #666;">Clique no botêo abaixo para entrar no grupo</p>
             <a id="inviteButton" href="#" target="_blank" style="text-decoration: none;">
                 <button type="button" class="invite-button">
                     👉 ENTRAR NO GRUPO AGORA 👈

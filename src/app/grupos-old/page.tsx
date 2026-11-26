@@ -118,7 +118,7 @@ export default function GruposPage() {
   }
 
   async function handleDelete(id: string, nome: string) {
-    if (!confirm(`Tem certeza que deseja excluir o grupo "${nome}"?\n\nIsso não afetará os membros no banco de dados.`)) {
+    if (!confirm(`Tem certeza que deseja excluir o grupo "${nome}"?\n\nIsso nêo afetará os membros no banco de dados.`)) {
       return;
     }
 
@@ -151,7 +151,7 @@ export default function GruposPage() {
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">Gerenciar Grupos Telegram</h1>
                 <p className="text-sm text-gray-500 mt-1">
-                  Configure os grupos que serão gerenciados pelo sistema
+                  Configure os grupos que serêo gerenciados pelo sistema
                 </p>
               </div>
             </div>
@@ -166,7 +166,7 @@ export default function GruposPage() {
       </header>
 
       <main className="px-8 py-8 max-w-7xl mx-auto">
-        {/* Botão Adicionar */}
+        {/* Botêo Adicionar */}
         <div className="mb-6">
           <button
             onClick={() => setShowForm(!showForm)}
@@ -229,14 +229,14 @@ export default function GruposPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Descrição
+                  Descriçêo
                 </label>
                 <textarea
                   value={formData.descricao}
                   onChange={(e) => setFormData({ ...formData, descricao: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   rows={3}
-                  placeholder="Descrição opcional do grupo"
+                  placeholder="Descriçêo opcional do grupo"
                 />
               </div>
 
@@ -263,7 +263,7 @@ export default function GruposPage() {
                     className="w-5 h-5 text-blue-600 rounded focus:ring-2 focus:ring-blue-500"
                   />
                   <label htmlFor="auto_removal" className="text-sm font-medium text-gray-700">
-                    Auto-Remoção Habilitada
+                    Auto-Remoçêo Habilitada
                   </label>
                 </div>
               </div>
@@ -271,9 +271,9 @@ export default function GruposPage() {
               {/* Aviso sobre Horário Global */}
               <div className="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
                 <p className="text-sm text-blue-800">
-                  ℹ️ <strong>Horário de Auto-Remoção:</strong> É configurado globalmente para TODOS os grupos na página{' '}
+                  ℹ️ <strong>Horário de Auto-Remoçêo:</strong> É configurado globalmente para TODOS os grupos na página{' '}
                   <a href="/dashboard/auto-removal" className="underline font-semibold hover:text-blue-900">
-                    Auto-Exclusão
+                    Auto-Exclusêo
                   </a>.
                   <br />
                   <span className="text-xs text-blue-700 mt-1 block">
@@ -353,14 +353,14 @@ export default function GruposPage() {
                         </p>
                         {group.descricao && (
                           <p>
-                            <strong>Descrição:</strong> {group.descricao}
+                            <strong>Descriçêo:</strong> {group.descricao}
                           </p>
                         )}
                         <p>
-                          <strong>Auto-Remoção:</strong> {group.auto_removal_enabled ? '✅ Habilitada' : '❌ Desabilitada'}
+                          <strong>Auto-Remoçêo:</strong> {group.auto_removal_enabled ? '✅ Habilitada' : '❌ Desabilitada'}
                           {group.auto_removal_enabled && (
                             <span className="ml-2 text-blue-600">
-                              (Horário configurado na página Auto-Exclusão)
+                              (Horário configurado na página Auto-Exclusêo)
                             </span>
                           )}
                         </p>
@@ -429,7 +429,7 @@ export default function GruposPage() {
                 <span className="text-yellow-600 font-bold">📌</span>
                 <div>
                   <strong>Deletar mensagens</strong>
-                  <p className="text-xs text-red-700">Opcional - útil para moderação</p>
+                  <p className="text-xs text-red-700">Opcional - útil para moderaçêo</p>
                 </div>
               </li>
             </ul>
@@ -497,7 +497,7 @@ export default function GruposPage() {
                 <li>Clique em "Adicionar Grupo" acima</li>
                 <li>Preencha o nome e cole o ID do grupo</li>
                 <li>Marque "Grupo Ativo"</li>
-                <li>Configure a auto-remoção se desejar</li>
+                <li>Configure a auto-remoçêo se desejar</li>
                 <li>Salve</li>
               </ul>
             </li>

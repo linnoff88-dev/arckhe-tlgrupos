@@ -1,12 +1,12 @@
-# 🔀 Docker vs Instalação Direta - Qual Escolher?
+# 🔀 Docker vs Instalaçêo Direta - Qual Escolher?
 
-## 🐳 Opção 1: Docker (RECOMENDADO PARA PRODUÇÃO)
+## 🐳 Opçêo 1: Docker (RECOMENDADO PARA PRODUÇêO)
 
 ### ✅ Vantagens:
-- **Isolamento total** - Não afeta outras aplicações
+- **Isolamento total** - Nêo afeta outras aplicações
 - **Portabilidade** - Funciona em qualquer lugar
 - **Fácil de atualizar** - `docker-compose up -d --build`
-- **Fácil de reverter** - Volte para versão anterior
+- **Fácil de reverter** - Volte para versêo anterior
 - **Ambiente reproduzível** - Mesmas dependências sempre
 - **Múltiplas instâncias** - Rode vários projetos sem conflito
 - **Segurança** - Container isolado do sistema host
@@ -36,7 +36,7 @@ http://localhost:3000
 ```
 
 ### 📊 Quando Usar Docker:
-- ✅ **Produção** (VPS, servidor dedicado)
+- ✅ **Produçêo** (VPS, servidor dedicado)
 - ✅ **Múltiplos projetos** no mesmo servidor
 - ✅ **Time de desenvolvimento** (ambiente padronizado)
 - ✅ **Deploy fácil** e escalável
@@ -44,7 +44,7 @@ http://localhost:3000
 
 ---
 
-## 💻 Opção 2: Instalação Direta no Ubuntu
+## 💻 Opçêo 2: Instalaçêo Direta no Ubuntu
 
 ### ✅ Vantagens:
 - **Mais simples** inicialmente
@@ -63,7 +63,7 @@ http://localhost:3000
 ### 🚀 Como Usar:
 
 ```bash
-# 1. Instalar Node.js (se não tiver)
+# 1. Instalar Node.js (se nêo tiver)
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
@@ -96,23 +96,23 @@ crontab -e
 0 0 * * * cd /home/nmaldaner/projetos/TLGrupos && npm run cron:check-expired >> logs/expired.log 2>&1
 ```
 
-### 📊 Quando Usar Instalação Direta:
+### 📊 Quando Usar Instalaçêo Direta:
 - ✅ **Desenvolvimento local** (máquina pessoal)
 - ✅ **Testes rápidos**
 - ✅ **Aprendizado** do projeto
 - ✅ **Único projeto** rodando
-- ✅ Não quer aprender Docker agora
+- ✅ Nêo quer aprender Docker agora
 
 ---
 
-## 📊 Comparação Lado a Lado
+## 📊 Comparaçêo Lado a Lado
 
 | Critério | Docker 🐳 | Ubuntu 💻 |
 |----------|-----------|-----------|
 | **Facilidade de Setup** | ⭐⭐⭐⚪⚪ | ⭐⭐⭐⭐⭐ |
 | **Performance** | ⭐⭐⭐⭐⚪ | ⭐⭐⭐⭐⭐ |
 | **Segurança** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⚪⚪ |
-| **Manutenção** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⚪⚪ |
+| **Manutençêo** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⚪⚪ |
 | **Portabilidade** | ⭐⭐⭐⭐⭐ | ⭐⭐⚪⚪⚪ |
 | **Uso de Recursos** | ⭐⭐⭐⭐⚪ | ⭐⭐⭐⭐⭐ |
 | **Isolamento** | ⭐⭐⭐⭐⭐ | ⭐⚪⚪⚪⚪ |
@@ -120,15 +120,15 @@ crontab -e
 
 ---
 
-## 🎯 Recomendação Por Cenário
+## 🎯 Recomendaçêo Por Cenário
 
 ### 🏠 Para Desenvolvimento/Testes (Máquina Pessoal):
 ```
-👉 Instalação Direta no Ubuntu
+👉 Instalaçêo Direta no Ubuntu
 ```
 **Motivo**: Mais rápido para começar, hot reload melhor, debug mais fácil.
 
-### 🏢 Para Produção (VPS, Servidor):
+### 🏢 Para Produçêo (VPS, Servidor):
 ```
 👉 Docker
 ```
@@ -138,13 +138,13 @@ crontab -e
 ```
 👉 Comece com Ubuntu, depois migre para Docker
 ```
-**Motivo**: Entenda o projeto primeiro, depois aprenda containerização.
+**Motivo**: Entenda o projeto primeiro, depois aprenda containerizaçêo.
 
 ### 💼 Para Cliente/Empresa:
 ```
 👉 Docker
 ```
-**Motivo**: Padrão da indústria, fácil de transferir, documentado.
+**Motivo**: Padrêo da indústria, fácil de transferir, documentado.
 
 ---
 
@@ -154,27 +154,27 @@ crontab -e
 
 1. **Token do Bot Exposto**
    - **Risco**: 🔴 Alto
-   - **Mitigação**:
+   - **Mitigaçêo**:
      - Nunca commite `.env`
      - Use `chmod 600 .env`
      - Revogue token se expor
 
 2. **Credenciais do Supabase**
    - **Risco**: 🔴 Alto
-   - **Mitigação**:
+   - **Mitigaçêo**:
      - Row Level Security (RLS)
      - Service role key só no backend
      - Nunca exponha no frontend
 
-3. **Endpoint de Cron Sem Proteção**
+3. **Endpoint de Cron Sem Proteçêo**
    - **Risco**: 🟡 Médio
-   - **Mitigação**:
+   - **Mitigaçêo**:
      - Use `CRON_SECRET` forte
      - Firewall para permitir só IPs conhecidos
 
 4. **Porta 3000 Exposta**
    - **Risco**: 🟡 Médio
-   - **Mitigação**:
+   - **Mitigaçêo**:
      - Use Nginx/Caddy como reverse proxy
      - Configure SSL/TLS
      - Use firewall (ufw)
@@ -198,7 +198,7 @@ sudo apt install unattended-upgrades
 ### 🛡️ Hardening Docker:
 
 ```bash
-# Usar usuário não-root (já configurado no Dockerfile)
+# Usar usuário nêo-root (já configurado no Dockerfile)
 # Limitar recursos
 # Escanear vulnerabilidades
 docker scan tlgrupos-tlgrupos-app
@@ -208,12 +208,12 @@ docker scan tlgrupos-tlgrupos-app
 
 ---
 
-## 💡 Minha Recomendação Final
+## 💡 Minha Recomendaçêo Final
 
 ### Para Você (Começando Agora):
 
-1. **Desenvolvimento Local** → Instalação Direta Ubuntu
-2. **Produção/Deploy** → Docker
+1. **Desenvolvimento Local** → Instalaçêo Direta Ubuntu
+2. **Produçêo/Deploy** → Docker
 
 ### Fluxo Ideal:
 
@@ -230,19 +230,19 @@ docker scan tlgrupos-tlgrupos-app
          │
          ▼
 ┌─────────────────┐
-│  3. Docker      │  ← Deploy em produção
+│  3. Docker      │  ← Deploy em produçêo
 │  (Servidor VPS) │
 └─────────────────┘
 ```
 
 ---
 
-## 📚 Documentação
+## 📚 Documentaçêo
 
 - **Docker**: Leia `DOCKER.md`
 - **Setup Geral**: Leia `SETUP.md`
 - **API**: Leia `API.md`
-- **README**: Visão geral completa
+- **README**: Visêo geral completa
 
 ---
 
@@ -252,26 +252,26 @@ docker scan tlgrupos-tlgrupos-app
 R: Sim! Ubuntu é perfeito para rodar Docker.
 
 **P: Docker é difícil?**
-R: Não! Com os arquivos criados, basta rodar `docker-compose up -d`
+R: Nêo! Com os arquivos criados, basta rodar `docker-compose up -d`
 
 **P: Posso mudar depois?**
 R: Sim! O código é o mesmo, só muda a forma de executar.
 
 **P: Qual usa menos memória?**
-R: Instalação direta (~200MB), Docker (~300MB). Diferença mínima.
+R: Instalaçêo direta (~200MB), Docker (~300MB). Diferença mínima.
 
 **P: E se der erro no Docker?**
-R: Veja `DOCKER.md` seção "Troubleshooting"
+R: Veja `DOCKER.md` seçêo "Troubleshooting"
 
 **P: Preciso de VPS potente?**
-R: Não! 1GB RAM + 1 vCPU é suficiente para começar.
+R: Nêo! 1GB RAM + 1 vCPU é suficiente para começar.
 
 ---
 
-## ✅ Checklist de Decisão
+## ✅ Checklist de Decisêo
 
 Use Docker se:
-- [ ] Vai para produção
+- [ ] Vai para produçêo
 - [ ] Quer ambiente isolado
 - [ ] Pode ter outros projetos Node.js
 - [ ] Quer facilitar deploy
@@ -282,8 +282,8 @@ Use Ubuntu Direto se:
 - [ ] Primeiro projeto Node.js
 - [ ] Quer simplicidade máxima
 - [ ] Máquina local de testes
-- [ ] Não vai para produção ainda
+- [ ] Nêo vai para produçêo ainda
 
 ---
 
-**Ainda em dúvida? Comece com Ubuntu, funciona perfeitamente! Depois migre para Docker quando for para produção.**
+**Ainda em dúvida? Comece com Ubuntu, funciona perfeitamente! Depois migre para Docker quando for para produçêo.**

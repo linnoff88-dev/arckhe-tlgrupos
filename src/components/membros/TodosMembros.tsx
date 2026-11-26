@@ -104,7 +104,7 @@ export default function TodosMembros() {
   }
 
   async function handleDelete(member: Member) {
-    if (!confirm(`⚠️ ATENÇÃO: Esta ação é IRREVERSÍVEL!\n\nDeseja EXCLUIR PERMANENTEMENTE ${member.nome} do banco de dados?\n\nEsta ação NÃO apenas marca como "removido", mas DELETE o registro completamente.\n\nPara apenas remover do grupo, altere o status para "removido" na edição.`)) {
+    if (!confirm(`⚠️ ATENÇêO: Esta açêo é IRREVERSÍVEL!\n\nDeseja EXCLUIR PERMANENTEMENTE ${member.nome} do banco de dados?\n\nEsta açêo NêO apenas marca como "removido", mas DELETE o registro completamente.\n\nPara apenas remover do grupo, altere o status para "removido" na ediçêo.`)) {
       return;
     }
 
@@ -201,7 +201,7 @@ export default function TodosMembros() {
               <option value="vencido">Vencidos (data vencida)</option>
               <option value="removido">Removidos</option>
               <option value="pausado">Pausados</option>
-              <option value="erro_remocao">Erro de Remoção</option>
+              <option value="erro_remocao">Erro de Remoçêo</option>
             </select>
           </div>
 
@@ -468,7 +468,7 @@ export default function TodosMembros() {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Nicho / Área de Atuação
+                      Nicho / Área de Atuaçêo
                     </label>
                     <input
                       type="text"
@@ -662,7 +662,7 @@ export default function TodosMembros() {
                       <option value="ativo">Ativo</option>
                       <option value="removido">Removido</option>
                       <option value="pausado">Pausado</option>
-                      <option value="erro_remocao">Erro de Remoção</option>
+                      <option value="erro_remocao">Erro de Remoçêo</option>
                     </select>
                     <p className="text-xs text-gray-500 mt-1">
                       Nota: 'Vencido' é calculado automaticamente pela data de vencimento

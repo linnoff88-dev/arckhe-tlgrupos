@@ -38,7 +38,7 @@ export default function SyncPage() {
           <div className="flex items-center gap-3">
             <RefreshCw className="w-8 h-8 text-blue-600" />
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Sincronização</h1>
+              <h1 className="text-2xl font-bold text-gray-900">Sincronizaçêo</h1>
               <p className="text-sm text-gray-500 mt-1">
                 Importar membros do grupo Telegram
               </p>
@@ -110,7 +110,7 @@ export default function SyncPage() {
                 result.success ? 'text-green-900' : 'text-red-900'
               }`}
             >
-              {result.success ? '✅ Sincronização Concluída' : '❌ Erro na Sincronização'}
+              {result.success ? '✅ Sincronizaçêo Concluída' : '❌ Erro na Sincronizaçêo'}
             </h3>
 
             {result.success && result.data && (
@@ -142,12 +142,12 @@ export default function SyncPage() {
         <div className="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
           <h3 className="font-bold text-blue-900 mb-3">ℹ️ Informações</h3>
           <ul className="text-sm text-blue-800 space-y-2">
-            <li>• A sincronização busca apenas <strong>administradores</strong> do grupo</li>
+            <li>• A sincronizaçêo busca apenas <strong>administradores</strong> do grupo</li>
             <li>
-              • Membros regulares são cadastrados automaticamente quando interagem no grupo
+              • Membros regulares sêo cadastrados automaticamente quando interagem no grupo
             </li>
-            <li>• Membros já cadastrados não serão duplicados</li>
-            <li>• O vencimento padrão é <strong>30 dias</strong> a partir do cadastro</li>
+            <li>• Membros já cadastrados nêo serêo duplicados</li>
+            <li>• O vencimento padrêo é <strong>30 dias</strong> a partir do cadastro</li>
           </ul>
         </div>
       </main>

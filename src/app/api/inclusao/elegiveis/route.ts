@@ -1,16 +1,16 @@
 import { NextResponse } from 'next/server';
 import { getServiceSupabase } from '@/lib/supabase';
 
-// GET /api/inclusao/elegiveis - Busca membros elegíveis para inclusão
+// GET /api/inclusao/elegiveis - Busca membros elegíveis para inclusêo
 export async function GET() {
   try {
     const supabase = getServiceSupabase();
 
     // Buscar membros ativos que:
     // - Status = ativo
-    // - Têm telegram_user_id (estão cadastrados no Telegram)
-    // - NÃO estão no grupo (no_grupo = false ou null)
-    // - Data de vencimento não expirada
+    // - Têm telegram_user_id (estêo cadastrados no Telegram)
+    // - NêO estêo no grupo (no_grupo = false ou null)
+    // - Data de vencimento nêo expirada
     const { data, error } = await supabase
       .from('members')
       .select('*')

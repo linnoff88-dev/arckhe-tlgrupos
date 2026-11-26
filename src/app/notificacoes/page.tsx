@@ -36,7 +36,7 @@ const notificationTypeLabels: Record<string, string> = {
   payment_rejected: 'Pagamento Rejeitado',
   expiry_warning: 'Aviso de Vencimento',
   news: 'Notícias',
-  removal: 'Remoção',
+  removal: 'Remoçêo',
 };
 
 export default function NotificationsPage() {
@@ -200,7 +200,7 @@ export default function NotificationsPage() {
               </div>
               {paymentsWithoutLink > 0 && (
                 <span className="px-2 py-1 bg-amber-200 text-amber-800 text-xs font-bold rounded-full">
-                  ATENÇÃO
+                  ATENÇêO
                 </span>
               )}
             </div>
@@ -240,7 +240,7 @@ export default function NotificationsPage() {
                 }`}
               >
                 <BarChart3 className="w-4 h-4 inline mr-2" />
-                Visão Geral
+                Visêo Geral
               </button>
               <button
                 onClick={() => setActiveTab('pending')}
@@ -368,13 +368,13 @@ export default function NotificationsPage() {
                 Notificações Pendentes
               </h2>
               <p className="text-sm text-gray-600 mt-1">
-                Notificações que ainda não foram enviadas com sucesso
+                Notificações que ainda nêo foram enviadas com sucesso
               </p>
             </div>
             {stats.pending.length === 0 ? (
               <div className="p-12 text-center">
                 <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" />
-                <p className="text-gray-600">Nenhuma notificação pendente!</p>
+                <p className="text-gray-600">Nenhuma notificaçêo pendente!</p>
               </div>
             ) : (
               <div className="overflow-x-auto">

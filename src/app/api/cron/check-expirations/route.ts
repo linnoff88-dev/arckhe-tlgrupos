@@ -16,7 +16,7 @@ import { trackCronExecution } from '@/lib/cron-tracker';
  */
 export async function GET(request: NextRequest) {
   try {
-    // Verificar se a requisição tem a chave de autorização correta
+    // Verificar se a requisiçêo tem a chave de autorizaçêo correta
     const authHeader = request.headers.get('authorization');
     const cronSecret = process.env.CRON_SECRET;
 
@@ -27,26 +27,26 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    console.log('[Cron] Iniciando verificação de vencimentos...');
+    console.log('[Cron] Iniciando verificaçêo de vencimentos...');
 
-    // Executar verificação e envio de notificações
+    // Executar verificaçêo e envio de notificações
     const results = await sendAllScheduledNotifications();
 
-    console.log('[Cron] Verificação concluída:', results);
+    console.log('[Cron] Verificaçêo concluída:', results);
 
-    // Registrar execução na tabela cron_jobs
+    // Registrar execuçêo na tabela cron_jobs
     await trackCronExecution('/api/cron/check-expirations', true);
 
     return NextResponse.json({
       success: true,
-      message: 'Verificação de vencimentos concluída',
+      message: 'Verificaçêo de vencimentos concluída',
       results,
       timestamp: new Date().toISOString(),
     });
   } catch (error: any) {
     console.error('[Cron] Erro ao verificar vencimentos:', error);
 
-    // Registrar execução com erro
+    // Registrar execuçêo com erro
     await trackCronExecution('/api/cron/check-expirations', false);
 
     return NextResponse.json(

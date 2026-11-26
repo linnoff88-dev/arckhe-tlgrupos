@@ -1,10 +1,10 @@
 import { serviceSupabase } from './supabase';
 
 /**
- * Atualiza os dados de execução de um CRON job na tabela cron_jobs
+ * Atualiza os dados de execuçêo de um CRON job na tabela cron_jobs
  *
  * @param endpoint - O endpoint do CRON (ex: "/api/cron/send-notifications")
- * @param success - Se a execução foi bem sucedida
+ * @param success - Se a execuçêo foi bem sucedida
  */
 export async function trackCronExecution(endpoint: string, success: boolean) {
   try {
@@ -16,11 +16,11 @@ export async function trackCronExecution(endpoint: string, success: boolean) {
       .single();
 
     if (fetchError || !cronJob) {
-      console.error(`[CronTracker] CRON job não encontrado para endpoint: ${endpoint}`);
+      console.error(`[CronTracker] CRON job nêo encontrado para endpoint: ${endpoint}`);
       return;
     }
 
-    // Calcular próxima execução baseado na frequência (cron expression)
+    // Calcular próxima execuçêo baseado na frequência (cron expression)
     const proximoExec = calculateNextExecution(cronJob.frequencia);
 
     // Atualizar contadores
@@ -50,23 +50,23 @@ export async function trackCronExecution(endpoint: string, success: boolean) {
     }
 
   } catch (error: any) {
-    console.error('[CronTracker] Erro ao rastrear execução:', error);
+    console.error('[CronTracker] Erro ao rastrear execuçêo:', error);
   }
 }
 
 /**
- * Calcula a próxima execução baseado na expressão cron
+ * Calcula a próxima execuçêo baseado na expressêo cron
  *
- * @param cronExpression - Expressão cron
- * @returns Data/hora da próxima execução em ISO string
+ * @param cronExpression - Expressêo cron
+ * @returns Data/hora da próxima execuçêo em ISO string
  */
 function calculateNextExecution(cronExpression: string): string {
   const now = new Date();
 
-  // Parse básico da expressão cron: "minuto hora dia mes dia_semana"
+  // Parse básico da expressêo cron: "minuto hora dia mes dia_semana"
   const parts = cronExpression.trim().split(/\s+/);
   if (parts.length < 5) {
-    // Expressão inválida, retornar próxima hora
+    // Expressêo inválida, retornar próxima hora
     return new Date(now.getTime() + 60 * 60 * 1000).toISOString();
   }
 
@@ -96,7 +96,7 @@ function calculateNextExecution(cronExpression: string): string {
   if (hour !== '*') {
     next.setHours(targetHour);
 
-    // Se já passou a hora de hoje, ir para amanhã
+    // Se já passou a hora de hoje, ir para amanhê
     if (next <= now) {
       next.setDate(next.getDate() + 1);
     }

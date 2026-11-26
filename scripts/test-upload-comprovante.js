@@ -34,7 +34,7 @@ async function testUpload() {
   const comprovantesBucket = buckets.find(b => b.name === 'comprovantes');
 
   if (!comprovantesBucket) {
-    console.log('❌ Bucket "comprovantes" NÃO ENCONTRADO!');
+    console.log('❌ Bucket "comprovantes" NêO ENCONTRADO!');
     console.log('\n📝 Crie o bucket seguindo o guia:');
     console.log('   SETUP-STORAGE-COMPROVANTES.md\n');
     return;
@@ -42,7 +42,7 @@ async function testUpload() {
 
   console.log('✅ Bucket "comprovantes" encontrado');
   console.log(`   ID: ${comprovantesBucket.id}`);
-  console.log(`   Público: ${comprovantesBucket.public ? 'Sim' : 'Não'}`);
+  console.log(`   Público: ${comprovantesBucket.public ? 'Sim' : 'Nêo'}`);
 
   // 2. Testar upload
   console.log('\n2️⃣  Testando upload...');
@@ -99,7 +99,7 @@ async function testUpload() {
     console.log(`   Nome: ${files[0].name}`);
     console.log(`   Tamanho: ${files[0].metadata?.size || '?'} bytes`);
   } else {
-    console.log('⚠️  Arquivo não encontrado na listagem');
+    console.log('⚠️  Arquivo nêo encontrado na listagem');
   }
 
   // 5. Limpar arquivo de teste

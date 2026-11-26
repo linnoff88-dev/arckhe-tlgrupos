@@ -23,13 +23,13 @@ export async function GET(request: NextRequest) {
       texts[config.chave] = config.valor || '';
     });
 
-    // Textos padrão caso não existam no banco
+    // Textos padrêo caso nêo existam no banco
     const titulo = texts.payment_pix_titulo || '💰 Pagamento via PIX';
     const subtitulo = texts.payment_pix_subtitulo || 'Faça o pagamento e envie o comprovante';
     const instrucoes = texts.payment_pix_instrucoes || `1️⃣ Copie a chave PIX abaixo
 2️⃣ Faça o pagamento no seu banco
 3️⃣ Envie o comprovante (foto ou PDF)
-4️⃣ Aguarde a confirmação`;
+4️⃣ Aguarde a confirmaçêo`;
 
     // Gerar HTML standalone
     const html = `<!DOCTYPE html>
@@ -375,7 +375,7 @@ export async function GET(request: NextRequest) {
                     ? 'R$ ' + parseFloat(cadastro.plano_valor).toFixed(2)
                     : '-';
 
-                // Preencher chave PIX (buscar da configuração ou do plano)
+                // Preencher chave PIX (buscar da configuraçêo ou do plano)
                 const pixKey = cadastro.chave_pix || 'Configure a chave PIX no sistema';
                 document.getElementById('pixKey').textContent = pixKey;
 
@@ -407,7 +407,7 @@ export async function GET(request: NextRequest) {
             navigator.clipboard.writeText(pixKey).then(() => {
                 showMessage('✅ Chave PIX copiada!', 'success');
             }).catch(() => {
-                showMessage('⚠️ Não foi possível copiar. Copie manualmente.', 'error');
+                showMessage('⚠️ Nêo foi possível copiar. Copie manualmente.', 'error');
             });
         }
 
@@ -448,7 +448,7 @@ export async function GET(request: NextRequest) {
                     throw new Error(data.error || 'Erro ao enviar comprovante');
                 }
 
-                showMessage('✅ Comprovante enviado com sucesso! Aguarde a confirmação.', 'success');
+                showMessage('✅ Comprovante enviado com sucesso! Aguarde a confirmaçêo.', 'success');
                 document.getElementById('uploadForm').reset();
                 document.getElementById('filePreview').classList.remove('show');
 

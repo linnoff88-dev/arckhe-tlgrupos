@@ -20,9 +20,9 @@ export async function getMembers(filters?: {
 
   // Filtro especial: "requer_atencao" mostra tudo EXCETO ativos normais
   if (filters?.status === 'requer_atencao') {
-    // Buscar membros que requerem atenção:
+    // Buscar membros que requerem atençêo:
     // - Ativos vencidos (data_vencimento < NOW)
-    // - Erro de remoção
+    // - Erro de remoçêo
     // - Removidos
     // - Pausados
     // - Ativos que vencem em 7 dias ou menos
@@ -105,7 +105,7 @@ export async function getMemberByTelegramId(telegramUserId: number) {
     .single();
 
   if (error && error.code !== 'PGRST116') {
-    // PGRST116 = não encontrado
+    // PGRST116 = nêo encontrado
     throw new Error(`Erro ao buscar membro: ${error.message}`);
   }
 
@@ -245,7 +245,7 @@ export async function renewMember(id: string, newExpiryDate: string) {
     throw new Error(`Erro ao renovar membro: ${error.message}`);
   }
 
-  // Registrar log de renovação
+  // Registrar log de renovaçêo
   await supabase.from('logs').insert({
     member_id: id,
     acao: 'renovacao',
@@ -258,13 +258,13 @@ export async function renewMember(id: string, newExpiryDate: string) {
 
 /**
  * Marca membro como removido (remove do grupo mas mantém no banco)
- * Usado quando: sistema remove do grupo, não está em grupo, ou erro de remoção
+ * Usado quando: sistema remove do grupo, nêo está em grupo, ou erro de remoçêo
  */
 export async function removeMember(id: string) {
   const member = await getMemberById(id);
 
   if (!member) {
-    throw new Error('Membro não encontrado');
+    throw new Error('Membro nêo encontrado');
   }
 
   // Remover do grupo Telegram
@@ -275,7 +275,7 @@ export async function removeMember(id: string) {
     }
   }
 
-  // Marcar como removido no banco (mas NÃO deleta)
+  // Marcar como removido no banco (mas NêO deleta)
   const { data, error } = await supabase
     .from('members')
     .update({ status: 'removido' })
@@ -292,14 +292,14 @@ export async function removeMember(id: string) {
 
 /**
  * Exclui permanentemente um membro do banco de dados
- * ATENÇÃO: Esta ação é irreversível
+ * ATENÇêO: Esta açêo é irreversível
  * Remove manualmente todos os registros relacionados antes de deletar o membro
  */
 export async function deleteMember(id: string) {
   const member = await getMemberById(id);
 
   if (!member) {
-    throw new Error('Membro não encontrado');
+    throw new Error('Membro nêo encontrado');
   }
 
   console.log(`[deleteMember] Deletando membro ${member.nome} (${id}) e todos os registros relacionados`);
@@ -310,7 +310,7 @@ export async function deleteMember(id: string) {
     .delete()
     .eq('member_id', id);
   if (accessCodesError) {
-    console.log('[deleteMember] Erro ou tabela não existe (payment_access_codes):', accessCodesError.message);
+    console.log('[deleteMember] Erro ou tabela nêo existe (payment_access_codes):', accessCodesError.message);
   }
 
   // 2. Deletar member_groups
@@ -319,7 +319,7 @@ export async function deleteMember(id: string) {
     .delete()
     .eq('member_id', id);
   if (memberGroupsError) {
-    console.log('[deleteMember] Erro ou tabela não existe (member_groups):', memberGroupsError.message);
+    console.log('[deleteMember] Erro ou tabela nêo existe (member_groups):', memberGroupsError.message);
   }
 
   // 3. Deletar invites
@@ -328,7 +328,7 @@ export async function deleteMember(id: string) {
     .delete()
     .eq('member_id', id);
   if (invitesError) {
-    console.log('[deleteMember] Erro ou tabela não existe (invites):', invitesError.message);
+    console.log('[deleteMember] Erro ou tabela nêo existe (invites):', invitesError.message);
   }
 
   // 4. Deletar payments
@@ -340,14 +340,14 @@ export async function deleteMember(id: string) {
     console.log('[deleteMember] Erro ao deletar payments:', paymentsError.message);
   }
 
-  // 5. Deletar logs (setar NULL se permitido, senão deletar)
+  // 5. Deletar logs (setar NULL se permitido, senêo deletar)
   const { error: logsUpdateError } = await supabase
     .from('logs')
     .update({ member_id: null })
     .eq('member_id', id);
 
   if (logsUpdateError) {
-    // Se não puder setar NULL, deletar
+    // Se nêo puder setar NULL, deletar
     const { error: logsDeleteError } = await supabase
       .from('logs')
       .delete()
@@ -381,7 +381,7 @@ export async function deleteMember(id: string) {
  * Calcula diretamente da tabela members para garantir dados atualizados
  */
 export async function getStats() {
-  // Buscar todos os membros diretamente (não usar view que pode estar desatualizada)
+  // Buscar todos os membros diretamente (nêo usar view que pode estar desatualizada)
   const { data: allMembers, error: membersError } = await supabase
     .from('members')
     .select('id, status, telegram_user_id, data_vencimento, no_grupo');

@@ -17,7 +17,7 @@ dotenv.config({ path: envPath });
 import { Telegraf } from 'telegraf';
 
 if (!process.env.TELEGRAM_BOT_TOKEN) {
-  console.error('❌ Erro: TELEGRAM_BOT_TOKEN não encontrado no .env.local');
+  console.error('❌ Erro: TELEGRAM_BOT_TOKEN nêo encontrado no .env.local');
   process.exit(1);
 }
 
@@ -31,7 +31,7 @@ async function getUpdates() {
     const updates = await bot.telegram.getUpdates();
 
     if (updates.length === 0) {
-      console.log('⚠️  Nenhuma atualização encontrada.');
+      console.log('⚠️  Nenhuma atualizaçêo encontrada.');
       console.log('\n💡 Dicas:');
       console.log('   1. Envie uma mensagem no grupo com o bot');
       console.log('   2. Ou use: npm run get-group-id (modo interativo)');

@@ -328,7 +328,7 @@ export default function RegisterPixAutoPage() {
                 )}
               </div>
 
-              {/* Status de Verificação */}
+              {/* Status de Verificaçêo */}
               <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center">
                 <Loader2 className="w-8 h-8 animate-spin text-yellow-600 mx-auto mb-3" />
                 <p className="text-yellow-900 font-semibold mb-2">
@@ -359,7 +359,7 @@ export default function RegisterPixAutoPage() {
               </h2>
 
               <p className="text-gray-600 mb-8">
-                Seu pagamento foi confirmado automaticamente! Clique no botão abaixo para entrar no grupo.
+                Seu pagamento foi confirmado automaticamente! Clique no botêo abaixo para entrar no grupo.
               </p>
 
               <a

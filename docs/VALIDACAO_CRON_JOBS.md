@@ -1,14 +1,14 @@
-# Validação de CRON Jobs - TLGrupos v1.2.2
+# Validaçêo de CRON Jobs - TLGrupos v1.2.2
 
 ## 📋 Lista de CRON Jobs Disponíveis
 
 ### 1. **Send Notifications** (Enviar Notificações)
 **Endpoint:** `/api/cron/send-notifications`
-**Função:** Envia notificações de vencimento agendadas
+**Funçêo:** Envia notificações de vencimento agendadas
 **Frequência Recomendada:** A cada 1 hora ou 2 vezes por dia
 
 **O que faz:**
-- Verifica membros que vão vencer em X dias (configurável)
+- Verifica membros que vêo vencer em X dias (configurável)
 - Envia notificações por Email e/ou Telegram
 - Registra logs de notificações enviadas
 
@@ -23,13 +23,13 @@ curl -X POST http://localhost:3000/api/cron/send-notifications \
 
 ### 2. **Check Expirations** (Verificar Vencimentos)
 **Endpoint:** `/api/cron/check-expirations`
-**Função:** Verifica e marca membros vencidos
+**Funçêo:** Verifica e marca membros vencidos
 **Frequência Recomendada:** 1x por dia (meia-noite)
 
 **O que faz:**
 - Verifica membros com data_vencimento < hoje
 - Atualiza status para refletir vencimento
-- Prepara lista para remoção automática
+- Prepara lista para remoçêo automática
 
 **Teste Manual:**
 ```bash
@@ -42,14 +42,14 @@ curl -X POST http://localhost:3000/api/cron/check-expirations \
 
 ### 3. **Remove Expired** (Remover Vencidos)
 **Endpoint:** `/api/cron/remove-expired`
-**Função:** Remove membros vencidos dos grupos Telegram
+**Funçêo:** Remove membros vencidos dos grupos Telegram
 **Frequência Recomendada:** 1x por dia (depois do check-expirations)
 
 **O que faz:**
 - Identifica membros ativos mas vencidos
 - Remove do grupo Telegram
 - Atualiza status para "removido"
-- Registra logs de remoção
+- Registra logs de remoçêo
 
 **Teste Manual:**
 ```bash
@@ -62,7 +62,7 @@ curl -X POST http://localhost:3000/api/cron/remove-expired \
 
 ### 4. **Process Approved Payments** (Processar Pagamentos Aprovados)
 **Endpoint:** `/api/cron/process-approved-payments`
-**Função:** Processa pagamentos aprovados automaticamente
+**Funçêo:** Processa pagamentos aprovados automaticamente
 **Frequência Recomendada:** A cada 15-30 minutos
 
 **O que faz:**
@@ -81,31 +81,31 @@ curl -X POST http://localhost:3000/api/cron/process-approved-payments \
 
 ---
 
-## ✅ Configuração Recomendada
+## ✅ Configuraçêo Recomendada
 
-### Opção 1: Cron-Job.org (Gratuito)
+### Opçêo 1: Cron-Job.org (Gratuito)
 Configurar em: https://cron-job.org
 
 ```
 1. Send Notifications:      */2 * * * *    (a cada 2 horas)
 2. Check Expirations:        0 0 * * *      (meia-noite)
-3. Remove Expired:           0 1 * * *      (1h da manhã)
+3. Remove Expired:           0 1 * * *      (1h da manhê)
 4. Process Payments:         */15 * * * *   (a cada 15 min)
 ```
 
-### Opção 2: EasyCron (Gratuito)
+### Opçêo 2: EasyCron (Gratuito)
 Configurar em: https://www.easycron.com
 
 ```
 1. Send Notifications:      0 */2 * * *    (a cada 2 horas)
 2. Check Expirations:        0 0 * * *      (meia-noite)
-3. Remove Expired:           0 1 * * *      (1h da manhã)
+3. Remove Expired:           0 1 * * *      (1h da manhê)
 4. Process Payments:         */15 * * * *   (a cada 15 min)
 ```
 
 ---
 
-## 🔐 Configuração de Segurança
+## 🔐 Configuraçêo de Segurança
 
 ### 1. Definir CRON_SECRET no .env.local
 
@@ -115,7 +115,7 @@ CRON_SECRET=sua_chave_secreta_aqui_muito_forte_123
 
 ### 2. Usar o Secret nas Requisições
 
-Todos os endpoints CRON exigem autenticação:
+Todos os endpoints CRON exigem autenticaçêo:
 
 ```bash
 Authorization: Bearer sua_chave_secreta_aqui_muito_forte_123
@@ -205,7 +205,7 @@ ORDER BY created_at DESC;
 
 ## ⚙️ Configurações Necessárias
 
-Antes de ativar os CRONs, verifique se estas configs estão corretas:
+Antes de ativar os CRONs, verifique se estas configs estêo corretas:
 
 ### 1. Notificações
 - `notif_vencimento_ativo`: true
@@ -221,13 +221,13 @@ Antes de ativar os CRONs, verifique se estas configs estão corretas:
 - `TELEGRAM_BOT_TOKEN`: configurado no .env.local
 - Bot adicionado aos grupos
 
-### 4. Remoção Automática
+### 4. Remoçêo Automática
 - `bot_remocao_automatica`: true
 - `bot_horario_remocao`: "02:00" (opcional)
 
 ---
 
-## 🎯 Ordem de Execução Diária
+## 🎯 Ordem de Execuçêo Diária
 
 ```
 00:00 - Check Expirations    (verifica vencimentos)
@@ -244,23 +244,23 @@ A cada 15min - Process Payments (processa pagamentos)
 
 ## 🐛 Troubleshooting
 
-### Erro 401: Não autorizado
+### Erro 401: Nêo autorizado
 - Verificar se CRON_SECRET está correto
 - Verificar se header Authorization está presente
 
 ### Erro 500: Erro interno
 - Verificar logs do servidor
-- Verificar conexão com Supabase
-- Verificar configuração do Bot Telegram
+- Verificar conexêo com Supabase
+- Verificar configuraçêo do Bot Telegram
 
-### Notificações não enviadas
+### Notificações nêo enviadas
 - Verificar configs de email (gmail_user, gmail_app_password)
 - Verificar se notif_enviar_email está true
 - Verificar se notif_enviar_telegram está true
 
 ---
 
-## 📝 Checklist de Ativação
+## 📝 Checklist de Ativaçêo
 
 - [ ] CRON_SECRET configurado no .env.local
 - [ ] Email configurado (Gmail App Password)
@@ -271,5 +271,5 @@ A cada 15min - Process Payments (processa pagamentos)
 
 ---
 
-**Última atualização:** 05/12/2025
-**Versão do Sistema:** v1.2.2
+**Última atualizaçêo:** 05/12/2025
+**Versêo do Sistema:** v1.2.2

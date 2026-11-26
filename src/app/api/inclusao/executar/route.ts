@@ -3,7 +3,7 @@ import { getServiceSupabase } from '@/lib/supabase';
 import { createInviteLink, sendPrivateMessage } from '@/lib/telegram';
 import { sendInviteEmail } from '@/lib/email';
 
-// POST /api/inclusao/executar - Executa inclusão de membros elegíveis com fluxo híbrido
+// POST /api/inclusao/executar - Executa inclusêo de membros elegíveis com fluxo híbrido
 export async function POST() {
   try {
     const supabase = getServiceSupabase();
@@ -25,7 +25,7 @@ export async function POST() {
     if (!members || members.length === 0) {
       return NextResponse.json({
         success: true,
-        message: 'Nenhum membro elegível para inclusão',
+        message: 'Nenhum membro elegível para inclusêo',
         results: {
           success: 0,
           failed: 0,
@@ -155,7 +155,7 @@ export async function POST() {
 
         // Se pelo menos um método funcionou, considerar sucesso
         if (telegramSent || emailSent) {
-          // Registrar log de inclusão
+          // Registrar log de inclusêo
           await supabase.from('logs').insert({
             member_id: member.id,
             acao: 'adicao',
@@ -198,11 +198,11 @@ export async function POST() {
       results,
     });
   } catch (error: any) {
-    console.error('Erro ao executar inclusão:', error);
+    console.error('Erro ao executar inclusêo:', error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Erro ao executar inclusão',
+        error: error.message || 'Erro ao executar inclusêo',
       },
       { status: 500 }
     );

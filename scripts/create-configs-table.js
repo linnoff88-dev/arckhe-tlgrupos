@@ -10,7 +10,7 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
-console.log('Supabase URL:', process.env.NEXT_PUBLIC_SUPABASE_URL ? '✅ Configurado' : '❌ Não encontrado');
+console.log('Supabase URL:', process.env.NEXT_PUBLIC_SUPABASE_URL ? '✅ Configurado' : '❌ Nêo encontrado');
 
 async function createConfigsTable() {
   console.log('🔧 Criando tabela configs...\n');
@@ -30,13 +30,13 @@ async function createConfigsTable() {
         CREATE INDEX IF NOT EXISTS idx_configs_chave ON configs(chave);
 
         COMMENT ON TABLE configs IS 'Tabela de configurações do sistema';
-        COMMENT ON COLUMN configs.chave IS 'Chave única da configuração';
-        COMMENT ON COLUMN configs.valor IS 'Valor da configuração';
+        COMMENT ON COLUMN configs.chave IS 'Chave única da configuraçêo';
+        COMMENT ON COLUMN configs.valor IS 'Valor da configuraçêo';
       `
     });
 
     if (error) {
-      // Se não tiver a função exec_sql, tentar direto
+      // Se nêo tiver a funçêo exec_sql, tentar direto
       console.log('⚠️  Tentando criar tabela diretamente...');
 
       const { error: directError } = await supabase
@@ -65,8 +65,8 @@ CREATE INDEX IF NOT EXISTS idx_configs_chave ON configs(chave);
 
     console.log('✅ Tabela configs criada/verificada com sucesso!');
 
-    // Inserir configurações padrão
-    console.log('\n📝 Inserindo configurações padrão...\n');
+    // Inserir configurações padrêo
+    console.log('\n📝 Inserindo configurações padrêo...\n');
 
     const defaultConfigs = [
       { chave: 'bot_auto_cadastro_entrar', valor: 'false' },
@@ -91,8 +91,8 @@ CREATE INDEX IF NOT EXISTS idx_configs_chave ON configs(chave);
       }
     }
 
-    console.log('\n✅ Configurações padrão inseridas!');
-    console.log('\n🎉 Migração concluída com sucesso!\n');
+    console.log('\n✅ Configurações padrêo inseridas!');
+    console.log('\n🎉 Migraçêo concluída com sucesso!\n');
 
   } catch (error) {
     console.error('\n❌ Erro ao criar tabela:', error.message);

@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
     const groupId = process.env.TELEGRAM_GROUP_ID;
 
     if (!groupId) {
-      throw new Error('TELEGRAM_GROUP_ID não configurado');
+      throw new Error('TELEGRAM_GROUP_ID nêo configurado');
     }
 
     const body = await request.json();
@@ -19,13 +19,13 @@ export async function POST(request: NextRequest) {
     let inviteLink;
 
     // Sempre gerar link único (member_limit = 1)
-    // Não precisa de telegram_user_id para isso!
+    // Nêo precisa de telegram_user_id para isso!
     inviteLink = await bot.telegram.createChatInviteLink(groupId, {
       expire_date: Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60, // 7 dias
       member_limit: 1, // Apenas 1 pessoa pode usar
     });
 
-    // Salvar link no membro (para vinculação posterior)
+    // Salvar link no membro (para vinculaçêo posterior)
     if (member_id) {
       await supabase
         .from('members')
@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
     const groupId = process.env.TELEGRAM_GROUP_ID;
 
     if (!groupId) {
-      throw new Error('TELEGRAM_GROUP_ID não configurado');
+      throw new Error('TELEGRAM_GROUP_ID nêo configurado');
     }
 
     // Gerar link de convite

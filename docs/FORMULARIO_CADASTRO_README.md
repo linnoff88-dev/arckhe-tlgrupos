@@ -9,23 +9,23 @@ Formulário completo com os seguintes campos:
 
 #### Campos Obrigatórios (*)
 - **Nome Completo** - Campo de texto
-- **Email** - Validação de formato de email
+- **Email** - Validaçêo de formato de email
 - **Telefone** - Campo de telefone
 
 #### Campos Opcionais
 - **Cidade** - Campo de texto
 - **UF** - Select com todos os estados brasileiros
 - **Data de Nascimento** - Campo de data
-- **Nicho / Área de Atuação** - Campo de texto
+- **Nicho / Área de Atuaçêo** - Campo de texto
 - **Principais Interesses** - Textarea (área de texto grande)
 - **Grupo Favorito** - Campo de texto
 
 ### 2. API de Cadastro: `/api/cadastro`
 **Arquivo:** `src/app/api/cadastro/route.ts`
 
-- ✅ Validação de dados com Zod
+- ✅ Validaçêo de dados com Zod
 - ✅ Salva em `cadastros_pendentes`
-- ✅ Registra log da ação
+- ✅ Registra log da açêo
 - ✅ Retorna sucesso/erro
 
 ### 3. Migrações do Banco de Dados
@@ -80,7 +80,7 @@ O formulário já está disponível em:
 │                                      │
 │  Nome Completo *                    │
 │  ┌──────────────────────────────┐  │
-│  │ João da Silva                │  │
+│  │ Joêo da Silva                │  │
 │  └──────────────────────────────┘  │
 │                                      │
 │  Email *          Telefone *        │
@@ -98,7 +98,7 @@ O formulário já está disponível em:
 │  │ 📅             │                 │
 │  └────────────────┘                 │
 │                                      │
-│  Nicho / Área de Atuação           │
+│  Nicho / Área de Atuaçêo           │
 │  ┌──────────────────────────────┐  │
 │  │                              │  │
 │  └──────────────────────────────┘  │
@@ -125,7 +125,7 @@ O formulário já está disponível em:
 - ✨ Design moderno com gradiente azul
 - 📱 Responsivo (funciona em mobile)
 - 🎯 Ícones para cada campo
-- ✅ Validação em tempo real
+- ✅ Validaçêo em tempo real
 - 🔄 Feedback visual (loading states)
 - 💚 Mensagem de sucesso
 - ⚠️ Tratamento de erros
@@ -164,11 +164,11 @@ src/app/api/cadastro/
   └── route.ts                              ✅ Nova API
 
 supabase/migrations/
-  ├── 018_add_user_profile_fields.sql       ✅ Nova migração
-  └── 019_add_profile_fields_to_cadastros.sql ✅ Nova migração
+  ├── 018_add_user_profile_fields.sql       ✅ Nova migraçêo
+  └── 019_add_profile_fields_to_cadastros.sql ✅ Nova migraçêo
 
 EXECUTAR_MIGRACOES_FORMULARIO.sql           ✅ SQL consolidado
-FORMULARIO_CADASTRO_README.md                ✅ Esta documentação
+FORMULARIO_CADASTRO_README.md                ✅ Esta documentaçêo
 ```
 
 ## 🧪 Como Testar
@@ -207,7 +207,7 @@ Vá em `cadastros_pendentes` e veja os registros.
 - ✅ UF: exatamente 2 caracteres (se preenchido)
 - ✅ Data nascimento: formato de data válido
 
-## 🚨 AÇÃO NECESSÁRIA
+## 🚨 AÇêO NECESSÁRIA
 
 **ANTES DE TESTAR, EXECUTE:**
 
@@ -220,7 +220,7 @@ Vá em `cadastros_pendentes` e veja os registros.
 
 - [x] Página de cadastro criada
 - [x] API implementada
-- [x] Validação de dados
+- [x] Validaçêo de dados
 - [x] Migrações SQL criadas
 - [x] Interface responsiva
 - [x] Tratamento de erros

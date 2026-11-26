@@ -1,6 +1,6 @@
 // Types e Interfaces do TLGrupos
 
-// Status do membro no sistema (não confundir com vencimento)
+// Status do membro no sistema (nêo confundir com vencimento)
 // 'vencido' é calculado dinamicamente baseado em data_vencimento < NOW()
 export type MemberStatus = 'ativo' | 'removido' | 'pausado' | 'erro_remocao';
 

@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
     const nomeCliente = nomeMatch ? nomeMatch[1].trim() : null;
 
     if (!nomeCliente) {
-      console.log('Assunto do email não segue o padrão esperado');
+      console.log('Assunto do email nêo segue o padrêo esperado');
       return NextResponse.json({
         success: false,
         error: 'Assunto deve ser: Cadastro - Seu Nome',
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       console.log('Nenhum cadastro encontrado para:', nomeCliente);
       return NextResponse.json({
         success: false,
-        error: 'Cadastro não encontrado',
+        error: 'Cadastro nêo encontrado',
       });
     }
 

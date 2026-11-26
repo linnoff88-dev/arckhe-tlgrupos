@@ -1,13 +1,13 @@
 # 📊 TLGrupos - Sistema Atual Completo
 
 **Data de Análise:** 2025-12-03
-**Versão:** Estado Atual
+**Versêo:** Estado Atual
 
 ---
 
-## 🎯 VISÃO GERAL
+## 🎯 VISêO GERAL
 
-O **TLGrupos** é um sistema completo para gerenciar membros de grupos Telegram com controle de acesso por tempo, pagamentos, notificações automáticas e remoção de membros vencidos.
+O **TLGrupos** é um sistema completo para gerenciar membros de grupos Telegram com controle de acesso por tempo, pagamentos, notificações automáticas e remoçêo de membros vencidos.
 
 ---
 
@@ -62,7 +62,7 @@ O **TLGrupos** é um sistema completo para gerenciar membros de grupos Telegram 
 ✅ plans                    -- Planos de assinatura
 ✅ payments                 -- Pagamentos registrados
 ✅ forma_pagamentos         -- Formas de pagamento
-✅ cadastros_pendentes      -- Cadastros aguardando aprovação
+✅ cadastros_pendentes      -- Cadastros aguardando aprovaçêo
 ✅ logs                     -- Auditoria de todas ações
 ✅ config                   -- Configurações do sistema
 ✅ invites                  -- Convites gerados
@@ -189,7 +189,7 @@ CREATE TABLE members (
 │ 3. TELEGRAM envia evento ao bot             │
 │    new_chat_members: [{                     │
 │      id: 123456789,                         │
-│      first_name: "João"                     │
+│      first_name: "Joêo"                     │
 │    }]                                       │
 │    invite_link: "https://t.me/+ABC123"      │
 └─────────────────────────────────────────────┘
@@ -197,14 +197,14 @@ CREATE TABLE members (
 ┌─────────────────────────────────────────────┐
 │ 4. BOT processa entrada                     │
 │    - Busca por telegram_user_id             │
-│    - Se não achar, busca por username       │
-│    - Se não achar, busca por invite_link    │
+│    - Se nêo achar, busca por username       │
+│    - Se nêo achar, busca por invite_link    │
 │    - Atualiza: no_grupo = true              │
 │    - Vincula telegram_user_id               │
 └─────────────────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────┐
-│ 5. SE NÃO ENCONTRAR: Auto-cadastra          │
+│ 5. SE NêO ENCONTRAR: Auto-cadastra          │
 │    - Cria membro no banco                   │
 │    - data_vencimento = NOW() + 30 dias      │
 │    - status = 'ativo'                       │
@@ -250,11 +250,11 @@ CREATE TABLE members (
 
 ---
 
-### **3. SISTEMA DE REMOÇÃO AUTOMÁTICA**
+### **3. SISTEMA DE REMOÇêO AUTOMÁTICA**
 
 #### **Arquivo:** `src/services/cron-service.ts`
 
-#### **Função:** `removeExpiredMembers()`
+#### **Funçêo:** `removeExpiredMembers()`
 
 ```typescript
 // Busca membros ATIVOS com data vencida
@@ -266,7 +266,7 @@ WHERE status = 'ativo'
 1. Remove do Telegram (banChatMember + unbanChatMember)
 2. Atualiza status = 'removido' (se sucesso)
 3. OU status = 'erro_remocao' (se falhar)
-4. Registra log da ação
+4. Registra log da açêo
 ```
 
 #### **Endpoint Cron:**
@@ -295,7 +295,7 @@ curl -X POST http://localhost:3000/api/cron/remove-expired \
 
 #### **Arquivo:** `src/services/notification-service.ts`
 
-#### **Função:** Enviar notificações antes do vencimento
+#### **Funçêo:** Enviar notificações antes do vencimento
 
 ```typescript
 // Busca membros que vencem em X dias
@@ -358,7 +358,7 @@ Authorization: Bearer {CRON_SECRET}
 1. Pessoa entra no grupo (via link genérico ou outro)
 2. Bot recebe evento new_chat_members
 3. Bot busca membro no banco
-4. SE NÃO ENCONTRAR:
+4. SE NêO ENCONTRAR:
    - Cria cadastro automático
    - data_vencimento = NOW() + 30 dias
    - status = 'ativo'
@@ -386,7 +386,7 @@ Authorization: Bearer {CRON_SECRET}
 
 ---
 
-#### **FLUXO D: Remoção Automática**
+#### **FLUXO D: Remoçêo Automática**
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -451,7 +451,7 @@ Authorization: Bearer {CRON_SECRET}
 ## 📊 PÁGINAS DO DASHBOARD
 
 ```
-✅ /dashboard                    -- Visão geral + estatísticas
+✅ /dashboard                    -- Visêo geral + estatísticas
 ✅ /dashboard/members            -- Lista de membros
 ✅ /dashboard/new                -- Adicionar membro
 ✅ /dashboard/cadastros          -- Cadastros pendentes
@@ -459,7 +459,7 @@ Authorization: Bearer {CRON_SECRET}
 ✅ /dashboard/pagamentos-*       -- Sistema de pagamentos
 ✅ /dashboard/grupos             -- Gerenciar grupos
 ✅ /dashboard/convites           -- Gerenciar convites
-✅ /dashboard/auto-removal       -- Config remoção automática
+✅ /dashboard/auto-removal       -- Config remoçêo automática
 ✅ /dashboard/notifications      -- Config notificações
 ✅ /dashboard/stats              -- Estatísticas detalhadas
 ✅ /dashboard/sync               -- Sincronizar membros
@@ -530,8 +530,8 @@ POST   /api/webhook               -- Webhook Telegram
 ```bash
 # Desenvolvimento
 npm run dev                    # Inicia servidor (porta 3000)
-npm run build                  # Build de produção
-npm run start                  # Inicia produção
+npm run build                  # Build de produçêo
+npm run start                  # Inicia produçêo
 
 # Cron Jobs
 npm run cron:check-expired     # Remove membros vencidos
@@ -542,7 +542,7 @@ npm run cron:process-payments  # Processa pagamentos
 npm run start:bot              # Inicia bot (polling)
 npm run setup:bot              # Configura bot
 
-# Sincronização
+# Sincronizaçêo
 npm run sync:members           # Sincroniza membros do Telegram
 npm run get-group-id           -- Pega ID do grupo
 npm run get-updates            -- Ver atualizações do bot
@@ -562,22 +562,22 @@ npm run get-updates            -- Ver atualizações do bot
 
 ### ✅ **Controle de Acesso**
 - Data de vencimento
-- Remoção automática quando vence
+- Remoçêo automática quando vence
 - Status: ativo, removido, pausado, erro_remocao
-- Flag `no_grupo` (está no grupo ou não)
+- Flag `no_grupo` (está no grupo ou nêo)
 
 ### ✅ **Links de Convite**
 - Gerar link único (member_limit: 1)
 - Gerar link genérico (ilimitado)
-- Expiração automática
+- Expiraçêo automática
 - Rastreamento de uso
 - Revogar links
 
 ### ✅ **Códigos de Acesso (Tokens)**
 - Gerar token texto (ex: ABC123XYZ)
 - Comando /entrar TOKEN no bot
-- Validação de uso único
-- Verificação de expiração
+- Validaçêo de uso único
+- Verificaçêo de expiraçêo
 
 ### ✅ **Sistema de Pagamentos**
 - Gerar QR Code PIX
@@ -627,7 +627,7 @@ npm run get-updates            -- Ver atualizações do bot
 
 ### **Sistema de Códigos Promocionais**
 ```
-❌ Não implementado ainda
+❌ Nêo implementado ainda
 
 Faltaria:
 - Tabela invite_codes
@@ -637,7 +637,7 @@ Faltaria:
 - Estatísticas de uso por código
 ```
 
-### **Automação Completa de Cron**
+### **Automaçêo Completa de Cron**
 ```
 ⚠️ Parcialmente implementado
 
@@ -652,10 +652,10 @@ Falta:
 
 ### **Webhook do Telegram**
 ```
-⚠️ Bot usa polling, não webhook
+⚠️ Bot usa polling, nêo webhook
 
 Atual: bot.launch() (polling)
-Ideal: Webhook (mais eficiente em produção)
+Ideal: Webhook (mais eficiente em produçêo)
 ```
 
 ### **Testes Automatizados**
@@ -664,13 +664,13 @@ Ideal: Webhook (mais eficiente em produção)
 
 Faltaria:
 - Testes unitários
-- Testes de integração
+- Testes de integraçêo
 - Testes E2E
 ```
 
-### **Documentação de API**
+### **Documentaçêo de API**
 ```
-⚠️ Documentação parcial
+⚠️ Documentaçêo parcial
 
 Tem: README básico
 Falta: Swagger/OpenAPI, exemplos de uso
@@ -678,43 +678,43 @@ Falta: Swagger/OpenAPI, exemplos de uso
 
 ---
 
-## 🚀 FLUXO COMPLETO: Do Cadastro à Remoção
+## 🚀 FLUXO COMPLETO: Do Cadastro à Remoçêo
 
 ```
 DIA 0 - Cadastro
 ├─ Admin cria membro no dashboard
 ├─ Sistema gera invite_link único
-├─ Admin envia link para João
-└─ João clica e entra no grupo
+├─ Admin envia link para Joêo
+└─ Joêo clica e entra no grupo
     └─ Bot detecta e vincula telegram_user_id
 
-DIA 7 - Primeira Notificação
+DIA 7 - Primeira Notificaçêo
 └─ Cron roda: send-notifications
-    └─ João recebe: "Seu acesso vence em 23 dias"
+    └─ Joêo recebe: "Seu acesso vence em 23 dias"
 
-DIA 23 - Segunda Notificação
+DIA 23 - Segunda Notificaçêo
 └─ Cron roda: send-notifications
-    └─ João recebe: "Seu acesso vence em 7 dias"
+    └─ Joêo recebe: "Seu acesso vence em 7 dias"
 
-DIA 27 - Terceira Notificação
+DIA 27 - Terceira Notificaçêo
 └─ Cron roda: send-notifications
-    └─ João recebe: "Seu acesso vence em 3 dias"
+    └─ Joêo recebe: "Seu acesso vence em 3 dias"
 
-DIA 29 - Quarta Notificação
+DIA 29 - Quarta Notificaçêo
 └─ Cron roda: send-notifications
-    └─ João recebe: "Seu acesso vence em 1 dia"
+    └─ Joêo recebe: "Seu acesso vence em 1 dia"
 
 DIA 30 - Vencimento
 └─ Cron roda: remove-expired
-    ├─ Sistema remove João do grupo
+    ├─ Sistema remove Joêo do grupo
     ├─ Status = 'removido'
-    └─ João não consegue mais ver mensagens
+    └─ Joêo nêo consegue mais ver mensagens
 
-DIA 31+ - Renovação (se pagar)
-└─ João paga novamente
+DIA 31+ - Renovaçêo (se pagar)
+└─ Joêo paga novamente
     ├─ Admin aprova pagamento
     ├─ Sistema gera novo invite_link
-    ├─ João entra de novo
+    ├─ Joêo entra de novo
     └─ Nova data_vencimento = HOJE + 30 dias
 ```
 
@@ -725,7 +725,7 @@ DIA 31+ - Renovação (se pagar)
 ### **O sistema TEM:**
 
 ✅ Gerenciamento completo de membros
-✅ Controle de vencimento e remoção automática
+✅ Controle de vencimento e remoçêo automática
 ✅ Bot Telegram funcional com comandos
 ✅ Sistema de pagamentos e planos
 ✅ Notificações automáticas
@@ -735,13 +735,13 @@ DIA 31+ - Renovação (se pagar)
 ✅ Suporte a múltiplos grupos
 ✅ Links únicos e tokens de acesso
 
-### **O sistema NÃO TEM:**
+### **O sistema NêO TEM:**
 
 ❌ Sistema avançado de códigos promocionais
 ❌ Cron jobs configurados automaticamente
 ❌ Webhook do Telegram (usa polling)
 ❌ Testes automatizados
-❌ Documentação de API (Swagger)
+❌ Documentaçêo de API (Swagger)
 ❌ Relatórios avançados
 
 ### **Ponto Crítico:**

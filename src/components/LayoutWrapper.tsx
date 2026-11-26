@@ -16,7 +16,7 @@ const publicRoutes = [
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
-  // Verificar se é rota pública (não deve mostrar Sidebar)
+  // Verificar se é rota pública (nêo deve mostrar Sidebar)
   const isPublicRoute = publicRoutes.some(route => pathname.startsWith(route));
 
   if (isPublicRoute) {

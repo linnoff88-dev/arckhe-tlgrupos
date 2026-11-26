@@ -6,11 +6,11 @@
 Error: listen EADDRINUSE: address already in use :::3000
 ```
 
-A porta 3000 está ocupada e o PM2 não consegue iniciar o dashboard.
+A porta 3000 está ocupada e o PM2 nêo consegue iniciar o dashboard.
 
 ---
 
-## ✅ Solução Rápida
+## ✅ Soluçêo Rápida
 
 ### Passo 1: Parar TUDO no PM2
 
@@ -31,7 +31,7 @@ lsof -ti:3000 | xargs kill -9
 lsof -i:3000
 ```
 
-Se não retornar nada, a porta está livre! ✅
+Se nêo retornar nada, a porta está livre! ✅
 
 ### Passo 4: Iniciar novamente
 

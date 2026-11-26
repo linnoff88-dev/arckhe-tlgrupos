@@ -26,7 +26,7 @@ if [ -f ".env.local" ]; then
         fi
     done
 else
-    echo "   ❌ Arquivo .env.local NÃO EXISTE"
+    echo "   ❌ Arquivo .env.local NêO EXISTE"
 fi
 
 echo ""
@@ -37,7 +37,7 @@ NODE_VERSION=$(node --version 2>/dev/null)
 if [ $? -eq 0 ]; then
     echo "   ✅ Node.js ${NODE_VERSION}"
 else
-    echo "   ❌ Node.js não instalado"
+    echo "   ❌ Node.js nêo instalado"
 fi
 
 echo ""
@@ -49,7 +49,7 @@ if [ -d "node_modules" ]; then
     PACKAGE_COUNT=$(find node_modules -maxdepth 1 -type d | wc -l)
     echo "   📊 ${PACKAGE_COUNT} pacotes instalados"
 else
-    echo "   ❌ node_modules NÃO EXISTE - Execute: npm install"
+    echo "   ❌ node_modules NêO EXISTE - Execute: npm install"
 fi
 
 echo ""
@@ -61,7 +61,7 @@ if [ -d ".next" ]; then
     BUILD_TIME=$(stat -c %y .next 2>/dev/null || stat -f "%Sm" .next 2>/dev/null)
     echo "   🕐 Último build: ${BUILD_TIME}"
 else
-    echo "   ❌ Diretório .next NÃO EXISTE - Execute: npm run build"
+    echo "   ❌ Diretório .next NêO EXISTE - Execute: npm run build"
 fi
 
 echo ""
@@ -84,12 +84,12 @@ if [ -f "logs/nextjs.log" ]; then
     echo "   --- logs/nextjs.log (últimas 10 linhas) ---"
     tail -10 logs/nextjs.log | sed 's/^/   /'
 else
-    echo "   ⚠️  logs/nextjs.log não existe"
+    echo "   ⚠️  logs/nextjs.log nêo existe"
 fi
 
 echo ""
 
-# 7. Testar conexão Supabase
+# 7. Testar conexêo Supabase
 echo "🔌 Testando variáveis de ambiente..."
 if [ -f ".env.local" ]; then
     source .env.local 2>/dev/null
@@ -97,13 +97,13 @@ if [ -f ".env.local" ]; then
     if [ ! -z "$NEXT_PUBLIC_SUPABASE_URL" ]; then
         echo "   Supabase URL: ${NEXT_PUBLIC_SUPABASE_URL:0:30}..."
     else
-        echo "   ❌ NEXT_PUBLIC_SUPABASE_URL não definida"
+        echo "   ❌ NEXT_PUBLIC_SUPABASE_URL nêo definida"
     fi
 
     if [ ! -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
         echo "   ✅ Service Role Key definida"
     else
-        echo "   ❌ SUPABASE_SERVICE_ROLE_KEY não definida"
+        echo "   ❌ SUPABASE_SERVICE_ROLE_KEY nêo definida"
     fi
 fi
 

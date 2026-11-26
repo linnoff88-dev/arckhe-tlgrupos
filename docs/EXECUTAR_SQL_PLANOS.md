@@ -93,15 +93,15 @@ ON CONFLICT DO NOTHING;
 
 ## ✅ APÓS EXECUTAR
 
-1. A tabela `plans` será criada com 4 planos padrão
+1. A tabela `plans` será criada com 4 planos padrêo
 2. Acesse: http://localhost:3020/dashboard/planos
 3. Você verá os planos listados e poderá criar/editar novos
 
 ---
 
-## 🎯 PLANOS PADRÃO CRIADOS
+## 🎯 PLANOS PADRêO CRIADOS
 
-| Nome | Valor | Duração | Descrição |
+| Nome | Valor | Duraçêo | Descriçêo |
 |------|-------|---------|-----------|
 | Mensal | R$ 29,90 | 30 dias | Acesso por 30 dias |
 | Trimestral | R$ 76,90 | 90 dias | Acesso por 90 dias (economia de 15%) |

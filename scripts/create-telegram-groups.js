@@ -20,7 +20,7 @@ async function createTables() {
       .limit(1);
 
     if (testError && testError.message.includes('does not exist')) {
-      console.log('❌ Tabela não existe no banco.');
+      console.log('❌ Tabela nêo existe no banco.');
       console.log('\n📋 Execute o SQL abaixo no Supabase SQL Editor:');
       console.log('https://supabase.com/dashboard/project/xetowlvhhnxewvglxklo/sql/new');
       console.log('\n');
@@ -51,7 +51,7 @@ BEFORE UPDATE ON telegram_groups
 FOR EACH ROW
 EXECUTE FUNCTION update_updated_at_column();
 
--- Inserir grupo padrão
+-- Inserir grupo padrêo
 INSERT INTO telegram_groups (nome, telegram_group_id, descricao, ativo, auto_removal_enabled)
 VALUES (
   'Grupo Principal',
@@ -107,7 +107,7 @@ ON CONFLICT (member_id, group_id) DO NOTHING;
 
     console.log('✅ Tabela já existe!');
 
-    // Verificar se tem o grupo padrão
+    // Verificar se tem o grupo padrêo
     const { data: groups, error: groupError } = await supabase
       .from('telegram_groups')
       .select('*');

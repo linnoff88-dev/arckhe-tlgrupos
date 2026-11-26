@@ -229,14 +229,14 @@ export default function RegisterPixBancoPage() {
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
                 <h3 className="font-bold text-blue-900 mb-3 flex items-center gap-2">
                   <Inbox className="w-5 h-5" />
-                  Validação Automática
+                  Validaçêo Automática
                 </h3>
                 <div className="text-sm text-blue-800 space-y-2">
                   <p>✨ <strong>Processamento totalmente automático!</strong></p>
-                  <p>• Quando você fizer o pagamento, o banco enviará um email de confirmação automaticamente</p>
+                  <p>• Quando você fizer o pagamento, o banco enviará um email de confirmaçêo automaticamente</p>
                   <p>• Nosso sistema recebe e processa esse email do banco</p>
                   <p>• O pagamento é validado automaticamente</p>
-                  <p>• Você receberá o link de acesso sem nenhuma ação manual</p>
+                  <p>• Você receberá o link de acesso sem nenhuma açêo manual</p>
                   <p className="pt-2 font-semibold">⏱️ Tempo estimado: 5 a 15 minutos após o pagamento</p>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function RegisterPixBancoPage() {
               </h2>
 
               <p className="text-gray-600 mb-8">
-                Nosso sistema está monitorando os emails do banco automaticamente. Assim que recebermos a confirmação do pagamento, você receberá o link de acesso.
+                Nosso sistema está monitorando os emails do banco automaticamente. Assim que recebermos a confirmaçêo do pagamento, você receberá o link de acesso.
               </p>
 
               <div className="bg-teal-50 border border-teal-200 rounded-lg p-6 mb-6">
@@ -280,7 +280,7 @@ export default function RegisterPixBancoPage() {
                   <h3 className="font-bold text-teal-900">Como Funciona</h3>
                 </div>
                 <ol className="text-sm text-teal-800 space-y-2 text-left">
-                  <li>1. Banco envia email de confirmação → <strong>Automático</strong></li>
+                  <li>1. Banco envia email de confirmaçêo → <strong>Automático</strong></li>
                   <li>2. Sistema processa o email → <strong>Automático</strong></li>
                   <li>3. Pagamento é validado → <strong>Automático</strong></li>
                   <li>4. Link é gerado e enviado → <strong>Automático</strong></li>
@@ -295,7 +295,7 @@ export default function RegisterPixBancoPage() {
                   ⏱️ Tempo estimado: 5 a 15 minutos
                 </p>
                 <p className="text-sm text-green-800 mt-2">
-                  🤖 Processo 100% automático - sem intervenção humana
+                  🤖 Processo 100% automático - sem intervençêo humana
                 </p>
               </div>
             </div>

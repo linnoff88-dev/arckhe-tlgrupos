@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
 
     if (!titulo || !mensagem) {
       return NextResponse.json(
-        { error: 'Título e mensagem são obrigatórios' },
+        { error: 'Título e mensagem sêo obrigatórios' },
         { status: 400 }
       );
     }
@@ -127,7 +127,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Registrar log da ação
+    // Registrar log da açêo
     await supabase.from('logs').insert({
       acao: 'broadcast',
       detalhes: {

@@ -8,14 +8,14 @@ source /var/www/TLGrupos/.env.local
 
 # Verificar se CRON_SECRET existe
 if [ -z "$CRON_SECRET" ]; then
-    echo "[$(date)] ERRO: CRON_SECRET não configurado no .env.local"
+    echo "[$(date)] ERRO: CRON_SECRET nêo configurado no .env.local"
     exit 1
 fi
 
-# Endpoint da aplicação
+# Endpoint da aplicaçêo
 URL="http://localhost:3000/api/cron/process-approved-payments"
 
-# Executar requisição
+# Executar requisiçêo
 echo "[$(date)] Iniciando processamento de pagamentos sem link..."
 
 RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "$URL" \

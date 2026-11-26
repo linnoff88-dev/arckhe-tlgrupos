@@ -1,26 +1,26 @@
-# 📚 Índice de Documentação - TLGrupos
+# 📚 Índice de Documentaçêo - TLGrupos
 
-Este diretório contém toda a documentação técnica e guias do sistema TLGrupos.
+Este diretório contém toda a documentaçêo técnica e guias do sistema TLGrupos.
 
-## 📋 Estrutura da Documentação
+## 📋 Estrutura da Documentaçêo
 
-### 🚀 **Configuração e Deploy**
-- [SETUP.md](./SETUP.md) - Guia de configuração inicial do projeto
-- [DOCKER.md](./DOCKER.md) - Configuração e uso com Docker
-- [INSTALL-COMPARISON.md](./INSTALL-COMPARISON.md) - Comparação de métodos de instalação
+### 🚀 **Configuraçêo e Deploy**
+- [SETUP.md](./SETUP.md) - Guia de configuraçêo inicial do projeto
+- [DOCKER.md](./DOCKER.md) - Configuraçêo e uso com Docker
+- [INSTALL-COMPARISON.md](./INSTALL-COMPARISON.md) - Comparaçêo de métodos de instalaçêo
 
 ### 🤖 **Bot do Telegram**
 - [COMO_USAR_O_BOT.md](./COMO_USAR_O_BOT.md) - Guia de uso do bot
 - [COMO_ADICIONAR_BOT_EM_GRUPOS.md](./COMO_ADICIONAR_BOT_EM_GRUPOS.md) - Como adicionar o bot em grupos
-- [CONFIGURAR_MULTIPLOS_GRUPOS.md](./CONFIGURAR_MULTIPLOS_GRUPOS.md) - Configuração de múltiplos grupos simultaneamente
+- [CONFIGURAR_MULTIPLOS_GRUPOS.md](./CONFIGURAR_MULTIPLOS_GRUPOS.md) - Configuraçêo de múltiplos grupos simultaneamente
 - [GUIA_RAPIDO_ALTERAR_GRUPOS.md](./GUIA_RAPIDO_ALTERAR_GRUPOS.md) - ⚡ Checklist rápido para alterar grupos
 - [AUTO_REGISTRO_TELEGRAM_COMPLETO.md](./AUTO_REGISTRO_TELEGRAM_COMPLETO.md) - Sistema de auto-registro
 - [COMANDO_CADASTRO_TELEGRAM.md](./COMANDO_CADASTRO_TELEGRAM.md) - Comandos de cadastro
-- [VINCULACAO_TELEGRAM_ID.md](./VINCULACAO_TELEGRAM_ID.md) - Vinculação de IDs do Telegram
-- [REATIVACAO_AUTOMATICA.md](./REATIVACAO_AUTOMATICA.md) - Reativação automática de membros removidos
+- [VINCULACAO_TELEGRAM_ID.md](./VINCULACAO_TELEGRAM_ID.md) - Vinculaçêo de IDs do Telegram
+- [REATIVACAO_AUTOMATICA.md](./REATIVACAO_AUTOMATICA.md) - Reativaçêo automática de membros removidos
 
 ### 💰 **Sistema de Pagamentos**
-- [COMO_FUNCIONAM_OS_PAGAMENTOS.md](./COMO_FUNCIONAM_OS_PAGAMENTOS.md) - Visão geral do sistema
+- [COMO_FUNCIONAM_OS_PAGAMENTOS.md](./COMO_FUNCIONAM_OS_PAGAMENTOS.md) - Visêo geral do sistema
 - [FLUXO_PIX_COMPLETO.md](./FLUXO_PIX_COMPLETO.md) - Fluxo completo de pagamentos PIX
 - [PROCESSAR_COMPROVANTES_EMAIL.md](./PROCESSAR_COMPROVANTES_EMAIL.md) - Processamento de comprovantes
 
@@ -28,16 +28,16 @@ Este diretório contém toda a documentação técnica e guias do sistema TLGrup
 - [FORMULARIO_CADASTRO_README.md](./FORMULARIO_CADASTRO_README.md) - Formulário público de cadastro
 
 ### 🔗 **Links e Convites**
-- [CONFIGURAR_LINK_GRUPO.md](./CONFIGURAR_LINK_GRUPO.md) - Configuração de links de grupo
-- [CONFIGURAR_WEBHOOK_REVOGACAO.md](./CONFIGURAR_WEBHOOK_REVOGACAO.md) - Webhook de revogação
+- [CONFIGURAR_LINK_GRUPO.md](./CONFIGURAR_LINK_GRUPO.md) - Configuraçêo de links de grupo
+- [CONFIGURAR_WEBHOOK_REVOGACAO.md](./CONFIGURAR_WEBHOOK_REVOGACAO.md) - Webhook de revogaçêo
 
 ### 📧 **Email**
-- [CONFIGURAR_EMAIL.md](./CONFIGURAR_EMAIL.md) - Configuração de email
+- [CONFIGURAR_EMAIL.md](./CONFIGURAR_EMAIL.md) - Configuraçêo de email
 - [CONFIGURAR_EMAIL_PERSONALIZADO.md](./CONFIGURAR_EMAIL_PERSONALIZADO.md) - Email personalizado
 
 ### 🗄️ **Banco de Dados**
 - [ATUALIZAR_BANCO_SUPABASE.md](./ATUALIZAR_BANCO_SUPABASE.md) - Atualizar banco no Supabase
-- [README_MIGRACAO_BANCO.md](./README_MIGRACAO_BANCO.md) - Migração de banco de dados
+- [README_MIGRACAO_BANCO.md](./README_MIGRACAO_BANCO.md) - Migraçêo de banco de dados
 - [CORRIGIR_DASHBOARD_STATS.md](./CORRIGIR_DASHBOARD_STATS.md) - ✅ Corrigir estatísticas do dashboard
 - [PROBLEMA_ESTATISTICAS.md](./PROBLEMA_ESTATISTICAS.md) - Diagnóstico de problemas com estatísticas
 - [EXECUTAR_SQL_CADASTROS_PENDENTES.md](./EXECUTAR_SQL_CADASTROS_PENDENTES.md) - SQL para cadastros pendentes
@@ -45,16 +45,16 @@ Este diretório contém toda a documentação técnica e guias do sistema TLGrup
 - [EXECUTAR_SQL_INVITE_LINK.md](./EXECUTAR_SQL_INVITE_LINK.md) - SQL para links de convite
 - [EXECUTAR_SQL_PLAN_ID.md](./EXECUTAR_SQL_PLAN_ID.md) - SQL para IDs de planos
 
-### 🔄 **Sincronização e Automação**
-- [SYNC-MEMBERS.md](./SYNC-MEMBERS.md) - Sincronização de membros
-- [CRON_GRATUITO.md](./CRON_GRATUITO.md) - Configuração de cron jobs gratuitos
+### 🔄 **Sincronizaçêo e Automaçêo**
+- [SYNC-MEMBERS.md](./SYNC-MEMBERS.md) - Sincronizaçêo de membros
+- [CRON_GRATUITO.md](./CRON_GRATUITO.md) - Configuraçêo de cron jobs gratuitos
 
 ### 📊 **Estatísticas e Monitoramento**
 - [COMO_ATUALIZAR_STATS.md](./COMO_ATUALIZAR_STATS.md) - Atualizar estatísticas
 
 ### 🔧 **API e Serviços**
-- [API.md](./API.md) - Documentação da API
-- [CONFIGURACAO_SERVICOS.md](./CONFIGURACAO_SERVICOS.md) - Configuração de serviços
+- [API.md](./API.md) - Documentaçêo da API
+- [CONFIGURACAO_SERVICOS.md](./CONFIGURACAO_SERVICOS.md) - Configuraçêo de serviços
 - [AGENTS.md](./AGENTS.md) - Agentes do sistema
 
 ### 📈 **Status do Projeto**
@@ -62,16 +62,16 @@ Este diretório contém toda a documentação técnica e guias do sistema TLGrup
 - [STATUS_DO_PROJETO.md](./STATUS_DO_PROJETO.md) - Status geral
 - [MIGRACAO_CONCLUIDA.md](./MIGRACAO_CONCLUIDA.md) - Registro de migrações
 
-## 🗂️ Outras Pastas de Documentação
+## 🗂️ Outras Pastas de Documentaçêo
 
 - **`/sql/`** - Scripts SQL e migrações de banco de dados
   - Ver: [sql/README.md](../sql/README.md)
 
 ## 📝 Notas
 
-- Todos os arquivos estão em formato Markdown (.md)
-- Mantenha a documentação atualizada ao fazer mudanças no sistema
-- Para documentação específica de SQL, veja a pasta `/sql/`
+- Todos os arquivos estêo em formato Markdown (.md)
+- Mantenha a documentaçêo atualizada ao fazer mudanças no sistema
+- Para documentaçêo específica de SQL, veja a pasta `/sql/`
 - O README.md principal está na raiz do projeto
 
 ## 🔍 Como Usar
@@ -82,4 +82,4 @@ Este diretório contém toda a documentação técnica e guias do sistema TLGrup
 
 ---
 
-**Última atualização:** Gerado automaticamente ao organizar a documentação
+**Última atualizaçêo:** Gerado automaticamente ao organizar a documentaçêo

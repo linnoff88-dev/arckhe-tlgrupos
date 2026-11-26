@@ -19,7 +19,7 @@ npm run dev
 npm run start:bot
 ```
 
-**IMPORTANTE:** O bot precisa rodar em **modo POLLING** em desenvolvimento local (não precisa HTTPS)
+**IMPORTANTE:** O bot precisa rodar em **modo POLLING** em desenvolvimento local (nêo precisa HTTPS)
 
 ---
 
@@ -37,7 +37,7 @@ npm run start:bot
 1. Usuário digita `/cadastro` no Telegram
 2. Bot envia link personalizado
 3. Usuário clica, preenche formulário
-4. Recebe botão "ENTRAR NO GRUPO"
+4. Recebe botêo "ENTRAR NO GRUPO"
 5. **Entra automaticamente!**
 
 **Dados coletados:**
@@ -104,14 +104,14 @@ npm run start:bot
    - Marca como `no_grupo = true`
 
 2. **Alguém envia mensagem**
-   - Se não estiver cadastrado, cadastra automaticamente
-   - Silencioso (não envia mensagem)
+   - Se nêo estiver cadastrado, cadastra automaticamente
+   - Silencioso (nêo envia mensagem)
 
 ---
 
 ## 🎯 Fluxo Completo de Cadastro:
 
-### Opção A: Formulário Completo (`/cadastro`)
+### Opçêo A: Formulário Completo (`/cadastro`)
 
 ```
 Usuário digita /cadastro
@@ -127,28 +127,28 @@ Clica em "Cadastrar"
         ↓
 Sistema cria membro + gera link
         ↓
-Exibe botão "ENTRAR NO GRUPO"
+Exibe botêo "ENTRAR NO GRUPO"
         ↓
 Usuário clica
         ↓
 ENTRA NO GRUPO! ✅
 ```
 
-### Opção B: Cadastro Rápido (`/registrar`)
+### Opçêo B: Cadastro Rápido (`/registrar`)
 
 ```
 Usuário digita /registrar
         ↓
 Bot cadastra instantaneamente
         ↓
-Responde com confirmação
+Responde com confirmaçêo
         ↓
 Fim (já cadastrado)
 ```
 
 ---
 
-## ⚙️ Configuração:
+## ⚙️ Configuraçêo:
 
 ### Variáveis de Ambiente (`.env.local`):
 
@@ -169,21 +169,21 @@ SUPABASE_SERVICE_ROLE_KEY=...
 
 ## 🔧 Troubleshooting:
 
-### Bot não responde?
+### Bot nêo responde?
 
 **Verifique:**
 1. Bot está rodando? (`npm run start:bot`)
 2. Servidor está rodando? (`npm run dev`)
 3. Credenciais corretas no `.env.local`?
 
-### Usuário não consegue entrar no grupo?
+### Usuário nêo consegue entrar no grupo?
 
 **Motivos possíveis:**
-1. Link de convite não foi gerado (falta telegram_id)
-2. Migrações não foram executadas
+1. Link de convite nêo foi gerado (falta telegram_id)
+2. Migrações nêo foram executadas
 3. Problema de permissões do bot no grupo
 
-**Solução:**
+**Soluçêo:**
 - Use `/cadastro` (gera link automaticamente)
 - Execute as migrações (`EXECUTAR_MIGRACOES_FORMULARIO.sql`)
 - Certifique-se que o bot é admin do grupo
@@ -230,9 +230,9 @@ ps aux | grep "start-bot"
 
 ---
 
-## 🚀 Em Produção:
+## 🚀 Em Produçêo:
 
-### Para usar em produção com webhook (HTTPS):
+### Para usar em produçêo com webhook (HTTPS):
 
 1. Configure domínio com HTTPS
 2. Atualize `NEXTAUTH_URL` no `.env`
@@ -240,7 +240,7 @@ ps aux | grep "start-bot"
    ```bash
    node scripts/setup-telegram-webhook.js
    ```
-4. Não precisa rodar `npm run start:bot`
+4. Nêo precisa rodar `npm run start:bot`
 5. O webhook receberá as mensagens automaticamente
 
 ---

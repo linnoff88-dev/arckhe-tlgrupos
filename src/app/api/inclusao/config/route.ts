@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServiceSupabase } from '@/lib/supabase';
 
-// GET /api/inclusao/config - Busca configuração de horário
+// GET /api/inclusao/config - Busca configuraçêo de horário
 export async function GET() {
   try {
     const supabase = getServiceSupabase();
@@ -13,8 +13,8 @@ export async function GET() {
       .single();
 
     if (error && error.code !== 'PGRST116') {
-      // PGRST116 = não encontrado
-      throw new Error(`Erro ao buscar configuração: ${error.message}`);
+      // PGRST116 = nêo encontrado
+      throw new Error(`Erro ao buscar configuraçêo: ${error.message}`);
     }
 
     return NextResponse.json({
@@ -22,18 +22,18 @@ export async function GET() {
       data: data ? { horario: data.valor } : { horario: '09:00' },
     });
   } catch (error: any) {
-    console.error('Erro ao buscar configuração:', error);
+    console.error('Erro ao buscar configuraçêo:', error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Erro ao buscar configuração',
+        error: error.message || 'Erro ao buscar configuraçêo',
       },
       { status: 500 }
     );
   }
 }
 
-// POST /api/inclusao/config - Salva configuração de horário
+// POST /api/inclusao/config - Salva configuraçêo de horário
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -51,14 +51,14 @@ export async function POST(request: NextRequest) {
 
     const supabase = getServiceSupabase();
 
-    // Upsert na configuração
+    // Upsert na configuraçêo
     const { error } = await supabase
       .from('configs')
       .upsert(
         {
           chave: 'inclusao_horario',
           valor: horario,
-          descricao: 'Horário diário para inclusão automática de membros no grupo',
+          descricao: 'Horário diário para inclusêo automática de membros no grupo',
         },
         {
           onConflict: 'chave',
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
       );
 
     if (error) {
-      throw new Error(`Erro ao salvar configuração: ${error.message}`);
+      throw new Error(`Erro ao salvar configuraçêo: ${error.message}`);
     }
 
     // Registrar log
@@ -81,15 +81,15 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Configuração salva com sucesso',
+      message: 'Configuraçêo salva com sucesso',
       data: { horario },
     });
   } catch (error: any) {
-    console.error('Erro ao salvar configuração:', error);
+    console.error('Erro ao salvar configuraçêo:', error);
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Erro ao salvar configuração',
+        error: error.message || 'Erro ao salvar configuraçêo',
       },
       { status: 500 }
     );

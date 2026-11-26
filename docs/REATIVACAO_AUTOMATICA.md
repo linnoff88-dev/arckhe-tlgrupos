@@ -1,6 +1,6 @@
-# 🔄 Reativação Automática de Membros
+# 🔄 Reativaçêo Automática de Membros
 
-## 📋 Visão Geral
+## 📋 Visêo Geral
 
 Este documento explica o comportamento do sistema quando um membro **removido** entra novamente no grupo usando um link de convite.
 
@@ -10,7 +10,7 @@ Este documento explica o comportamento do sistema quando um membro **removido** 
 
 ### Quando Membro Removido Entra Novamente
 
-O sistema implementa **reativação automática**. Quando uma pessoa com `status='removido'` entra no grupo:
+O sistema implementa **reativaçêo automática**. Quando uma pessoa com `status='removido'` entra no grupo:
 
 1. ✅ **Bot detecta a entrada** via evento `new_chat_members`
 2. ✅ **Encontra registro existente** no banco de dados pelo `telegram_user_id`
@@ -18,10 +18,10 @@ O sistema implementa **reativação automática**. Quando uma pessoa com `status
 4. ✅ **Reativa automaticamente** com as seguintes ações:
    - Altera `status` de `'removido'` para `'ativo'`
    - Calcula nova `data_vencimento` (hoje + 30 dias)
-   - Reseta flags de notificação (`notificado_7dias`, `notificado_3dias`, `notificado_1dia` = false)
+   - Reseta flags de notificaçêo (`notificado_7dias`, `notificado_3dias`, `notificado_1dia` = false)
    - Atualiza `no_grupo = true`
    - Atualiza dados do Telegram (username, first_name, last_name)
-5. ✅ **Registra log** com ação `'reativacao_automatica'`
+5. ✅ **Registra log** com açêo `'reativacao_automatica'`
 6. ✅ **Envia mensagem de boas-vindas** personalizada
 
 ---
@@ -38,7 +38,7 @@ Seu acesso expira em 30 dias.
 Use /status para verificar seu cadastro.
 ```
 
-### Membro Reativado (re-entrada após remoção)
+### Membro Reativado (re-entrada após remoçêo)
 ```
 🎉 Bem-vindo(a) de volta, [Nome]!
 
@@ -52,19 +52,19 @@ Use /status para verificar seu cadastro.
 
 ## 🔐 Controle de Acesso
 
-### Por que Reativação Automática?
+### Por que Reativaçêo Automática?
 
 O controle de acesso é feito pelos **links de convite** do Telegram:
 
 1. **Admin gera link** através do dashboard
 2. **Link é único** para cada membro (ou genérico por tempo limitado)
 3. **Se pessoa tem o link**, significa que foi autorizada a entrar
-4. **Sistema confia no link** como autorização de acesso
-5. **Reativação é automática** porque o link já é a autorização
+4. **Sistema confia no link** como autorizaçêo de acesso
+5. **Reativaçêo é automática** porque o link já é a autorizaçêo
 
 ### Tipos de Link
 
-| Tipo | Descrição | Comportamento |
+| Tipo | Descriçêo | Comportamento |
 |------|-----------|---------------|
 | **Único** | Link personalizado para 1 pessoa | Expira após uso |
 | **Genérico** | Link válido por tempo limitado | Expira por tempo |
@@ -73,7 +73,7 @@ O controle de acesso é feito pelos **links de convite** do Telegram:
 
 ## 📊 Registro de Logs
 
-Todas as reativações são registradas na tabela `logs` com:
+Todas as reativações sêo registradas na tabela `logs` com:
 
 ```json
 {
@@ -97,13 +97,13 @@ Todas as reativações são registradas na tabela `logs` com:
 
 ### Cenário 1: Membro Vencido e Removido
 1. Membro vence em 21/11/2025
-2. Cron de auto-remoção remove do grupo (status = 'removido')
+2. Cron de auto-remoçêo remove do grupo (status = 'removido')
 3. Membro **paga nova mensalidade**
 4. Admin **gera novo link de convite**
 5. Membro **usa link e entra no grupo**
 6. Sistema **reativa automaticamente** (novo vencimento: 21/12/2025)
 
-### Cenário 2: Remoção Manual
+### Cenário 2: Remoçêo Manual
 1. Admin remove membro manualmente (status = 'removido')
 2. Admin **muda de ideia**
 3. Admin **gera novo link de convite**
@@ -115,7 +115,7 @@ Todas as reativações são registradas na tabela `logs` com:
 2. Sistema marca `no_grupo = false` (mas status continua 'ativo')
 3. Membro **entra novamente com mesmo link**
 4. Sistema **atualiza** `no_grupo = true`
-5. **Não renova data** (continua com mesma data de vencimento)
+5. **Nêo renova data** (continua com mesma data de vencimento)
 
 ---
 
@@ -130,7 +130,7 @@ if (existing) {
   // Verificar se o membro estava removido e precisa ser reativado
   const foiRemovido = existing.status === 'removido';
 
-  // Preparar dados de atualização
+  // Preparar dados de atualizaçêo
   const updateData: any = {
     no_grupo: true,
     telegram_user_id: member.id,
@@ -213,7 +213,7 @@ if (existing) {
             │
       ┌─────┴─────┐
       │           │
-   Existe?      Não existe
+   Existe?      Nêo existe
       │           │
       │           ▼
       │     ┌─────────────┐
@@ -242,17 +242,17 @@ if (existing) {
 
 ---
 
-## 🔧 Configuração
+## 🔧 Configuraçêo
 
 ### Variáveis de Ambiente
 
-- `DEFAULT_EXPIRY_DAYS`: Dias de acesso padrão (default: 30)
+- `DEFAULT_EXPIRY_DAYS`: Dias de acesso padrêo (default: 30)
 - `TELEGRAM_BOT_TOKEN`: Token do bot
 - `TELEGRAM_GROUP_ID`: ID do grupo (ou múltiplos separados por vírgula)
 
 ### Alterar Período de Acesso
 
-Para alterar o período padrão de 30 dias, modifique a constante em `/src/lib/telegram-webhook.ts`:
+Para alterar o período padrêo de 30 dias, modifique a constante em `/src/lib/telegram-webhook.ts`:
 
 ```typescript
 const DEFAULT_EXPIRY_DAYS = 30; // Alterar aqui
@@ -262,22 +262,22 @@ const DEFAULT_EXPIRY_DAYS = 30; // Alterar aqui
 
 ## ⚠️ Observações Importantes
 
-1. **Reativação é permanente**: Uma vez reativado, o membro tem acesso por mais 30 dias completos
+1. **Reativaçêo é permanente**: Uma vez reativado, o membro tem acesso por mais 30 dias completos
 
-2. **Controle pelo link**: Se você não quer que alguém entre novamente, **não gere novo link de convite**
+2. **Controle pelo link**: Se você nêo quer que alguém entre novamente, **nêo gere novo link de convite**
 
-3. **Logs completos**: Toda reativação fica registrada na tabela `logs` para auditoria
+3. **Logs completos**: Toda reativaçêo fica registrada na tabela `logs` para auditoria
 
-4. **Multi-grupo**: Se sistema tem múltiplos grupos, a reativação ocorre ao entrar em **qualquer** grupo
+4. **Multi-grupo**: Se sistema tem múltiplos grupos, a reativaçêo ocorre ao entrar em **qualquer** grupo
 
-5. **Status compartilhado**: O status e vencimento são compartilhados entre todos os grupos
+5. **Status compartilhado**: O status e vencimento sêo compartilhados entre todos os grupos
 
 ---
 
 ## 📝 Histórico
 
-- **21/11/2025**: Implementação da reativação automática
-- **Razão**: Controle de acesso via link de convite (link = autorização)
+- **21/11/2025**: Implementaçêo da reativaçêo automática
+- **Razêo**: Controle de acesso via link de convite (link = autorizaçêo)
 
 ---
 
@@ -285,8 +285,8 @@ const DEFAULT_EXPIRY_DAYS = 30; // Alterar aqui
 
 - [COMO_USAR_O_BOT.md](./COMO_USAR_O_BOT.md) - Guia de uso do bot
 - [AUTO_REGISTRO_TELEGRAM_COMPLETO.md](./AUTO_REGISTRO_TELEGRAM_COMPLETO.md) - Sistema de auto-registro
-- [CONFIGURAR_LINK_GRUPO.md](./CONFIGURAR_LINK_GRUPO.md) - Configuração de links de convite
-- [SYNC-MEMBERS.md](./SYNC-MEMBERS.md) - Sincronização de membros
+- [CONFIGURAR_LINK_GRUPO.md](./CONFIGURAR_LINK_GRUPO.md) - Configuraçêo de links de convite
+- [SYNC-MEMBERS.md](./SYNC-MEMBERS.md) - Sincronizaçêo de membros
 
 ---
 

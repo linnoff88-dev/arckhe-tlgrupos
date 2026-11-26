@@ -26,7 +26,7 @@ async function executeSQLDirect() {
   const projectRef = supabaseUrl.match(/https:\/\/([^.]+)\.supabase\.co/)?.[1];
 
   if (!projectRef) {
-    console.error('❌ Não foi possível extrair project ref da URL do Supabase');
+    console.error('❌ Nêo foi possível extrair project ref da URL do Supabase');
     console.log('\n⚠️  Você precisa executar o SQL manualmente no Supabase SQL Editor:');
     console.log('1. Acesse: https://supabase.com/dashboard/project/' + projectRef + '/sql');
     console.log('2. Cole o conteúdo de fix-stats-view.sql');
@@ -35,7 +35,7 @@ async function executeSQLDirect() {
   }
 
   console.log('⚠️  Para executar este SQL, você tem duas opções:\n');
-  console.log('OPÇÃO 1: Usar Supabase SQL Editor (Recomendado)');
+  console.log('OPÇêO 1: Usar Supabase SQL Editor (Recomendado)');
   console.log('─────────────────────────────────────────────────');
   console.log('1. Acesse: https://supabase.com/dashboard');
   console.log('2. Entre no seu projeto TLGrupos');
@@ -44,7 +44,7 @@ async function executeSQLDirect() {
   console.log('5. Cole o conteúdo do arquivo fix-stats-view.sql');
   console.log('6. Clique em "Run" ou pressione Ctrl+Enter\n');
 
-  console.log('OPÇÃO 2: Usar psql (Se tiver acesso)');
+  console.log('OPÇêO 2: Usar psql (Se tiver acesso)');
   console.log('─────────────────────────────────────────────────');
   console.log('Se você tiver a connection string do Postgres:');
   console.log('psql "sua-connection-string" < fix-stats-view.sql\n');

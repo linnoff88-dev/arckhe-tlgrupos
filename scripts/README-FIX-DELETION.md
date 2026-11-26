@@ -1,4 +1,4 @@
-# Como Corrigir o Problema de Exclusão de Membros
+# Como Corrigir o Problema de Exclusêo de Membros
 
 ## Problema
 Ao tentar excluir um membro, aparece o erro:
@@ -6,7 +6,7 @@ Ao tentar excluir um membro, aparece o erro:
 insert or update on table "logs" violates foreign key constraint "logs_member_id_fkey"
 ```
 
-## Solução
+## Soluçêo
 
 Execute o script SQL abaixo no **SQL Editor** do Supabase:
 
@@ -54,13 +54,13 @@ WHERE conname LIKE '%member_id_fkey%'
 
 ### Passo 3: Clique em "Run"
 
-Após executar, você verá uma confirmação das constraints criadas.
+Após executar, você verá uma confirmaçêo das constraints criadas.
 
 ## O que isso faz?
 
 1. **Email Único**: Adiciona constraint para que cada email seja único no sistema
-2. **Deleção em Cascata para Logs**: Quando um membro for deletado, todos os logs relacionados serão automaticamente deletados
-3. **Deleção em Cascata para Pagamentos**: Quando um membro for deletado, todos os pagamentos relacionados serão automaticamente deletados
+2. **Deleçêo em Cascata para Logs**: Quando um membro for deletado, todos os logs relacionados serêo automaticamente deletados
+3. **Deleçêo em Cascata para Pagamentos**: Quando um membro for deletado, todos os pagamentos relacionados serêo automaticamente deletados
 
 ## Testando
 
@@ -70,7 +70,7 @@ Após executar o script, tente deletar um membro novamente. Agora deve funcionar
 
 **IMPORTANTE**: Depois de executar esse script, quando você deletar um membro:
 - ✅ O membro será excluído permanentemente
-- ✅ Todos os logs do membro serão deletados automaticamente
-- ✅ Todos os pagamentos do membro serão deletados automaticamente
+- ✅ Todos os logs do membro serêo deletados automaticamente
+- ✅ Todos os pagamentos do membro serêo deletados automaticamente
 
-Esta é uma ação **irreversível**!
+Esta é uma açêo **irreversível**!

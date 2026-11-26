@@ -37,7 +37,7 @@ WHERE plan_id IS NULL
 
 ## ✅ APÓS EXECUTAR
 
-A coluna `plan_id` será adicionada à tabela `members` e todos os membros ativos existentes serão vinculados ao plano "Mensal" por padrão.
+A coluna `plan_id` será adicionada à tabela `members` e todos os membros ativos existentes serêo vinculados ao plano "Mensal" por padrêo.
 
 ---
 

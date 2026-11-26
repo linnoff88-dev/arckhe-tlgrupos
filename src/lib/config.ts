@@ -34,12 +34,12 @@ export async function getMainGroupId(): Promise<number> {
     }
   }
 
-  // Último fallback: retornar o grupo padrão
+  // Último fallback: retornar o grupo padrêo
   return -1002242190548;
 }
 
 /**
- * Obtém uma configuração específica do banco
+ * Obtém uma configuraçêo específica do banco
  */
 export async function getConfig(key: string): Promise<string | null> {
   try {

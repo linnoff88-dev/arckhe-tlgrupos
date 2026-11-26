@@ -41,7 +41,7 @@ export default function MembrosPage() {
             <div className="flex items-center gap-3">
               <Users className="w-8 h-8 text-blue-600" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Gestão de Membros</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Gestêo de Membros</h1>
                 <p className="text-sm text-gray-500 mt-1">
                   Gerenciar membros, cadastros e formulários
                 </p>

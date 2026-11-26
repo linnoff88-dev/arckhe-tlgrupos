@@ -20,7 +20,7 @@ sudo npm install -g pm2
 # 4. Instalar Nginx
 sudo apt install nginx -y
 
-# 5. Instalar Git (se não tiver)
+# 5. Instalar Git (se nêo tiver)
 sudo apt install git -y
 ```
 
@@ -51,7 +51,7 @@ npm run build
 # 6. Iniciar serviços com PM2
 pm2 start ecosystem.config.js
 
-# 7. Salvar configuração PM2
+# 7. Salvar configuraçêo PM2
 pm2 save
 
 # 8. Configurar PM2 para iniciar no boot
@@ -65,7 +65,7 @@ sudo ln -s /etc/nginx/sites-available/tlgrupos /etc/nginx/sites-enabled/
 # Editar e substituir 'seu-dominio.com' pelo seu domínio ou IP
 sudo nano /etc/nginx/sites-available/tlgrupos
 
-# Testar configuração
+# Testar configuraçêo
 sudo nginx -t
 
 # Reiniciar Nginx
@@ -175,31 +175,31 @@ sudo lsof -i :3000
 sudo kill -9 PID
 ```
 
-### **Problema: PM2 não inicia no boot**
+### **Problema: PM2 nêo inicia no boot**
 
 ```bash
 pm2 startup
 pm2 save
 ```
 
-### **Problema: Nginx não inicia**
+### **Problema: Nginx nêo inicia**
 
 ```bash
-# Testar configuração
+# Testar configuraçêo
 sudo nginx -t
 
 # Ver logs de erro
 sudo tail -f /var/log/nginx/error.log
 ```
 
-### **Problema: .env.local não está sendo lido**
+### **Problema: .env.local nêo está sendo lido**
 
 ```bash
 # Verificar se existe
 ls -la .env.local
 
-# PM2 não carrega .env automaticamente
-# Certifique-se que as variáveis estão definidas no ecosystem.config.js
+# PM2 nêo carrega .env automaticamente
+# Certifique-se que as variáveis estêo definidas no ecosystem.config.js
 # Ou use: pm2 start ecosystem.config.js --update-env
 ```
 
@@ -217,7 +217,7 @@ sudo ufw allow https
 sudo ufw enable
 ```
 
-### **Fail2ban (Proteção contra ataques)**
+### **Fail2ban (Proteçêo contra ataques)**
 
 ```bash
 sudo apt install fail2ban -y
@@ -238,7 +238,7 @@ npm run dev
 
 # 3. Commit e push
 git add .
-git commit -m "Descrição das mudanças"
+git commit -m "Descriçêo das mudanças"
 git push origin main
 ```
 

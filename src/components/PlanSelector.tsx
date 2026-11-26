@@ -31,7 +31,7 @@ export default function PlanSelector({
       if (data.success) {
         setPlans(data.data);
 
-        // Se não houver plano selecionado e houver planos, selecionar o primeiro automaticamente
+        // Se nêo houver plano selecionado e houver planos, selecionar o primeiro automaticamente
         if (!selectedPlanId && data.data.length > 0) {
           onSelect(data.data[0].id, data.data[0]);
         }

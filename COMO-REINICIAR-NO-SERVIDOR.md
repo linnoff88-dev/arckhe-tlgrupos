@@ -61,8 +61,8 @@ Reinicia tudo (stop + start)
 
 ### `./status.sh`
 Mostra status do sistema:
-- Bot rodando ou não
-- Next.js rodando ou não
+- Bot rodando ou nêo
+- Next.js rodando ou nêo
 - Porta 3000 em uso ou livre
 
 ---
@@ -135,7 +135,7 @@ npm run build
 npm run dev
 ```
 
-### Erro: "Bot não conecta"
+### Erro: "Bot nêo conecta"
 
 Verifique `.env.local`:
 ```bash
@@ -213,7 +213,7 @@ sudo systemctl restart nginx
 
 ## 📞 Checklist Rápido
 
-Quando algo não funciona:
+Quando algo nêo funciona:
 
 - [ ] `./status.sh` - Ver o que está rodando
 - [ ] `./stop-all.sh` - Parar tudo

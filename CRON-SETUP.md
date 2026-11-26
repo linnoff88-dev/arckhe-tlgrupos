@@ -1,4 +1,4 @@
-# 🤖 Configuração de Cron Jobs na VPS
+# 🤖 Configuraçêo de Cron Jobs na VPS
 
 Este guia mostra como configurar **TODOS os 4 processos automáticos** diretamente na VPS, sem depender de serviços externos.
 
@@ -23,7 +23,7 @@ Este guia mostra como configurar **TODOS os 4 processos automáticos** diretamen
 
 ---
 
-## 🚀 Instalação Rápida (Recomendado)
+## 🚀 Instalaçêo Rápida (Recomendado)
 
 ### Configurar TUDO de uma vez com 1 comando:
 
@@ -34,11 +34,11 @@ chmod +x setup-all-crons.sh
 sudo ./setup-all-crons.sh
 ```
 
-✅ **Pronto!** Todos os 4 processos estarão configurados e rodando.
+✅ **Pronto!** Todos os 4 processos estarêo configurados e rodando.
 
 ---
 
-## 🔧 Instalação Manual (Passo a Passo)
+## 🔧 Instalaçêo Manual (Passo a Passo)
 
 ### 1️⃣ Verificar/Criar CRON_SECRET
 
@@ -52,7 +52,7 @@ cd /var/www/TLGrupos
 # Verificar se existe CRON_SECRET
 grep CRON_SECRET .env.local
 
-# Se NÃO existir, adicionar:
+# Se NêO existir, adicionar:
 echo "CRON_SECRET=$(openssl rand -hex 32)" >> .env.local
 
 # Ver o valor gerado
@@ -61,7 +61,7 @@ grep CRON_SECRET .env.local
 
 ---
 
-### 2️⃣ Dar Permissão ao Script
+### 2️⃣ Dar Permissêo ao Script
 
 ```bash
 chmod +x cron-process-payments.sh
@@ -117,7 +117,7 @@ tail -n 50 /var/log/tlgrupos-cron.log
 
 Altere `*/15 * * * *` conforme necessário:
 
-| Frequência | Cron Expression | Descrição |
+| Frequência | Cron Expression | Descriçêo |
 |------------|----------------|-----------|
 | A cada 5 min | `*/5 * * * *` | Mais rápido |
 | A cada 15 min | `*/15 * * * *` | **Recomendado** |
@@ -208,7 +208,7 @@ crontab -r
 
 ## 🐛 Troubleshooting
 
-### Problema: Cron não executa
+### Problema: Cron nêo executa
 
 **Verificar se o serviço cron está rodando:**
 ```bash
@@ -222,26 +222,26 @@ systemctl status crond
 systemctl restart cron
 ```
 
-### Problema: Erro "CRON_SECRET não configurado"
+### Problema: Erro "CRON_SECRET nêo configurado"
 
 **Verificar arquivo:**
 ```bash
 cat /var/www/TLGrupos/.env.local | grep CRON_SECRET
 ```
 
-**Se não existir, adicionar:**
+**Se nêo existir, adicionar:**
 ```bash
 echo "CRON_SECRET=$(openssl rand -hex 32)" >> /var/www/TLGrupos/.env.local
 ```
 
-### Problema: Permissão negada
+### Problema: Permissêo negada
 
-**Dar permissão de execução:**
+**Dar permissêo de execuçêo:**
 ```bash
 chmod +x /var/www/TLGrupos/cron-process-payments.sh
 ```
 
-### Problema: Logs não aparecem
+### Problema: Logs nêo aparecem
 
 **Criar diretório de logs:**
 ```bash
@@ -251,7 +251,7 @@ chmod 666 /var/log/tlgrupos-cron.log
 
 ---
 
-## 📊 Exemplo de Configuração Completa
+## 📊 Exemplo de Configuraçêo Completa
 
 ```bash
 # /etc/crontab ou crontab -e
@@ -274,7 +274,7 @@ chmod 666 /var/log/tlgrupos-cron.log
 ## ✅ Checklist Final
 
 - [ ] CRON_SECRET criado no .env.local
-- [ ] Script tem permissão de execução (chmod +x)
+- [ ] Script tem permissêo de execuçêo (chmod +x)
 - [ ] Teste manual funcionou
 - [ ] Cron job adicionado no crontab
 - [ ] Logs sendo gerados corretamente

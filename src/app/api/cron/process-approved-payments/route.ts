@@ -7,7 +7,7 @@ import { trackCronExecution } from '@/lib/cron-tracker';
 /**
  * POST /api/cron/process-approved-payments
  *
- * Processa pagamentos que foram aprovados mas não conseguiram gerar link de convite.
+ * Processa pagamentos que foram aprovados mas nêo conseguiram gerar link de convite.
  * Este endpoint deve ser chamado periodicamente (ex: a cada 15 minutos) para:
  *
  * 1. Buscar pagamentos aprovados sem invite_link
@@ -16,17 +16,17 @@ import { trackCronExecution } from '@/lib/cron-tracker';
  * 4. Enviar notificações (email + telegram) com o link
  * 5. Registrar logs de sucesso/falha
  *
- * Protegido com CRON_SECRET em produção.
+ * Protegido com CRON_SECRET em produçêo.
  */
 export async function POST(request: NextRequest) {
   try {
-    // Verificar autenticação via CRON_SECRET
+    // Verificar autenticaçêo via CRON_SECRET
     const authHeader = request.headers.get('authorization');
     if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
       // Permitir sem auth apenas em desenvolvimento
       if (process.env.NODE_ENV === 'production') {
         return NextResponse.json(
-          { success: false, error: 'Não autorizado' },
+          { success: false, error: 'Nêo autorizado' },
           { status: 401 }
         );
       }
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
       .eq('status', 'aprovado')
       .is('invite_link', null)
       .order('created_at', { ascending: true }) // Processar os mais antigos primeiro
-      .limit(50); // Limitar para não sobrecarregar
+      .limit(50); // Limitar para nêo sobrecarregar
 
     if (paymentsError) {
       throw new Error(`Erro ao buscar pagamentos: ${paymentsError.message}`);
@@ -81,12 +81,12 @@ export async function POST(request: NextRequest) {
       const member = payment.member as any;
 
       if (!member) {
-        console.error(`[Cron] Membro não encontrado para pagamento ${payment.id}`);
+        console.error(`[Cron] Membro nêo encontrado para pagamento ${payment.id}`);
         results.erros++;
         results.detalhes.push({
           payment_id: payment.id,
           status: 'erro',
-          erro: 'Membro não encontrado',
+          erro: 'Membro nêo encontrado',
         });
         continue;
       }
@@ -200,7 +200,7 @@ export async function POST(request: NextRequest) {
           } catch (notifError: any) {
             console.error(`[Cron] Erro ao enviar notificações:`, notifError);
 
-            // Link foi salvo mas notificação falhou
+            // Link foi salvo mas notificaçêo falhou
             results.processados++; // Conta como processado pois o link foi gerado
             results.detalhes.push({
               payment_id: payment.id,
@@ -213,8 +213,8 @@ export async function POST(request: NextRequest) {
           }
 
         } else {
-          // Não conseguiu gerar link
-          throw new Error('Não foi possível gerar link de convite');
+          // Nêo conseguiu gerar link
+          throw new Error('Nêo foi possível gerar link de convite');
         }
 
       } catch (error: any) {
@@ -249,7 +249,7 @@ export async function POST(request: NextRequest) {
     const message = `Processados: ${results.processados}/${results.total}, Erros: ${results.erros}`;
     console.log(`[Cron] Finalizado. ${message}`);
 
-    // Registrar execução na tabela cron_jobs
+    // Registrar execuçêo na tabela cron_jobs
     await trackCronExecution('/api/cron/process-approved-payments', true);
 
     return NextResponse.json({
@@ -261,7 +261,7 @@ export async function POST(request: NextRequest) {
   } catch (error: any) {
     console.error('[Cron] Erro geral ao processar pagamentos:', error);
 
-    // Registrar execução com erro
+    // Registrar execuçêo com erro
     await trackCronExecution('/api/cron/process-approved-payments', false);
 
     return NextResponse.json(

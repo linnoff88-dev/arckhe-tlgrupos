@@ -3,7 +3,7 @@ import { getServiceSupabase } from '@/lib/supabase';
 
 const supabase = getServiceSupabase();
 
-// GET /api/cron-stats - Retorna estatísticas de execução dos CRONs
+// GET /api/cron-stats - Retorna estatísticas de execuçêo dos CRONs
 export async function GET() {
   try {
     // Buscar logs dos últimos 7 dias
@@ -81,7 +81,7 @@ export async function GET() {
           .length || 0,
     };
 
-    // Buscar última execução de cada CRON
+    // Buscar última execuçêo de cada CRON
     const { data: lastExecution, error: lastExecError } = await supabase
       .from('logs')
       .select('acao, created_at, detalhes')
@@ -91,7 +91,7 @@ export async function GET() {
 
     if (lastExecError) throw lastExecError;
 
-    // Encontrar última execução de cada tipo
+    // Encontrar última execuçêo de cada tipo
     const lastNotification = lastExecution?.find((l) => l.acao === 'notificacao');
     const lastRemoval = lastExecution?.find((l) => l.acao === 'remocao');
     const lastPayment = lastExecution?.find(

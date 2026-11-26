@@ -8,7 +8,7 @@
 1. Usuário digita /cadastro no Telegram
         ↓
 2. Bot responde com link personalizado
-   http://192.168.1.91:3000/cadastro?telegram_id=123456&username=joao&nome=João
+   http://192.168.1.91:3000/cadastro?telegram_id=123456&username=joao&nome=Joêo
         ↓
 3. Usuário clica no link
         ↓
@@ -28,9 +28,9 @@
         ↓
 8. Página mostra:
    ✅ Mensagem de sucesso
-   🔗 BOTÃO GRANDE "CLIQUE PARA ENTRAR NO GRUPO"
+   🔗 BOTêO GRANDE "CLIQUE PARA ENTRAR NO GRUPO"
         ↓
-9. Usuário clica no botão
+9. Usuário clica no botêo
         ↓
 10. É REDIRECIONADO PARA O TELEGRAM
          ↓
@@ -43,17 +43,17 @@
 
 ### Antes (Problema):
 - ❌ Salvava em `cadastros_pendentes`
-- ❌ Não gerava link de convite
+- ❌ Nêo gerava link de convite
 - ❌ Usuário ficava sem acesso ao grupo
-- ❌ Precisava aprovação manual
+- ❌ Precisava aprovaçêo manual
 
-### Agora (Solução):
+### Agora (Soluçêo):
 - ✅ Cria membro DIRETAMENTE na tabela `members`
 - ✅ Status: `ativo` automaticamente
 - ✅ Vencimento: 30 dias
 - ✅ **Gera link de convite EXCLUSIVO**
 - ✅ Usuário entra no grupo IMEDIATAMENTE
-- ✅ Totalmente automático, sem intervenção manual!
+- ✅ Totalmente automático, sem intervençêo manual!
 
 ---
 
@@ -63,7 +63,7 @@
 ```
 Bot: 📝 Cadastro Completo
 
-Olá João! 👋
+Olá Joêo! 👋
 
 Para completar seu cadastro, clique no link abaixo...
 
@@ -79,7 +79,7 @@ Para completar seu cadastro, clique no link abaixo...
 │  ✅ Telegram Conectado (@joao)         │
 │  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  │
 │                                        │
-│  Nome: João Silva [pré-preenchido]     │
+│  Nome: Joêo Silva [pré-preenchido]     │
 │  Email: _______________                │
 │  Telefone: _______________             │
 │  ...                                   │
@@ -110,7 +110,7 @@ Para completar seu cadastro, clique no link abaixo...
 
 ---
 
-## 🔧 Configurações Padrão:
+## 🔧 Configurações Padrêo:
 
 ### Quando o usuário se cadastra via `/cadastro`:
 
@@ -152,20 +152,20 @@ Para completar seu cadastro, clique no link abaixo...
 - ✅ Badge visual mostrando "Telegram Conectado"
 - ✅ Nome pré-preenchido
 - ✅ Formulário completo com todos os campos
-- ✅ **BOTÃO GRANDE para entrar no grupo após cadastro**
+- ✅ **BOTêO GRANDE para entrar no grupo após cadastro**
 
 ### 3. API de Cadastro
 **Arquivo:** `src/app/api/cadastro/route.ts`
-- ✅ Cria membro diretamente (não em cadastros_pendentes)
+- ✅ Cria membro diretamente (nêo em cadastros_pendentes)
 - ✅ Gera link de convite exclusivo
 - ✅ Retorna link na resposta
-- ✅ Registra log da ação
+- ✅ Registra log da açêo
 
 ### 4. Service de Membros
 **Arquivo:** `src/services/member-service.ts`
-- ✅ Função `createMember()` gera link automaticamente
+- ✅ Funçêo `createMember()` gera link automaticamente
 - ✅ Salva link no banco
-- ✅ Configura expiração correta
+- ✅ Configura expiraçêo correta
 
 ---
 
@@ -222,9 +222,9 @@ CREATE TABLE members (
 
 4. **Clique em "Cadastrar"**
 
-5. **Veja a mensagem de sucesso** com botão verde
+5. **Veja a mensagem de sucesso** com botêo verde
 
-6. **Clique no botão** "CLIQUE PARA ENTRAR NO GRUPO"
+6. **Clique no botêo** "CLIQUE PARA ENTRAR NO GRUPO"
 
 7. **Verifique:**
    - ✅ Você foi redirecionado para o Telegram
@@ -272,7 +272,7 @@ EXECUTAR_MIGRACOES_FORMULARIO.sql
 # .env.local
 TELEGRAM_BOT_TOKEN=...
 TELEGRAM_GROUP_ID=...
-NEXTAUTH_URL=http://192.168.1.91:3000  # Em produção usar domínio real
+NEXTAUTH_URL=http://192.168.1.91:3000  # Em produçêo usar domínio real
 ```
 
 ---
@@ -298,7 +298,7 @@ NEXTAUTH_URL=http://192.168.1.91:3000  # Em produção usar domínio real
 - [x] Formulário captura dados
 - [x] Membro criado diretamente
 - [x] Link de convite gerado
-- [x] **Botão para entrar no grupo**
+- [x] **Botêo para entrar no grupo**
 - [x] Usuário entra automaticamente
 - [x] Vencimento de 30 dias
 - [x] Totalmente automático!
@@ -313,7 +313,7 @@ NEXTAUTH_URL=http://192.168.1.91:3000  # Em produção usar domínio real
 2. Preenche formulário
 3. **ENTRA NO GRUPO AUTOMATICAMENTE**
 4. Acesso por 30 dias
-5. Tudo sem intervenção manual!
+5. Tudo sem intervençêo manual!
 
 ---
 

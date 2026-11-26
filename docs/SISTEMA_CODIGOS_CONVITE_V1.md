@@ -1,8 +1,8 @@
-# Sistema de Códigos de Convite para Grupos Telegram - Versão 1
+# Sistema de Códigos de Convite para Grupos Telegram - Versêo 1
 
 **Data:** 2025-12-03
 **Projeto:** TLGrupos
-**Versão:** 1.0
+**Versêo:** 1.0
 
 ---
 
@@ -14,7 +14,7 @@
 4. [Armazenamento no Banco de Dados](#armazenamento-no-banco-de-dados)
 5. [Diferença entre Links e Códigos](#diferença-entre-links-e-códigos)
 6. [Fluxo Completo de Entrada](#fluxo-completo-de-entrada)
-7. [Implementação Atual](#implementação-atual)
+7. [Implementaçêo Atual](#implementaçêo-atual)
 8. [Estrutura do Banco de Dados](#estrutura-do-banco-de-dados)
 9. [Serviços e APIs](#serviços-e-apis)
 
@@ -37,7 +37,7 @@ await bot.telegram.createChatInviteLink(GROUP_ID, {
 **Características:**
 - ✅ **Link único**: `member_limit: 1` = só 1 pessoa pode entrar
 - ✅ **Expira automaticamente**: após tempo definido ou após uso
-- ✅ **Não precisa armazenar controle de uso**: o próprio Telegram controla
+- ✅ **Nêo precisa armazenar controle de uso**: o próprio Telegram controla
 - ✅ **Rastreável**: você sabe quando foi usado
 
 **Exemplo de link gerado:**
@@ -69,7 +69,7 @@ bot.on('new_chat_members', async (ctx) => {
   new_chat_members: [
     {
       id: 123456789,
-      first_name: "João",
+      first_name: "Joêo",
       username: "joao123"
     }
   ],
@@ -79,7 +79,7 @@ bot.on('new_chat_members', async (ctx) => {
 }
 ```
 
-**IMPORTANTE:** Não precisa de polling ou verificação manual - o Telegram avisa o bot automaticamente!
+**IMPORTANTE:** Nêo precisa de polling ou verificaçêo manual - o Telegram avisa o bot automaticamente!
 
 ---
 
@@ -136,7 +136,7 @@ if (existing) {
 ✅ Rastreável via evento do bot
 ✅ Entrada direta (1 clique)
 ❌ Difícil de compartilhar verbalmente
-❌ Não pode reutilizar depois de expirado
+❌ Nêo pode reutilizar depois de expirado
 ```
 
 **Exemplo de uso:**
@@ -191,7 +191,7 @@ const inviteLink = await bot.telegram.createChatInviteLink(GROUP_ID, {
 ```
 ┌─────────────────────────────────────────────────┐
 │ 1. ADMIN cria cadastro no dashboard             │
-│    - Nome: João Silva                           │
+│    - Nome: Joêo Silva                           │
 │    - Dias: 30                                   │
 │    - Telegram ID: 123456789 (opcional)          │
 └─────────────────────────────────────────────────┘
@@ -216,20 +216,20 @@ const inviteLink = await bot.telegram.createChatInviteLink(GROUP_ID, {
 └─────────────────────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────┐
-│ 4. SISTEMA envia link para João                 │
+│ 4. SISTEMA envia link para Joêo                 │
 │    - Email, WhatsApp, Telegram direto           │
-│    - João recebe: "Clique aqui: https://..."    │
+│    - Joêo recebe: "Clique aqui: https://..."    │
 └─────────────────────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────┐
-│ 5. JOÃO clica no link                           │
+│ 5. JOêO clica no link                           │
 │    - Abre Telegram                              │
 │    - Mostra preview do grupo                    │
-│    - Botão "Entrar no grupo"                    │
+│    - Botêo "Entrar no grupo"                    │
 └─────────────────────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────┐
-│ 6. TELEGRAM adiciona João ao grupo              │
+│ 6. TELEGRAM adiciona Joêo ao grupo              │
 │    - Adiciona membro automaticamente            │
 │    - Marca link como "usado"                    │
 │    - Link expira automaticamente                │
@@ -241,7 +241,7 @@ const inviteLink = await bot.telegram.createChatInviteLink(GROUP_ID, {
 │    {                                            │
 │      new_chat_members: [{                       │
 │        id: 123456789,                           │
-│        first_name: "João"                       │
+│        first_name: "Joêo"                       │
 │      }],                                        │
 │      invite_link: {                             │
 │        invite_link: "https://t.me/+..."         │
@@ -251,7 +251,7 @@ const inviteLink = await bot.telegram.createChatInviteLink(GROUP_ID, {
                     ↓
 ┌─────────────────────────────────────────────────┐
 │ 8. BOT detecta entrada                          │
-│    - Identifica que João entrou                 │
+│    - Identifica que Joêo entrou                 │
 │    - Vê qual link foi usado                     │
 │    - Busca no banco quem tinha este link        │
 │    - Atualiza: no_grupo = true                  │
@@ -261,7 +261,7 @@ const inviteLink = await bot.telegram.createChatInviteLink(GROUP_ID, {
 
 ---
 
-## 💻 IMPLEMENTAÇÃO ATUAL
+## 💻 IMPLEMENTAÇêO ATUAL
 
 ### **1. Link Dinâmico (member-service.ts)**
 
@@ -331,7 +331,7 @@ bot.command('entrar', async (ctx) => {
 
 ---
 
-### **3. Detecção de Entrada (telegram-webhook.ts)**
+### **3. Detecçêo de Entrada (telegram-webhook.ts)**
 
 ```typescript
 // src/lib/telegram-webhook.ts (linha 133-292)
@@ -356,7 +356,7 @@ bot.on('new_chat_members', async (ctx) => {
     // Buscar membro pelo telegram_user_id
     let existing = await getMemberByTelegramId(member.id);
 
-    // Se não encontrou por ID, tentar por username
+    // Se nêo encontrou por ID, tentar por username
     if (!existing && member.username) {
       const { data } = await supabase
         .from('members')
@@ -366,7 +366,7 @@ bot.on('new_chat_members', async (ctx) => {
       existing = data;
     }
 
-    // Se não encontrou, tentar pelo invite_link usado
+    // Se nêo encontrou, tentar pelo invite_link usado
     if (!existing && inviteLinkUsed) {
       const { data } = await supabase
         .from('members')
@@ -391,7 +391,7 @@ bot.on('new_chat_members', async (ctx) => {
 
       console.log(`Membro ${member.first_name} atualizado: no_grupo=true`);
     } else {
-      // Auto-cadastrar se não existir
+      // Auto-cadastrar se nêo existir
       await autoRegisterMember(
         member.id,
         member.first_name,
@@ -458,7 +458,7 @@ CREATE TABLE members (
 
 ---
 
-## 📡 ESTRUTURA PROPOSTA PARA CÓDIGOS DE CONVITE (VERSÃO FUTURA)
+## 📡 ESTRUTURA PROPOSTA PARA CÓDIGOS DE CONVITE (VERSêO FUTURA)
 
 ### **Nova Tabela: invite_codes**
 
@@ -469,7 +469,7 @@ CREATE TABLE invite_codes (
   -- Código único
   code TEXT UNIQUE NOT NULL, -- ex: "PROMO2024", "ABC123XYZ"
 
-  -- Associação com grupos
+  -- Associaçêo com grupos
   group_id UUID REFERENCES telegram_groups(id),
 
   -- Validade
@@ -483,12 +483,12 @@ CREATE TABLE invite_codes (
   -- Status
   ativo BOOLEAN DEFAULT TRUE,
 
-  -- Duração da assinatura
+  -- Duraçêo da assinatura
   duracao_dias INTEGER DEFAULT 30, -- Quantos dias o membro terá acesso
 
   -- Metadados
   criado_por TEXT, -- quem criou
-  descricao TEXT, -- "Promoção Black Friday", "Convite VIP"
+  descricao TEXT, -- "Promoçêo Black Friday", "Convite VIP"
   tipo TEXT DEFAULT 'generico', -- 'generico', 'promocional', 'vip', 'temporario'
 
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
@@ -509,7 +509,7 @@ CREATE TABLE invite_code_usage (
 
 ## 🎯 SERVIÇOS E FUNÇÕES PRINCIPAIS
 
-### **Função: createInviteLink**
+### **Funçêo: createInviteLink**
 
 ```typescript
 // src/lib/telegram.ts
@@ -537,7 +537,7 @@ export async function createInviteLink(userId: number, expiresAt?: Date) {
 
 ---
 
-### **Função: revokeInviteLink**
+### **Funçêo: revokeInviteLink**
 
 ```typescript
 // src/lib/telegram.ts
@@ -562,7 +562,7 @@ export async function revokeInviteLink(inviteLink: string) {
 
 ---
 
-### **Função: createMember (com geração de link)**
+### **Funçêo: createMember (com geraçêo de link)**
 
 ```typescript
 // src/services/member-service.ts
@@ -656,5 +656,5 @@ Admin cria cadastro → Sistema gera link único → Armazena no banco
 ---
 
 **Documento criado em:** 2025-12-03
-**Última atualização:** 2025-12-03
-**Versão:** 1.0
+**Última atualizaçêo:** 2025-12-03
+**Versêo:** 1.0

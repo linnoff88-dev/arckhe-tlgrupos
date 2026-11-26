@@ -3,7 +3,7 @@ import { getServiceSupabase } from '@/lib/supabase';
 import { createMember } from '@/services/member-service';
 import { z } from 'zod';
 
-// Schema de validação para cadastro completo
+// Schema de validaçêo para cadastro completo
 const cadastroSchema = z.object({
   nome: z.string().min(3, 'Nome deve ter pelo menos 3 caracteres'),
   email: z.string().email('Email inválido').optional().or(z.literal('')),
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     // Validar dados
     const validated = cadastroSchema.parse(body);
 
-    // Se não tem plan_id, usar dias_acesso padrão de 30 dias
+    // Se nêo tem plan_id, usar dias_acesso padrêo de 30 dias
     const diasAcesso = validated.dias_acesso || 30;
 
     // Criar membro diretamente (com link de convite se tiver telegram_id)

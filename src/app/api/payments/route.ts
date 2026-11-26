@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
     // Validações detalhadas
     if (!member_id) {
       return NextResponse.json(
-        { error: 'Campo obrigatório: Membro não foi selecionado' },
+        { error: 'Campo obrigatório: Membro nêo foi selecionado' },
         { status: 400 }
       );
     }
@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
 
     if (memberError || !memberExists) {
       return NextResponse.json(
-        { error: 'Membro não encontrado. Verifique se o ID do membro é válido.' },
+        { error: 'Membro nêo encontrado. Verifique se o ID do membro é válido.' },
         { status: 404 }
       );
     }
@@ -188,14 +188,14 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    // Se for aprovar, usar a função do banco
+    // Se for aprovar, usar a funçêo do banco
     if (action === 'approve') {
       // Aceita tanto approved_by (inglês) quanto aprovado_por (português)
       const approver = approved_by || body.aprovado_por;
 
       if (!approver) {
         return NextResponse.json(
-          { error: 'approved_by ou aprovado_por é obrigatório para aprovação' },
+          { error: 'approved_by ou aprovado_por é obrigatório para aprovaçêo' },
           { status: 400 }
         );
       }
@@ -234,7 +234,7 @@ export async function PATCH(request: NextRequest) {
 
       if (!payment) {
         return NextResponse.json(
-          { error: 'Pagamento não encontrado após aprovação' },
+          { error: 'Pagamento nêo encontrado após aprovaçêo' },
           { status: 404 }
         );
       }
@@ -261,7 +261,7 @@ export async function PATCH(request: NextRequest) {
           }
         }
       } else {
-        // Link genérico se não houver telegram_user_id
+        // Link genérico se nêo houver telegram_user_id
         const genericResult = await createGenericInviteLink();
         if (genericResult.success) {
           inviteLink = genericResult.link || '';
@@ -297,11 +297,11 @@ export async function PATCH(request: NextRequest) {
           );
 
           console.log('[API Payments] Resultado das notificações:', {
-            email: notificationResult.email ? 'Enviado' : 'Não enviado',
-            telegram: notificationResult.telegram ? 'Enviado' : 'Não enviado',
+            email: notificationResult.email ? 'Enviado' : 'Nêo enviado',
+            telegram: notificationResult.telegram ? 'Enviado' : 'Nêo enviado',
           });
 
-          // Atualizar campos de notificação no pagamento
+          // Atualizar campos de notificaçêo no pagamento
           await supabase
             .from('payments')
             .update({
@@ -310,10 +310,10 @@ export async function PATCH(request: NextRequest) {
             })
             .eq('id', payment_id);
 
-          console.log('[API Payments] Status de notificação atualizado no pagamento');
+          console.log('[API Payments] Status de notificaçêo atualizado no pagamento');
         } catch (error) {
           console.error('[API Payments] Erro ao enviar notificações:', error);
-          // Não bloqueia a aprovação se as notificações falharem
+          // Nêo bloqueia a aprovaçêo se as notificações falharem
         }
       }
 
@@ -326,21 +326,21 @@ export async function PATCH(request: NextRequest) {
       });
     }
 
-    // Se for rejeitar, usar a função do banco
+    // Se for rejeitar, usar a funçêo do banco
     if (action === 'reject') {
       // Aceita tanto rejected_by (inglês) quanto rejeitado_por (português)
       const rejecter = rejected_by || body.rejeitado_por;
 
       if (!rejecter) {
         return NextResponse.json(
-          { error: 'rejected_by ou rejeitado_por é obrigatório para rejeição' },
+          { error: 'rejected_by ou rejeitado_por é obrigatório para rejeiçêo' },
           { status: 400 }
         );
       }
 
       if (!motivo_rejeicao) {
         return NextResponse.json(
-          { error: 'motivo_rejeicao é obrigatório para rejeição' },
+          { error: 'motivo_rejeicao é obrigatório para rejeiçêo' },
           { status: 400 }
         );
       }
@@ -378,9 +378,9 @@ export async function PATCH(request: NextRequest) {
         .eq('id', payment_id)
         .single();
 
-      // Enviar notificações de rejeição
+      // Enviar notificações de rejeiçêo
       if (payment && (payment.member as any)?.id) {
-        console.log('[API Payments] Enviando notificações de rejeição...');
+        console.log('[API Payments] Enviando notificações de rejeiçêo...');
 
         try {
           const notificationResult = await sendPaymentRejectedNotification(
@@ -388,13 +388,13 @@ export async function PATCH(request: NextRequest) {
             motivo_rejeicao
           );
 
-          console.log('[API Payments] Resultado das notificações de rejeição:', {
-            email: notificationResult.email ? 'Enviado' : 'Não enviado',
-            telegram: notificationResult.telegram ? 'Enviado' : 'Não enviado',
+          console.log('[API Payments] Resultado das notificações de rejeiçêo:', {
+            email: notificationResult.email ? 'Enviado' : 'Nêo enviado',
+            telegram: notificationResult.telegram ? 'Enviado' : 'Nêo enviado',
           });
         } catch (error) {
-          console.error('[API Payments] Erro ao enviar notificações de rejeição:', error);
-          // Não bloqueia a rejeição se as notificações falharem
+          console.error('[API Payments] Erro ao enviar notificações de rejeiçêo:', error);
+          // Nêo bloqueia a rejeiçêo se as notificações falharem
         }
       }
 
@@ -405,7 +405,7 @@ export async function PATCH(request: NextRequest) {
       });
     }
 
-    // Atualização simples de campos
+    // Atualizaçêo simples de campos
     const { data, error } = await supabase
       .from('payments')
       .update(updateData)
@@ -457,7 +457,7 @@ export async function DELETE(request: NextRequest) {
 
     if (!payment) {
       return NextResponse.json(
-        { error: 'Pagamento não encontrado' },
+        { error: 'Pagamento nêo encontrado' },
         { status: 404 }
       );
     }

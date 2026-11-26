@@ -38,14 +38,14 @@ export default function PagamentosPage() {
       const res = await fetch('/api/forma-pagamentos?tipo=pix&ativo=true');
       const data = await res.json();
       if (data.success && data.data.length > 0) {
-        const config = data.data[0]; // Pega a primeira configuração PIX ativa
+        const config = data.data[0]; // Pega a primeira configuraçêo PIX ativa
         setFormaPagamentoId(config.id);
         setPixKey(config.chave_pix || '');
         setEmailComprovantes(config.email_comprovantes || '');
         setCodigoReferencia(config.codigo_referencia || '');
       }
     } catch (error) {
-      console.error('Erro ao buscar configuração PIX:', error);
+      console.error('Erro ao buscar configuraçêo PIX:', error);
     } finally {
       setLoadingConfig(false);
     }
@@ -74,7 +74,7 @@ export default function PagamentosPage() {
       id: 'pix-automatico',
       nome: 'PIX Automático (API)',
       icone: CheckCircle,
-      descricao: 'Integração com API do banco valida pagamento automaticamente',
+      descricao: 'Integraçêo com API do banco valida pagamento automaticamente',
       status: 'em-breve',
       link: '/cadastro/pix-automatico',
       cor: 'green',
@@ -124,7 +124,7 @@ export default function PagamentosPage() {
 
   async function salvarConfiguracao() {
     try {
-      // Se não tem ID, criar novo registro. Se tem ID, atualizar.
+      // Se nêo tem ID, criar novo registro. Se tem ID, atualizar.
       const isUpdate = !!formaPagamentoId;
 
       const body = isUpdate
@@ -142,7 +142,7 @@ export default function PagamentosPage() {
             tipo_chave: 'email',
             email_comprovantes: emailComprovantes,
             codigo_referencia: codigoReferencia,
-            descricao: 'Configuração PIX para recebimento de pagamentos',
+            descricao: 'Configuraçêo PIX para recebimento de pagamentos',
             ordem: 1,
           };
 
@@ -246,15 +246,15 @@ export default function PagamentosPage() {
           )}
         </div>
 
-        {/* Configuração PIX */}
+        {/* Configuraçêo PIX */}
         <div className="bg-white rounded-lg shadow mb-8 p-6">
           <div className="flex items-center mb-4">
             <CreditCard className="w-6 h-6 text-blue-600 mr-2" />
-            <h2 className="text-lg font-semibold text-gray-900">Configuração PIX</h2>
+            <h2 className="text-lg font-semibold text-gray-900">Configuraçêo PIX</h2>
           </div>
 
           {loadingConfig ? (
-            <div className="text-center py-4 text-gray-500">Carregando configuração...</div>
+            <div className="text-center py-4 text-gray-500">Carregando configuraçêo...</div>
           ) : (
             <div className="space-y-4">
               <div>
@@ -282,7 +282,7 @@ export default function PagamentosPage() {
                   className="w-full max-w-md px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="comprovantes@exemplo.com"
                 />
-                <p className="text-xs text-gray-500 mt-1">Clientes enviarão comprovantes para este email</p>
+                <p className="text-xs text-gray-500 mt-1">Clientes enviarêo comprovantes para este email</p>
               </div>
 
               <div>
@@ -303,12 +303,12 @@ export default function PagamentosPage() {
                 onClick={salvarConfiguracao}
                 className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
-                Salvar Configuração
+                Salvar Configuraçêo
               </button>
               {saved && (
                 <div className="text-sm text-green-600 flex items-center">
                   <CheckCircle className="w-4 h-4 mr-1" />
-                  Configuração salva com sucesso!
+                  Configuraçêo salva com sucesso!
                 </div>
               )}
             </div>
@@ -386,7 +386,7 @@ export default function PagamentosPage() {
             <div>
               <strong>2. PIX Automático (API):</strong>
               <p className="ml-4">
-                Integração direta com API do banco. Pagamento validado automaticamente e
+                Integraçêo direta com API do banco. Pagamento validado automaticamente e
                 acesso liberado instantaneamente.
               </p>
             </div>

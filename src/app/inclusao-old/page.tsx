@@ -39,12 +39,12 @@ export default function InclusaoPage() {
         setHorarioAgendado(data.data.horario);
       }
     } catch (error) {
-      console.error('Erro ao buscar configuração:', error);
+      console.error('Erro ao buscar configuraçêo:', error);
     }
   }
 
   async function incluirTodos() {
-    if (!confirm(`Confirma a inclusão de ${membrosElegiveis.length} membros no grupo?`)) {
+    if (!confirm(`Confirma a inclusêo de ${membrosElegiveis.length} membros no grupo?`)) {
       return;
     }
 
@@ -64,7 +64,7 @@ export default function InclusaoPage() {
       console.error('Erro ao incluir membros:', error);
       setResultado({
         success: false,
-        error: 'Erro ao processar inclusão',
+        error: 'Erro ao processar inclusêo',
       });
     } finally {
       setProcessando(false);
@@ -110,9 +110,9 @@ export default function InclusaoPage() {
         <div className="px-8 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Inclusão no Grupo</h1>
+              <h1 className="text-2xl font-bold text-gray-900">Inclusêo no Grupo</h1>
               <p className="text-sm text-gray-500 mt-1">
-                Gerenciar inclusão automática de membros no Telegram
+                Gerenciar inclusêo automática de membros no Telegram
               </p>
             </div>
             <a
@@ -126,7 +126,7 @@ export default function InclusaoPage() {
       </header>
 
       <main className="px-8 py-8 max-w-7xl mx-auto">
-        {/* Aviso - API não disponível */}
+        {/* Aviso - API nêo disponível */}
         <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-8 rounded-r-lg">
           <div className="flex items-start">
             <AlertCircle className="w-6 h-6 text-yellow-600 mr-3 flex-shrink-0 mt-0.5" />
@@ -135,13 +135,13 @@ export default function InclusaoPage() {
                 ⚠️ Funcionalidade Temporariamente Indisponível
               </h3>
               <p className="text-yellow-800 mb-3">
-                Esta funcionalidade requer a tabela <code className="bg-yellow-100 px-2 py-1 rounded text-sm">configs</code> no banco de dados, que ainda não foi criada.
+                Esta funcionalidade requer a tabela <code className="bg-yellow-100 px-2 py-1 rounded text-sm">configs</code> no banco de dados, que ainda nêo foi criada.
               </p>
               <div className="bg-yellow-100 border border-yellow-300 rounded p-4 mt-3">
                 <p className="text-sm text-yellow-900 font-semibold mb-2">Para habilitar esta funcionalidade:</p>
                 <ol className="text-sm text-yellow-800 space-y-1 ml-4">
                   <li>1. Crie a tabela <code className="bg-yellow-200 px-1 rounded">configs</code> no Supabase</li>
-                  <li>2. Adicione os campos necessários para configuração de horários</li>
+                  <li>2. Adicione os campos necessários para configuraçêo de horários</li>
                   <li>3. Recarregue esta página</li>
                 </ol>
               </div>
@@ -157,7 +157,7 @@ export default function InclusaoPage() {
             <div className="flex items-center">
               <UserPlus className="w-8 h-8 text-blue-500 mr-3" />
               <div>
-                <p className="text-sm text-gray-500">Prontos para Inclusão</p>
+                <p className="text-sm text-gray-500">Prontos para Inclusêo</p>
                 <p className="text-3xl font-bold text-blue-600">{membrosElegiveis.length}</p>
               </div>
             </div>
@@ -184,7 +184,7 @@ export default function InclusaoPage() {
           </div>
         </div>
 
-        {/* Resultado da operação */}
+        {/* Resultado da operaçêo */}
         {resultado && (
           <div className={`mb-6 p-4 rounded-lg ${resultado.success ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'}`}>
             <div className="flex items-start">
@@ -195,7 +195,7 @@ export default function InclusaoPage() {
               )}
               <div className="flex-1">
                 <h3 className={`font-medium ${resultado.success ? 'text-green-900' : 'text-red-900'}`}>
-                  {resultado.success ? 'Inclusão Concluída!' : 'Erro na Inclusão'}
+                  {resultado.success ? 'Inclusêo Concluída!' : 'Erro na Inclusêo'}
                 </h3>
                 {resultado.results && (
                   <div className="mt-2 text-sm">
@@ -223,13 +223,13 @@ export default function InclusaoPage() {
           </div>
         )}
 
-        {/* Configuração de horário */}
+        {/* Configuraçêo de horário */}
         <div className="bg-white rounded-lg shadow mb-6 p-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">⏰ Agendamento Automático</h2>
           <div className="flex gap-4 items-end">
             <div className="flex-1">
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Horário diário para inclusão automática
+                Horário diário para inclusêo automática
               </label>
               <input
                 type="time"
@@ -254,10 +254,10 @@ export default function InclusaoPage() {
         <div className="bg-white rounded-lg shadow">
           <div className="px-6 py-4 border-b border-gray-200">
             <h2 className="text-lg font-semibold text-gray-900">
-              Membros Elegíveis para Inclusão
+              Membros Elegíveis para Inclusêo
             </h2>
             <p className="text-sm text-gray-500 mt-1">
-              Membros ativos com Telegram que ainda não entraram no grupo
+              Membros ativos com Telegram que ainda nêo entraram no grupo
             </p>
           </div>
 
@@ -288,7 +288,7 @@ export default function InclusaoPage() {
                     <td colSpan={5} className="px-6 py-8 text-center text-gray-500">
                       <UserPlus className="w-12 h-12 mx-auto mb-3 text-gray-300" />
                       <p className="font-medium">Nenhum membro elegível</p>
-                      <p className="text-sm">Todos os membros ativos já estão no grupo!</p>
+                      <p className="text-sm">Todos os membros ativos já estêo no grupo!</p>
                     </td>
                   </tr>
                 ) : (
@@ -321,12 +321,12 @@ export default function InclusaoPage() {
 
         {/* Informações */}
         <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <h3 className="text-sm font-medium text-blue-900 mb-2">ℹ️ Critérios de Inclusão</h3>
+          <h3 className="text-sm font-medium text-blue-900 mb-2">ℹ️ Critérios de Inclusêo</h3>
           <ul className="text-sm text-blue-800 space-y-1 list-disc list-inside">
             <li>Membro com status <strong>ativo</strong></li>
             <li>Possui Telegram User ID cadastrado</li>
-            <li>Ainda não está no grupo (sem histórico de entrada)</li>
-            <li>Data de vencimento não expirada</li>
+            <li>Ainda nêo está no grupo (sem histórico de entrada)</li>
+            <li>Data de vencimento nêo expirada</li>
           </ul>
         </div>
       </main>

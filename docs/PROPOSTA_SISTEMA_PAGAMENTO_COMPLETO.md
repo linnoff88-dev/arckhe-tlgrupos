@@ -1,13 +1,13 @@
 # 🎯 Proposta: Sistema Completo de Pagamento → Link → Email → Entrada
 
 **Data:** 2025-12-03
-**Versão:** 1.0 - Proposta Inicial
+**Versêo:** 1.0 - Proposta Inicial
 
 ---
 
-## 📋 VISÃO GERAL
+## 📋 VISêO GERAL
 
-Sistema integrado que automatiza completamente o fluxo desde o pagamento até a entrada no grupo Telegram, com atualização automática de todas as tabelas envolvidas.
+Sistema integrado que automatiza completamente o fluxo desde o pagamento até a entrada no grupo Telegram, com atualizaçêo automática de todas as tabelas envolvidas.
 
 ---
 
@@ -16,7 +16,7 @@ Sistema integrado que automatiza completamente o fluxo desde o pagamento até a 
 ```
 ┌─────────────────────────────────────────────────────┐
 │ 1. CLIENTE FAZ PAGAMENTO                            │
-│    - PIX, Boleto, Cartão, etc                       │
+│    - PIX, Boleto, Cartêo, etc                       │
 │    - Envia comprovante (opcional)                   │
 └───────────────────┬─────────────────────────────────┘
                     ↓
@@ -44,7 +44,7 @@ Sistema integrado que automatiza completamente o fluxo desde o pagamento até a 
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
-│ 4. TRIGGER/WEBHOOK DETECTA APROVAÇÃO ⚡              │
+│ 4. TRIGGER/WEBHOOK DETECTA APROVAÇêO ⚡              │
 │    (Automático via Supabase Database Webhook)       │
 │                                                     │
 │    ON UPDATE payments                               │
@@ -54,7 +54,7 @@ Sistema integrado que automatiza completamente o fluxo desde o pagamento até a 
 └───────────────────┬─────────────────────────────────┘
                     ↓
 ┌─────────────────────────────────────────────────────┐
-│ 5. SISTEMA PROCESSA APROVAÇÃO                       │
+│ 5. SISTEMA PROCESSA APROVAÇêO                       │
 │    POST /api/processar-aprovacao                    │
 │                                                     │
 │    a) Busca dados do payment + member + plan        │
@@ -200,7 +200,7 @@ CREATE TABLE payments (
   dias_acesso INTEGER DEFAULT 30,
 
   -- NOVOS CAMPOS (adicionar):
-  invite_link TEXT,                    -- Link gerado após aprovação
+  invite_link TEXT,                    -- Link gerado após aprovaçêo
   invite_link_enviado BOOLEAN DEFAULT FALSE,
   invite_link_usado BOOLEAN DEFAULT FALSE,
   invite_link_usado_em TIMESTAMP,
@@ -278,7 +278,7 @@ Fluxo:
    - status = 'ativo'
    - plan_id
    - payment_id
-6. Envia email com link (integração externa)
+6. Envia email com link (integraçêo externa)
 7. Registra log
 8. Retorna { success: true, invite_link }
 ```
@@ -400,7 +400,7 @@ CREATE INDEX IF NOT EXISTS idx_payments_entrada_confirmada ON payments(entrada_c
 CREATE INDEX IF NOT EXISTS idx_members_payment_id ON members(payment_id);
 
 -- Comentários
-COMMENT ON COLUMN payments.invite_link IS 'Link de convite gerado após aprovação';
+COMMENT ON COLUMN payments.invite_link IS 'Link de convite gerado após aprovaçêo';
 COMMENT ON COLUMN payments.invite_link_enviado IS 'Se o link foi enviado por email';
 COMMENT ON COLUMN payments.invite_link_usado IS 'Se o cliente usou o link e entrou';
 COMMENT ON COLUMN payments.entrada_confirmada IS 'Se a entrada foi confirmada pelo bot';
@@ -410,9 +410,9 @@ COMMENT ON COLUMN members.data_entrada_grupo IS 'Quando entrou efetivamente no g
 
 ---
 
-## 📧 INTEGRAÇÃO COM SISTEMA DE EMAIL
+## 📧 INTEGRAÇêO COM SISTEMA DE EMAIL
 
-### **Opção A: API Externa (Recomendado)**
+### **Opçêo A: API Externa (Recomendado)**
 
 ```typescript
 // src/services/email-service.ts
@@ -425,7 +425,7 @@ export async function enviarEmailAcesso(
   plano: string,
   valor: number
 ) {
-  // Integração com serviço externo (SendGrid, AWS SES, etc)
+  // Integraçêo com serviço externo (SendGrid, AWS SES, etc)
   const response = await fetch('https://api-email.com/send', {
     method: 'POST',
     headers: {
@@ -488,7 +488,7 @@ function gerarTemplateEmail(
             <p><strong>📅 Válido até:</strong> ${dataVencimento.toLocaleDateString('pt-BR')}</p>
           </div>
 
-          <p><strong>Clique no botão abaixo para entrar no grupo:</strong></p>
+          <p><strong>Clique no botêo abaixo para entrar no grupo:</strong></p>
 
           <center>
             <a href="${inviteLink}" class="button">
@@ -517,7 +517,7 @@ function gerarTemplateEmail(
 
 ---
 
-### **Opção B: Supabase Edge Function**
+### **Opçêo B: Supabase Edge Function**
 
 ```typescript
 // supabase/functions/send-access-email/index.ts
@@ -555,12 +555,12 @@ serve(async (req) => {
 ```
 ✅ src/lib/telegram-webhook.ts (detectar entrada e atualizar)
 ✅ src/app/api/payments/approve/route.ts (adicionar trigger)
-✅ src/app/dashboard/validar-pagamentos/page.tsx (botão aprovar)
+✅ src/app/dashboard/validar-pagamentos/page.tsx (botêo aprovar)
 ```
 
 ---
 
-## 📊 DASHBOARD: Tela de Validação
+## 📊 DASHBOARD: Tela de Validaçêo
 
 ### **Melhorias em `/dashboard/validar-pagamentos`**
 
@@ -581,7 +581,7 @@ serve(async (req) => {
   )}
 </td>
 
-// Botão de reenviar email
+// Botêo de reenviar email
 {payment.status === 'aprovado' && payment.invite_link && (
   <button
     onClick={() => reenviarEmail(payment.id)}
@@ -599,7 +599,7 @@ serve(async (req) => {
 ### **Criar sistema de alertas**
 
 ```typescript
-// Quando pagamento for aprovado mas entrada não for confirmada em 24h
+// Quando pagamento for aprovado mas entrada nêo for confirmada em 24h
 export async function verificarAcessosPendentes() {
   const { data: pendentes } = await supabase
     .from('payments')
@@ -608,10 +608,10 @@ export async function verificarAcessosPendentes() {
     .eq('entrada_confirmada', false)
     .lt('data_aprovacao', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
 
-  // Enviar notificação para admin
+  // Enviar notificaçêo para admin
   if (pendentes && pendentes.length > 0) {
     await enviarAlertaAdmin(`
-      ⚠️ ${pendentes.length} pagamentos aprovados mas cliente ainda não entrou no grupo.
+      ⚠️ ${pendentes.length} pagamentos aprovados mas cliente ainda nêo entrou no grupo.
       Verifique se os emails foram enviados.
     `);
   }
@@ -620,7 +620,7 @@ export async function verificarAcessosPendentes() {
 
 ---
 
-## ✅ CHECKLIST DE IMPLEMENTAÇÃO
+## ✅ CHECKLIST DE IMPLEMENTAÇêO
 
 ### **Fase 1: Banco de Dados**
 - [ ] Executar migration 021
@@ -635,9 +635,9 @@ export async function verificarAcessosPendentes() {
 
 ### **Fase 3: Bot**
 - [ ] Atualizar `telegram-webhook.ts`
-- [ ] Adicionar atualização de `payments`
+- [ ] Adicionar atualizaçêo de `payments`
 - [ ] Adicionar mensagem de boas-vindas personalizada
-- [ ] Testar detecção de entrada
+- [ ] Testar detecçêo de entrada
 
 ### **Fase 4: Email**
 - [ ] Criar `email-service.ts`
@@ -646,9 +646,9 @@ export async function verificarAcessosPendentes() {
 - [ ] Testar envio
 
 ### **Fase 5: Dashboard**
-- [ ] Atualizar tela de validação
+- [ ] Atualizar tela de validaçêo
 - [ ] Adicionar coluna "Status do Link"
-- [ ] Adicionar botão "Reenviar Email"
+- [ ] Adicionar botêo "Reenviar Email"
 - [ ] Adicionar alertas
 
 ### **Fase 6: Testes**
@@ -667,7 +667,7 @@ export async function verificarAcessosPendentes() {
 2. Sistema processa automaticamente
 3. Email é enviado automaticamente
 4. Acompanha status em tempo real
-5. Recebe alerta se cliente não entrar
+5. Recebe alerta se cliente nêo entrar
 ```
 
 ### **Cliente:**
@@ -686,7 +686,7 @@ export async function verificarAcessosPendentes() {
 ✅ Member atualizado com telegram_user_id
 ✅ Bot sincronizado
 ✅ Logs registrados
-✅ Zero intervenção manual
+✅ Zero intervençêo manual
 ```
 
 ---
@@ -711,7 +711,7 @@ WHERE p.status = 'aprovado'
   AND p.entrada_confirmada = FALSE
 ORDER BY p.data_aprovacao DESC;
 
--- Taxa de conversão (aprovação → entrada)
+-- Taxa de conversêo (aprovaçêo → entrada)
 SELECT
   COUNT(*) FILTER (WHERE status = 'aprovado') as total_aprovados,
   COUNT(*) FILTER (WHERE entrada_confirmada = TRUE) as total_entrou,
@@ -722,7 +722,7 @@ SELECT
   ) as taxa_conversao_pct
 FROM payments;
 
--- Tempo médio entre aprovação e entrada
+-- Tempo médio entre aprovaçêo e entrada
 SELECT
   AVG(EXTRACT(EPOCH FROM (invite_link_usado_em - data_aprovacao)) / 3600) as horas_media
 FROM payments
@@ -733,17 +733,17 @@ WHERE entrada_confirmada = TRUE;
 
 ## 🚀 PRÓXIMOS PASSOS
 
-Após implementação básica:
+Após implementaçêo básica:
 
 1. **Sistema de retry automático** - Se email falhar, tentar novamente
-2. **Notificação via WhatsApp** - Além de email
-3. **Link de renovação** - Cliente pode renovar pelo próprio link
+2. **Notificaçêo via WhatsApp** - Além de email
+3. **Link de renovaçêo** - Cliente pode renovar pelo próprio link
 4. **Dashboard do cliente** - Ver seu status de pagamento
 5. **Webhooks** - Notificar sistemas externos
 
 ---
 
 **Documento criado em:** 2025-12-03
-**Status:** 📋 Proposta para Implementação
+**Status:** 📋 Proposta para Implementaçêo
 **Complexidade:** Média
 **Tempo estimado:** 2-3 dias de desenvolvimento

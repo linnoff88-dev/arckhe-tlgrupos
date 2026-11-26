@@ -181,7 +181,7 @@ export default function GerenciarPagamentosPage() {
     if (!selectedPayment) return;
 
     if (!rejectReason.trim()) {
-      alert('Por favor, informe o motivo da rejeição');
+      alert('Por favor, informe o motivo da rejeiçêo');
       return;
     }
 
@@ -218,7 +218,7 @@ export default function GerenciarPagamentosPage() {
   };
 
   const handleDelete = async (payment: Payment) => {
-    if (!confirm(`⚠️ ATENÇÃO: Deseja realmente EXCLUIR permanentemente este pagamento?\n\nMembro: ${payment.member?.nome}\nValor: R$ ${payment.valor}\n\nEsta ação NÃO pode ser desfeita!`)) {
+    if (!confirm(`⚠️ ATENÇêO: Deseja realmente EXCLUIR permanentemente este pagamento?\n\nMembro: ${payment.member?.nome}\nValor: R$ ${payment.valor}\n\nEsta açêo NêO pode ser desfeita!`)) {
       return;
     }
 
@@ -671,7 +671,7 @@ export default function GerenciarPagamentosPage() {
 
                 {selectedPayment.descricao && (
                   <div>
-                    <label className="text-sm font-medium text-gray-500">Descrição</label>
+                    <label className="text-sm font-medium text-gray-500">Descriçêo</label>
                     <p className="text-gray-900">{selectedPayment.descricao}</p>
                   </div>
                 )}
@@ -717,7 +717,7 @@ export default function GerenciarPagamentosPage() {
 
                   {selectedPayment.data_aprovacao && (
                     <div>
-                      <label className="text-sm font-medium text-gray-500">Data de Aprovação</label>
+                      <label className="text-sm font-medium text-gray-500">Data de Aprovaçêo</label>
                       <p className="text-gray-900">
                         {new Date(selectedPayment.data_aprovacao).toLocaleString('pt-BR')}
                       </p>
@@ -742,7 +742,7 @@ export default function GerenciarPagamentosPage() {
 
                   {selectedPayment.motivo_rejeicao && (
                     <div className="col-span-2">
-                      <label className="text-sm font-medium text-red-500">Motivo da Rejeição</label>
+                      <label className="text-sm font-medium text-red-500">Motivo da Rejeiçêo</label>
                       <p className="text-gray-900 bg-red-50 p-3 rounded border border-red-200">
                         {selectedPayment.motivo_rejeicao}
                       </p>
@@ -781,7 +781,7 @@ export default function GerenciarPagamentosPage() {
                 </div>
               )}
 
-              {/* Botão de Excluir para outros status */}
+              {/* Botêo de Excluir para outros status */}
               {selectedPayment.status !== 'pendente' && (
                 <div className="flex gap-3 pt-6 border-t">
                   <button
@@ -805,7 +805,7 @@ export default function GerenciarPagamentosPage() {
         </div>
       )}
 
-      {/* Modal de Rejeição */}
+      {/* Modal de Rejeiçêo */}
       {showRejectModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-[60]">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
@@ -813,7 +813,7 @@ export default function GerenciarPagamentosPage() {
               Rejeitar Pagamento
             </h3>
             <p className="text-gray-600 mb-4">
-              Informe o motivo da rejeição:
+              Informe o motivo da rejeiçêo:
             </p>
             <textarea
               value={rejectReason}
@@ -837,7 +837,7 @@ export default function GerenciarPagamentosPage() {
                 disabled={actionLoading || !rejectReason.trim()}
                 className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
               >
-                Confirmar Rejeição
+                Confirmar Rejeiçêo
               </button>
             </div>
           </div>
@@ -984,10 +984,10 @@ export default function GerenciarPagamentosPage() {
                   />
                 </div>
 
-                {/* Descrição */}
+                {/* Descriçêo */}
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Descrição (opcional)
+                    Descriçêo (opcional)
                   </label>
                   <input
                     type="text"

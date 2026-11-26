@@ -3,7 +3,7 @@ const { bot } = require('../src/lib/telegram-webhook');
 
 console.log('🤖 Iniciando Bot do Telegram em modo POLLING...\n');
 console.log('⚠️  Este modo é apenas para DESENVOLVIMENTO');
-console.log('⚠️  Em produção use webhook com HTTPS\n');
+console.log('⚠️  Em produçêo use webhook com HTTPS\n');
 
 async function startPolling() {
   try {

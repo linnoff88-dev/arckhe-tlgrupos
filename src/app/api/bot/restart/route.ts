@@ -10,9 +10,9 @@ const execAsync = promisify(exec);
  */
 export async function POST(request: NextRequest) {
   try {
-    console.log('[Bot Restart] Iniciando reinicialização do bot...');
+    console.log('[Bot Restart] Iniciando reinicializaçêo do bot...');
 
-    // Tentar reiniciar com PM2 primeiro (produção)
+    // Tentar reiniciar com PM2 primeiro (produçêo)
     try {
       const { stdout: pm2List } = await execAsync('pm2 list');
 
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
         });
       }
     } catch (pm2Error) {
-      console.log('[Bot Restart] PM2 não disponível, tentando método alternativo...');
+      console.log('[Bot Restart] PM2 nêo disponível, tentando método alternativo...');
     }
 
     // Fallback: Matar processos Node.js do bot (desenvolvimento)
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
             await execAsync(`kill -15 ${pid}`); // SIGTERM (graceful)
             console.log(`[Bot Restart] Processo ${pid} finalizado`);
           } catch (killError) {
-            console.warn(`[Bot Restart] Não foi possível matar processo ${pid}`);
+            console.warn(`[Bot Restart] Nêo foi possível matar processo ${pid}`);
           }
         }
 
@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
         });
       }
 
-      // Se não encontrou processos, apenas iniciar
+      // Se nêo encontrou processos, apenas iniciar
       console.log('[Bot Restart] Nenhum processo encontrado, iniciando bot...');
       exec('npm run start:bot');
 
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: 'Não foi possível reiniciar o bot',
+          error: 'Nêo foi possível reiniciar o bot',
           details: error.message,
         },
         { status: 500 }
@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: 'Erro ao processar reinicialização do bot',
+        error: 'Erro ao processar reinicializaçêo do bot',
         details: error.message,
       },
       { status: 500 }

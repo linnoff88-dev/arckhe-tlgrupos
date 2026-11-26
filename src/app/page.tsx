@@ -69,10 +69,10 @@ export default function HomePage() {
             <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-blue-500">
               <div className="text-4xl mb-4">🔄</div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Automação Completa
+                Automaçêo Completa
               </h3>
               <p className="text-gray-600 mb-4">
-                Envio automático de links, notificações de vencimento e remoção de membros vencidos.
+                Envio automático de links, notificações de vencimento e remoçêo de membros vencidos.
               </p>
               <Link href="/configuracoes" className="text-blue-600 hover:underline flex items-center gap-1">
                 Configurar <ArrowRight className="w-4 h-4" />
@@ -83,7 +83,7 @@ export default function HomePage() {
             <div className="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow border-t-4 border-green-500">
               <div className="text-4xl mb-4">💰</div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Gestão de Pagamentos
+                Gestêo de Pagamentos
               </h3>
               <p className="text-gray-600 mb-4">
                 Gerenciamento completo: Validar, Planos e Histórico em abas organizadas.
@@ -109,12 +109,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Instalação e Deploy */}
+        {/* Instalaçêo e Deploy */}
         <section id="instalacao" className="mb-16">
           <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl shadow-lg p-8 border-2 border-green-500">
             <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center gap-3">
               <Play className="w-8 h-8 text-green-600" />
-              🚀 Instalação e Deploy na VPS
+              🚀 Instalaçêo e Deploy na VPS
             </h2>
 
             {/* Requisitos */}
@@ -144,7 +144,7 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Passos de Instalação */}
+            {/* Passos de Instalaçêo */}
             <div className="space-y-6">
               {/* Passo 1 - Clonar */}
               <div className="bg-white rounded-lg p-6 border-l-4 border-green-500">
@@ -207,10 +207,10 @@ NEXT_PUBLIC_APP_URL=http://seu-ip-vps`}</code>
               <div className="bg-white rounded-lg p-6 border-l-4 border-green-500">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">4</span>
-                  <h3 className="text-xl font-bold text-gray-900">Startar o Sistema em Produção</h3>
+                  <h3 className="text-xl font-bold text-gray-900">Startar o Sistema em Produçêo</h3>
                 </div>
                 <pre className="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto">
-                  <code>{`# Dar permissão de execução
+                  <code>{`# Dar permissêo de execuçêo
 chmod +x prod-start.sh
 
 # Iniciar tudo (Dashboard + Bot)
@@ -218,7 +218,7 @@ chmod +x prod-start.sh
                 </pre>
                 <div className="mt-4 bg-green-50 border-l-4 border-green-400 p-4 rounded">
                   <p className="text-sm text-green-800">
-                    ✅ <strong>O script irá:</strong> Instalar dependências → Fazer build → Iniciar com PM2 → Salvar configuração
+                    ✅ <strong>O script irá:</strong> Instalar dependências → Fazer build → Iniciar com PM2 → Salvar configuraçêo
                   </p>
                 </div>
               </div>
@@ -336,9 +336,9 @@ npm install
                 Crie planos de acesso e configure formas de pagamento:
               </p>
               <ul className="list-disc list-inside text-gray-600 space-y-2 mb-4">
-                <li><Link href="/pagamentos-new" className="text-green-600 hover:underline">Pagamentos → Planos</Link> - Configure valores e duração (30, 60, 90 dias)</li>
+                <li><Link href="/pagamentos-new" className="text-green-600 hover:underline">Pagamentos → Planos</Link> - Configure valores e duraçêo (30, 60, 90 dias)</li>
                 <li><Link href="/configuracoes" className="text-green-600 hover:underline">Chave PIX Global</Link> - Configure em Configurações → Pagamento</li>
-                <li>Formas de pagamento integradas no sistema de validação</li>
+                <li>Formas de pagamento integradas no sistema de validaçêo</li>
               </ul>
             </div>
 
@@ -381,7 +381,7 @@ npm install
                 <li><strong>3 avisos configuráveis</strong> - Ex: 5, 7 e 30 dias antes</li>
                 <li><strong>Canais:</strong> Telegram e/ou Email</li>
                 <li><strong>Mensagem customizável</strong> com variáveis <code className="bg-gray-100 px-2 py-1 rounded">{'{nome}'}</code> e <code className="bg-gray-100 px-2 py-1 rounded">{'{dias}'}</code></li>
-                <li><strong>Remoção automática</strong> de membros vencidos</li>
+                <li><strong>Remoçêo automática</strong> de membros vencidos</li>
               </ul>
             </div>
 
@@ -399,7 +399,7 @@ npm install
               <ul className="list-disc list-inside text-gray-600 space-y-2">
                 <li>📊 Estatísticas de membros (ativos, vencidos, vencendo)</li>
                 <li>💰 Receita total e do mês</li>
-                <li>⚠️ Alertas de membros que precisam de atenção</li>
+                <li>⚠️ Alertas de membros que precisam de atençêo</li>
                 <li>📈 Métricas de pagamentos pendentes e aprovados</li>
               </ul>
             </div>
@@ -409,7 +409,7 @@ npm install
         {/* Menus Principais */}
         <section className="mb-16">
           <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-            🗂️ Navegação do Sistema
+            🗂️ Navegaçêo do Sistema
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
@@ -454,7 +454,7 @@ npm install
                 Como configurar o envio de emails?
               </h3>
               <p className="text-gray-700 text-sm">
-                Vá em <strong>Configurações → Email</strong> e escolha um provedor (Gmail, Resend ou SendGrid). Para Gmail, você precisa gerar uma <strong>Senha de App</strong> (não use a senha normal!).
+                Vá em <strong>Configurações → Email</strong> e escolha um provedor (Gmail, Resend ou SendGrid). Para Gmail, você precisa gerar uma <strong>Senha de App</strong> (nêo use a senha normal!).
               </p>
             </div>
 
@@ -473,7 +473,7 @@ npm install
             <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6 border-l-4 border-purple-500">
               <h3 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
                 <Clock className="w-5 h-5 text-purple-600" />
-                Como funciona a remoção automática?
+                Como funciona a remoçêo automática?
               </h3>
               <p className="text-gray-700 text-sm">
                 Configure em <strong>Configurações → Bot</strong>. Escolha o horário (ex: 03:00) e o sistema remove automaticamente membros vencidos dos grupos diariamente.
@@ -504,7 +504,7 @@ npm install
             </p>
 
             <div className="space-y-4">
-              {/* Processo 1 - Validação de Links */}
+              {/* Processo 1 - Validaçêo de Links */}
               <div className="bg-white rounded-lg p-6 border-l-4 border-blue-500">
                 <div className="flex items-start gap-4">
                   <div className="bg-blue-100 rounded-full p-3 flex-shrink-0">
@@ -512,10 +512,10 @@ npm install
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-gray-900 mb-2">
-                      Validação de Links de Convite
+                      Validaçêo de Links de Convite
                     </h3>
                     <p className="text-gray-600 text-sm mb-3">
-                      Verifica pagamentos aprovados que não receberam link de convite e tenta gerar novamente, enviando notificações por email e Telegram.
+                      Verifica pagamentos aprovados que nêo receberam link de convite e tenta gerar novamente, enviando notificações por email e Telegram.
                     </p>
                     <div className="bg-blue-50 rounded p-3 text-sm space-y-2">
                       <div className="flex items-center gap-2">
@@ -544,7 +544,7 @@ npm install
                       Notificações de Vencimento
                     </h3>
                     <p className="text-gray-600 text-sm mb-3">
-                      Envia avisos para membros que estão próximos do vencimento (configurável em 3 períodos: ex. 5, 7 e 30 dias).
+                      Envia avisos para membros que estêo próximos do vencimento (configurável em 3 períodos: ex. 5, 7 e 30 dias).
                     </p>
                     <div className="bg-yellow-50 rounded p-3 text-sm space-y-2">
                       <div className="flex items-center gap-2">
@@ -562,7 +562,7 @@ npm install
                 </div>
               </div>
 
-              {/* Processo 3 - Remoção de Expirados */}
+              {/* Processo 3 - Remoçêo de Expirados */}
               <div className="bg-white rounded-lg p-6 border-l-4 border-red-500">
                 <div className="flex items-start gap-4">
                   <div className="bg-red-100 rounded-full p-3 flex-shrink-0">
@@ -570,7 +570,7 @@ npm install
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-gray-900 mb-2">
-                      Remoção de Membros Expirados
+                      Remoçêo de Membros Expirados
                     </h3>
                     <p className="text-gray-600 text-sm mb-3">
                       Remove automaticamente membros com acesso vencido dos grupos do Telegram (horário configurável).
@@ -591,7 +591,7 @@ npm install
                 </div>
               </div>
 
-              {/* Processo 4 - Verificação de Expirações */}
+              {/* Processo 4 - Verificaçêo de Expirações */}
               <div className="bg-white rounded-lg p-6 border-l-4 border-purple-500">
                 <div className="flex items-start gap-4">
                   <div className="bg-purple-100 rounded-full p-3 flex-shrink-0">
@@ -599,7 +599,7 @@ npm install
                   </div>
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-gray-900 mb-2">
-                      Verificação de Expirações
+                      Verificaçêo de Expirações
                     </h3>
                     <p className="text-gray-600 text-sm mb-3">
                       Atualiza status de membros que venceram, marcando-os como "expirado" no banco de dados.
@@ -652,11 +652,11 @@ npm install
           </div>
         </section>
 
-        {/* Documentação */}
+        {/* Documentaçêo */}
         <section>
           <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl shadow-2xl p-8 text-center">
             <h2 className="text-3xl font-bold mb-4">
-              📚 Documentação Completa
+              📚 Documentaçêo Completa
             </h2>
             <p className="text-lg opacity-90 mb-6">
               Quer saber mais detalhes sobre o sistema de notificações, cron jobs e configurações avançadas?
@@ -667,7 +667,7 @@ npm install
               className="inline-flex items-center gap-2 px-8 py-4 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg"
             >
               <FileText className="w-5 h-5" />
-              Ver Documentação Técnica
+              Ver Documentaçêo Técnica
             </a>
           </div>
         </section>

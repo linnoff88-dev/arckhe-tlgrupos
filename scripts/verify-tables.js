@@ -38,7 +38,7 @@ async function verifyTables() {
         console.log(`   ✅ ${table.padEnd(25)} - ${count || 0} registros`);
       }
     } catch (err) {
-      console.log(`   ❌ ${table.padEnd(25)} - EXCEÇÃO: ${err.message}`);
+      console.log(`   ❌ ${table.padEnd(25)} - EXCEÇêO: ${err.message}`);
     }
   }
 
@@ -52,7 +52,7 @@ async function verifyTables() {
       .limit(0);
 
     if (error) {
-      console.log('   ⚠️  Não foi possível verificar colunas:', error.message);
+      console.log('   ⚠️  Nêo foi possível verificar colunas:', error.message);
     } else {
       console.log('   ✅ members.no_grupo - Coluna existe!');
       console.log('   ✅ members.plan_id - Coluna existe!');
@@ -87,7 +87,7 @@ async function verifyTables() {
   }
 
   console.log('\n=================================');
-  console.log('✅ VERIFICAÇÃO CONCLUÍDA!');
+  console.log('✅ VERIFICAÇêO CONCLUÍDA!');
   console.log('=================================\n');
 }
 

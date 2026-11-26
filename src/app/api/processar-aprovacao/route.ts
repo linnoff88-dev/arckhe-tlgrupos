@@ -10,7 +10,7 @@ const ADMIN_CHAT_ID = process.env.TELEGRAM_ADMIN_CHAT_ID
 /**
  * POST /api/processar-aprovacao
  *
- * Processa aprovação de pagamento e gera link de acesso
+ * Processa aprovaçêo de pagamento e gera link de acesso
  *
  * Body:
  * {
@@ -29,10 +29,10 @@ export async function POST(request: NextRequest) {
   try {
     const { payment_id, group_id } = await request.json();
 
-    // Validação básica
+    // Validaçêo básica
     if (!payment_id || !group_id) {
       return NextResponse.json(
-        { error: 'payment_id e group_id são obrigatórios' },
+        { error: 'payment_id e group_id sêo obrigatórios' },
         { status: 400 }
       );
     }
@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
     if (paymentError || !payment) {
       console.error('Erro ao buscar pagamento:', paymentError);
       return NextResponse.json(
-        { error: 'Pagamento não encontrado' },
+        { error: 'Pagamento nêo encontrado' },
         { status: 404 }
       );
     }
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
     // Validar que pagamento está aprovado
     if (payment.status !== 'aprovado') {
       return NextResponse.json(
-        { error: 'Pagamento não está aprovado' },
+        { error: 'Pagamento nêo está aprovado' },
         { status: 400 }
       );
     }
@@ -96,20 +96,20 @@ export async function POST(request: NextRequest) {
     if (groupError || !telegramGroup) {
       console.error('Erro ao buscar grupo:', groupError);
       return NextResponse.json(
-        { error: 'Grupo não encontrado' },
+        { error: 'Grupo nêo encontrado' },
         { status: 404 }
       );
     }
 
     // 3. Gera link de convite no Telegram
-    // ⭐ SEM expire_date = link nunca expira por tempo (só por uso ou revogação)
+    // ⭐ SEM expire_date = link nunca expira por tempo (só por uso ou revogaçêo)
     let inviteLink: string;
     try {
       const result = await bot.telegram.createChatInviteLink(
         telegramGroup.chat_id,
         {
           member_limit: 1  // Link expira após 1 uso
-          // ⭐ NÃO tem expire_date
+          // ⭐ NêO tem expire_date
         }
       );
       inviteLink = result.invite_link;
@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. Salva na tabela payment_access_codes
-    // ⭐ COPIA dados de payments (NÃO calcula)
+    // ⭐ COPIA dados de payments (NêO calcula)
     const { data: accessCode, error: insertError } = await supabase
       .from('payment_access_codes')
       .insert({
@@ -165,7 +165,7 @@ export async function POST(request: NextRequest) {
         usuario_telefone: payment.members.telefone,
         usuario_telegram_id: payment.members.telegram_user_id,
 
-        // ⭐ COPIA de payments (NÃO calcula)
+        // ⭐ COPIA de payments (NêO calcula)
         data_vencimento_acesso: payment.data_vencimento,
         dias_acesso: payment.dias_acesso,
 
@@ -182,7 +182,7 @@ export async function POST(request: NextRequest) {
     if (insertError) {
       console.error('Erro ao salvar access code:', insertError);
 
-      // Tenta revogar o link do Telegram para não deixar link órfão
+      // Tenta revogar o link do Telegram para nêo deixar link órfêo
       try {
         await bot.telegram.revokeChatInviteLink(telegramGroup.chat_id, inviteLink);
       } catch {}
@@ -193,7 +193,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 6. Log da ação
+    // 6. Log da açêo
     await supabase.from('logs').insert({
       member_id: payment.member_id,
       acao: 'geracao_link',
@@ -219,7 +219,7 @@ export async function POST(request: NextRequest) {
     });
 
   } catch (error: any) {
-    console.error('Erro geral ao processar aprovação:', error);
+    console.error('Erro geral ao processar aprovaçêo:', error);
     return NextResponse.json(
       { error: 'Erro interno do servidor', details: error.message },
       { status: 500 }

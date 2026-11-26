@@ -24,7 +24,7 @@ export default function StatusPage() {
     const results: HealthCheck[] = [];
 
     try {
-      // 1. Verificação completa de saúde
+      // 1. Verificaçêo completa de saúde
       const healthRes = await fetch('/api/health');
       const healthData = await healthRes.json();
 
@@ -99,7 +99,7 @@ export default function StatusPage() {
           name: 'Sistema de Pagamentos',
           status: pendingCount > 0 ? 'warning' : 'success',
           message: pendingCount > 0
-            ? `${pendingCount} pagamentos pendentes de aprovação`
+            ? `${pendingCount} pagamentos pendentes de aprovaçêo`
             : 'Nenhum pagamento pendente',
           details: { pending: pendingCount }
         });
@@ -130,19 +130,19 @@ export default function StatusPage() {
         });
       }
 
-      // 5. Verificar configuração do sistema (via API)
+      // 5. Verificar configuraçêo do sistema (via API)
       const configRes = await fetch('/api/config');
       if (configRes.ok) {
         results.push({
-          name: 'Configuração do Sistema',
+          name: 'Configuraçêo do Sistema',
           status: 'success',
           message: 'Variáveis de ambiente OK'
         });
       } else {
         results.push({
-          name: 'Configuração do Sistema',
+          name: 'Configuraçêo do Sistema',
           status: 'warning',
-          message: 'Não foi possível verificar configurações'
+          message: 'Nêo foi possível verificar configurações'
         });
       }
 
@@ -176,7 +176,7 @@ export default function StatusPage() {
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">Status do Sistema</h1>
                 <p className="text-sm text-gray-500 mt-1">
-                  Diagnóstico de saúde da aplicação
+                  Diagnóstico de saúde da aplicaçêo
                 </p>
               </div>
             </div>
@@ -211,7 +211,7 @@ export default function StatusPage() {
               </p>
               {lastUpdate && (
                 <p className="text-sm opacity-75 mt-2">
-                  Última verificação: {lastUpdate.toLocaleString('pt-BR')}
+                  Última verificaçêo: {lastUpdate.toLocaleString('pt-BR')}
                 </p>
               )}
             </div>
@@ -276,7 +276,7 @@ export default function StatusPage() {
           <p className="text-sm text-blue-800">
             Este painel verifica a saúde de todos os componentes críticos do sistema:
             estatísticas, APIs, pagamentos, grupos Telegram e configurações.
-            Clique em "Atualizar" para executar uma nova verificação.
+            Clique em "Atualizar" para executar uma nova verificaçêo.
           </p>
         </div>
       </main>

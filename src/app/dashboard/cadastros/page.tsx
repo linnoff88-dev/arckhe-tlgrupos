@@ -144,7 +144,7 @@ export default function CadastrosPage() {
               : 'bg-white text-gray-700 hover:bg-gray-100'
           }`}
         >
-          Pendente Validação ({statusCounts.comprovante_enviado})
+          Pendente Validaçêo ({statusCounts.comprovante_enviado})
         </button>
         <button
           onClick={() => setStatusFilter('pago')}
@@ -180,7 +180,7 @@ export default function CadastrosPage() {
             Nenhum cadastro encontrado
           </h3>
           <p className="text-gray-600">
-            Não há cadastros com o status selecionado.
+            Nêo há cadastros com o status selecionado.
           </p>
         </div>
       ) : (
@@ -282,7 +282,7 @@ export default function CadastrosPage() {
                   ) : cadastro.status === 'comprovante_enviado' ? (
                     <div className="flex items-center gap-2 text-blue-600">
                       <Clock className="w-5 h-5" />
-                      <span className="font-medium">Aguardando validação do comprovante</span>
+                      <span className="font-medium">Aguardando validaçêo do comprovante</span>
                     </div>
                   ) : cadastro.status === 'cancelado' ? (
                     <div className="flex items-center gap-2 text-red-600">

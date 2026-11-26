@@ -1,12 +1,12 @@
-# 📋 Guia de Configuração dos Serviços
+# 📋 Guia de Configuraçêo dos Serviços
 
 Este documento explica como configurar todos os serviços de terceiros necessários para o funcionamento completo do sistema TLGrupos.
 
 ## 📧 Serviços de Email
 
-### Opção 1: Resend (Recomendado)
+### Opçêo 1: Resend (Recomendado)
 
-**Por que usar:** Interface simples, preço acessível, fácil configuração.
+**Por que usar:** Interface simples, preço acessível, fácil configuraçêo.
 
 1. Acesse [resend.com](https://resend.com) e crie uma conta
 2. Verifique seu domínio:
@@ -22,13 +22,13 @@ Este documento explica como configurar todos os serviços de terceiros necessár
    RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
    ```
 
-### Opção 2: SendGrid
+### Opçêo 2: SendGrid
 
 1. Acesse [sendgrid.com](https://sendgrid.com) e crie uma conta
 2. Verifique seu domínio em "Settings" → "Sender Authentication"
 3. Crie uma API Key:
    - Vá em "Settings" → "API Keys"
-   - Crie com permissão "Mail Send"
+   - Crie com permissêo "Mail Send"
 4. Configure no `.env`:
    ```env
    EMAIL_PROVIDER=sendgrid
@@ -59,12 +59,12 @@ Este documento explica como configurar todos os serviços de terceiros necessár
 
 ## 💳 Gateway de Pagamento PIX
 
-### Opção 1: Mercado Pago (Mais Popular)
+### Opçêo 1: Mercado Pago (Mais Popular)
 
 1. Acesse [mercadopago.com.br](https://mercadopago.com.br) e crie uma conta vendedor
-2. Vá em "Seu negócio" → "Configurações" → "Gestão e Administração"
+2. Vá em "Seu negócio" → "Configurações" → "Gestêo e Administraçêo"
 3. Clique em "Credenciais"
-4. Copie as credenciais de **Produção**:
+4. Copie as credenciais de **Produçêo**:
    - Access Token
    - Public Key
 5. Configure webhook:
@@ -76,7 +76,7 @@ Este documento explica como configurar todos os serviços de terceiros necessár
    MERCADOPAGO_PUBLIC_KEY=APP_USR-xxxxxxxx
    ```
 
-### Opção 2: Asaas
+### Opçêo 2: Asaas
 
 1. Acesse [asaas.com](https://asaas.com) e crie uma conta
 2. Vá em "Integrações" → "API"
@@ -89,7 +89,7 @@ Este documento explica como configurar todos os serviços de terceiros necessár
    ASAAS_API_KEY=sua-api-key
    ```
 
-### Opção 3: PicPay
+### Opçêo 3: PicPay
 
 1. Entre em contato com PicPay para E-commerce
 2. Receba suas credenciais (Token e Seller Token)
@@ -100,7 +100,7 @@ Este documento explica como configurar todos os serviços de terceiros necessár
    PICPAY_SELLER_TOKEN=seu-seller-token
    ```
 
-## 🤖 Configuração do Telegram Bot
+## 🤖 Configuraçêo do Telegram Bot
 
 1. Abra o Telegram e converse com [@BotFather](https://t.me/botfather)
 2. Envie `/newbot` e siga as instruções
@@ -151,16 +151,16 @@ Usado para proteger rotas de cron jobs:
    CRON_SECRET=sua-senha-gerada
    ```
 
-### Variáveis de Ambiente em Produção (Vercel)
+### Variáveis de Ambiente em Produçêo (Vercel)
 
 1. Vá em seu projeto no Vercel
 2. Settings → Environment Variables
 3. Adicione todas as variáveis do `.env`
-4. **IMPORTANTE:** Não commite o arquivo `.env` no Git!
+4. **IMPORTANTE:** Nêo commite o arquivo `.env` no Git!
 
-## 🔄 Configuração de Cron Jobs (Vercel)
+## 🔄 Configuraçêo de Cron Jobs (Vercel)
 
-Se estiver usando Vercel, os cron jobs já estão configurados no `vercel.json`:
+Se estiver usando Vercel, os cron jobs já estêo configurados no `vercel.json`:
 
 ```json
 {
@@ -208,7 +208,7 @@ curl -X POST http://localhost:3000/api/webhook/pix \
 
 Use o CloudMailin para enviar um email de teste para o endereço gerado.
 
-## 🎯 Checklist de Configuração
+## 🎯 Checklist de Configuraçêo
 
 - [ ] Supabase configurado (URL e Keys)
 - [ ] Bot do Telegram criado e configurado
@@ -224,10 +224,10 @@ Use o CloudMailin para enviar um email de teste para o endereço gerado.
 ## 🆘 Suporte
 
 Se tiver dúvidas:
-1. Verifique os logs em `console.log` na aplicação
+1. Verifique os logs em `console.log` na aplicaçêo
 2. Teste cada webhook individualmente
-3. Verifique se todas as variáveis de ambiente estão corretas
-4. Confirme que os webhooks estão recebendo requisições
+3. Verifique se todas as variáveis de ambiente estêo corretas
+4. Confirme que os webhooks estêo recebendo requisições
 
 ## 📝 Próximos Passos
 

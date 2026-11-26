@@ -40,14 +40,14 @@ A página de Settings tem VÁRIAS seções. Role a página e procure por:
 └────────────────────────────────────────────────────┘
 ```
 
-Esta seção aparece **ANTES** de:
+Esta seçêo aparece **ANTES** de:
 - ❌ Configurações Gerais
 - ❌ Configurações do Bot
 - ❌ Informações do Sistema
 
 ---
 
-## 📱 Se NÃO estiver vendo:
+## 📱 Se NêO estiver vendo:
 
 ### 1. Limpe o cache do navegador
 ```
@@ -64,7 +64,7 @@ Ctrl + Shift + P (Firefox)
 ### 3. Verifique se está na página certa
 ```
 URL correta: http://157.180.72.42/dashboard/settings
-NÃO é:      http://157.180.72.42/dashboard
+NêO é:      http://157.180.72.42/dashboard
 ```
 
 ### 4. Abra o Console do navegador (F12) e execute:
@@ -95,7 +95,7 @@ pm2 restart all
 ## 🎯 O que fazer quando encontrar:
 
 ### 1. **Baixar o cadastro.html**
-   - Clique no botão roxo "⬇️ Baixar cadastro.html"
+   - Clique no botêo roxo "⬇️ Baixar cadastro.html"
    - Arquivo será baixado para seu computador
 
 ### 2. **Hospedar o arquivo**
@@ -119,7 +119,7 @@ pm2 restart all
 
 ### 5. **Salvar**
    - Role até o final da página
-   - Clique no botão azul "💾 Salvar Alterações"
+   - Clique no botêo azul "💾 Salvar Alterações"
    - Aguarde mensagem verde de sucesso
 
 ### 6. **Testar**
@@ -130,7 +130,7 @@ pm2 restart all
 
 ## 🐛 Debug
 
-Se ainda não aparecer, verifique os logs:
+Se ainda nêo aparecer, verifique os logs:
 
 ```bash
 # Ver logs do Next.js
@@ -147,12 +147,12 @@ pm2 logs
 Quando abrir http://157.180.72.42/dashboard/settings você deve ver:
 
 - [ ] Header "⚙️ Configurações" no topo
-- [ ] Logo abaixo, seção "🔗 URL do Formulário de Cadastro" (PRIMEIRA SEÇÃO)
+- [ ] Logo abaixo, seçêo "🔗 URL do Formulário de Cadastro" (PRIMEIRA SEÇêO)
 - [ ] Campo de input para URL
 - [ ] Toggle verde/cinza para "Usar URL Externa"
 - [ ] Box azul com dica sobre baixar o HTML
-- [ ] Botão roxo "Baixar cadastro.html"
-- [ ] Botão azul "Testar URL" (se houver URL configurada)
+- [ ] Botêo roxo "Baixar cadastro.html"
+- [ ] Botêo azul "Testar URL" (se houver URL configurada)
 - [ ] Mais abaixo: "Configurações Gerais"
 - [ ] Mais abaixo: "Configurações do Bot"
 - [ ] Mais abaixo: "Informações do Sistema"
@@ -163,7 +163,7 @@ Quando abrir http://157.180.72.42/dashboard/settings você deve ver:
 **Você VÊ tudo isso?**
 
 - ✅ **SIM** → Ótimo! Basta configurar a URL e salvar
-- ❌ **NÃO** → Execute: `pm2 restart all` e atualize a página com Ctrl+Shift+R
+- ❌ **NêO** → Execute: `pm2 restart all` e atualize a página com Ctrl+Shift+R
 
 ---
 

@@ -85,7 +85,7 @@ services:
     depends_on:
       - tlgrupos
 
-  # Cron Job Runner (notificações e verificação de expirados)
+  # Cron Job Runner (notificações e verificaçêo de expirados)
   tlgrupos-cron:
     build:
       context: .

@@ -10,12 +10,12 @@ Sistema completo para gerenciar processos automáticos (cron jobs) através da i
 
 ✅ **Visualizar** todos os cron jobs configurados
 ✅ **Adicionar** novos processos automáticos
-✅ **Editar** frequência, endpoint, descrição
+✅ **Editar** frequência, endpoint, descriçêo
 ✅ **Ativar/Desativar** processos com toggle
 ✅ **Executar manualmente** qualquer processo
-✅ **Excluir** processos não utilizados
+✅ **Excluir** processos nêo utilizados
 ✅ **Monitorar** estatísticas (execuções, sucessos, erros)
-✅ **Atualização automática** do crontab na VPS
+✅ **Atualizaçêo automática** do crontab na VPS
 
 ---
 
@@ -39,7 +39,7 @@ Sistema completo para gerenciar processos automáticos (cron jobs) através da i
 ### 1. Banco de Dados
 **`scripts/create-cron-jobs-table.js`**
 - Script para criar tabela `cron_jobs` no Supabase
-- Já inclui os 4 processos padrão do sistema
+- Já inclui os 4 processos padrêo do sistema
 
 ### 2. Serviço de Gerenciamento
 **`src/services/crontab-manager.ts`**
@@ -62,7 +62,7 @@ Sistema completo para gerenciar processos automáticos (cron jobs) através da i
 - Página completa de gerenciamento
 - Tabela com todos os processos
 - Modal para criar/editar
-- Botões de ação (executar, editar, excluir)
+- Botões de açêo (executar, editar, excluir)
 - Estatísticas em tempo real
 
 ### 5. Menu Sidebar
@@ -72,7 +72,7 @@ Sistema completo para gerenciar processos automáticos (cron jobs) através da i
 
 ---
 
-## 🚀 Instalação
+## 🚀 Instalaçêo
 
 ### Passo 1: Criar Tabela no Supabase
 
@@ -105,7 +105,7 @@ CREATE TABLE IF NOT EXISTS cron_jobs (
 CREATE INDEX IF NOT EXISTS idx_cron_jobs_ativo ON cron_jobs(ativo);
 CREATE INDEX IF NOT EXISTS idx_cron_jobs_proximo_exec ON cron_jobs(proximo_exec);
 
--- Processos padrão
+-- Processos padrêo
 INSERT INTO cron_jobs (nome, descricao, endpoint, frequencia, ativo) VALUES
 ('Processar Pagamentos', 'Gera links de convite para pagamentos aprovados sem link', '/api/cron/process-approved-payments', '*/15 * * * *', true),
 ('Verificar Expirações', 'Verifica membros com data de vencimento próxima', '/api/cron/check-expirations', '0 * * * *', true),
@@ -118,7 +118,7 @@ ON CONFLICT DO NOTHING;
 
 1. Fazer login no sistema
 2. Clicar em **"Cron Jobs"** no menu lateral (abaixo de Status)
-3. Visualizar os 4 processos padrão já configurados
+3. Visualizar os 4 processos padrêo já configurados
 
 ### Passo 3: Atualizar Crontab na VPS (Primeira Vez)
 
@@ -134,8 +134,8 @@ cd /var/www/TLGrupos
 # - Ativar/desativar um processo
 # - Excluir um processo
 
-# Para forçar atualização manual (caso necessário):
-# Execute qualquer alteração via web (ex: editar descrição)
+# Para forçar atualizaçêo manual (caso necessário):
+# Execute qualquer alteraçêo via web (ex: editar descriçêo)
 ```
 
 ---
@@ -147,7 +147,7 @@ cd /var/www/TLGrupos
 1. Clicar em **"Adicionar Processo"**
 2. Preencher formulário:
    - **Nome**: Ex: "Backup Diário"
-   - **Descrição**: Ex: "Faz backup do banco de dados"
+   - **Descriçêo**: Ex: "Faz backup do banco de dados"
    - **Endpoint**: Ex: "/api/cron/backup-database"
    - **Frequência**: Selecionar da lista (5min, 15min, 1h, diário, etc.)
    - **Ativo**: Marcar se quiser ativar imediatamente
@@ -170,14 +170,14 @@ cd /var/www/TLGrupos
 ### Executar Manualmente
 
 1. Clicar no ícone de **play (▶️)**
-2. Confirmar execução
+2. Confirmar execuçêo
 3. Aguardar resultado (sucesso ou erro)
-4. Estatísticas são atualizadas automaticamente
+4. Estatísticas sêo atualizadas automaticamente
 
 ### Excluir Processo
 
 1. Clicar no ícone de **lixeira (🗑️)**
-2. Confirmar exclusão
+2. Confirmar exclusêo
 3. ✅ Crontab atualizado automaticamente!
 
 ---
@@ -187,16 +187,16 @@ cd /var/www/TLGrupos
 A interface mostra para cada processo:
 
 ### Informações Básicas
-- Nome e descrição
+- Nome e descriçêo
 - Endpoint que será chamado
-- Frequência de execução
+- Frequência de execuçêo
 
 ### Estatísticas
 - **Total de execuções**
 - **Total de sucessos** ✅
 - **Total de erros** ❌
-- **Última execução** (data/hora)
-- **Próxima execução** (estimada)
+- **Última execuçêo** (data/hora)
+- **Próxima execuçêo** (estimada)
 
 ### Status
 - **Ativo** (verde) - Processo rodando normalmente
@@ -206,7 +206,7 @@ A interface mostra para cada processo:
 
 ## 🔧 Frequências Disponíveis
 
-| Opção | Cron Expression | Descrição |
+| Opçêo | Cron Expression | Descriçêo |
 |-------|----------------|-----------|
 | A cada 5 minutos | `*/5 * * * *` | Muito frequente |
 | A cada 10 minutos | `*/10 * * * *` | Frequente |
@@ -226,28 +226,28 @@ A interface mostra para cada processo:
 
 ## 🔐 Segurança
 
-### Proteção da API
-- Todos os endpoints protegidos com autenticação
+### Proteçêo da API
+- Todos os endpoints protegidos com autenticaçêo
 - Apenas usuários autorizados podem gerenciar cron jobs
-- Endpoints de execução verificam `CRON_SECRET`
+- Endpoints de execuçêo verificam `CRON_SECRET`
 
 ### Validações
 - Endpoint deve começar com `/api/`
-- Frequência deve ser expressão cron válida
-- Não permite duplicação de processos críticos
+- Frequência deve ser expressêo cron válida
+- Nêo permite duplicaçêo de processos críticos
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Problema: Crontab não atualiza na VPS
+### Problema: Crontab nêo atualiza na VPS
 
 **Causa**: Código em desenvolvimento (NODE_ENV !== 'production')
 
-**Solução**:
+**Soluçêo**:
 ```bash
-# Em desenvolvimento, o crontab NÃO é instalado automaticamente
-# Para testar em produção:
+# Em desenvolvimento, o crontab NêO é instalado automaticamente
+# Para testar em produçêo:
 export NODE_ENV=production
 npm run build
 npm start
@@ -260,7 +260,7 @@ npm start
 2. Endpoint começa com `/api/`?
 3. Frequência é válida?
 
-### Problema: Processo não executa
+### Problema: Processo nêo executa
 
 **Verificar**:
 1. Status está **Ativo**?
@@ -270,11 +270,11 @@ npm start
 
 ---
 
-## 📋 Checklist de Instalação
+## 📋 Checklist de Instalaçêo
 
 - [ ] Executar SQL no Supabase (criar tabela)
 - [ ] Acessar `/admin/cron-jobs`
-- [ ] Verificar 4 processos padrão listados
+- [ ] Verificar 4 processos padrêo listados
 - [ ] Testar executar manualmente um processo
 - [ ] Editar frequência de algum processo
 - [ ] Ver estatísticas atualizadas
@@ -309,13 +309,13 @@ npm start
 # Ver crontab instalado
 crontab -l
 
-# Ver logs de execução
+# Ver logs de execuçêo
 tail -f /var/log/tlgrupos/*.log
 
-# Forçar regeneração do crontab (via API)
+# Forçar regeneraçêo do crontab (via API)
 curl -X PUT http://localhost:3000/api/admin/cron-jobs \
   -H "Content-Type: application/json" \
-  -d '{"id":"uuid-do-job","descricao":"Nova descrição"}'
+  -d '{"id":"uuid-do-job","descricao":"Nova descriçêo"}'
 ```
 
 ---
@@ -324,7 +324,7 @@ curl -X PUT http://localhost:3000/api/admin/cron-jobs \
 
 Possíveis melhorias futuras:
 
-1. **Dashboard de Logs**: Página para ver logs de execução direto na web
+1. **Dashboard de Logs**: Página para ver logs de execuçêo direto na web
 2. **Alertas**: Email/Telegram quando processo falha X vezes seguidas
 3. **Agendamento único**: Executar processo apenas 1 vez em data específica
 4. **Dependências**: Processo A só roda se processo B teve sucesso
@@ -340,10 +340,10 @@ Se tiver dúvidas ou problemas:
 1. Verificar este documento
 2. Acessar `/admin/cron-jobs` e ver estatísticas
 3. Consultar logs em `/var/log/tlgrupos/`
-4. Verificar documentação em `CRON-SETUP.md`
+4. Verificar documentaçêo em `CRON-SETUP.md`
 
 ---
 
 **Desenvolvido para TLGrupos**
 Sistema de Gerenciamento de Grupos Telegram
-Versão 1.3.0
+Versêo 1.3.0

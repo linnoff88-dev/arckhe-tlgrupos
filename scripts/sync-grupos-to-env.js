@@ -25,8 +25,8 @@ async function syncGruposToEnv() {
       .order('created_at', { ascending: true });
 
     if (error) {
-      console.log('❌ Erro ou tabela não existe:', error.message);
-      console.log('\n💡 Dica: A tabela telegram_groups ainda não foi criada.');
+      console.log('❌ Erro ou tabela nêo existe:', error.message);
+      console.log('\n💡 Dica: A tabela telegram_groups ainda nêo foi criada.');
       console.log('   Você pode gerenciar grupos manualmente editando .env.local\n');
       return;
     }
@@ -42,7 +42,7 @@ async function syncGruposToEnv() {
     groups.forEach((g, i) => {
       console.log(`${i + 1}. ${g.nome}`);
       console.log(`   ID: ${g.telegram_group_id}`);
-      if (g.descricao) console.log(`   Descrição: ${g.descricao}`);
+      if (g.descricao) console.log(`   Descriçêo: ${g.descricao}`);
       console.log('');
     });
 
@@ -61,7 +61,7 @@ async function syncGruposToEnv() {
       envContent = envContent.replace(regex, `TELEGRAM_GROUP_ID=${groupIds}`);
       console.log('✏️  Atualizando .env.local...');
     } else {
-      console.log('⚠️  TELEGRAM_GROUP_ID não encontrado no .env.local');
+      console.log('⚠️  TELEGRAM_GROUP_ID nêo encontrado no .env.local');
       console.log('   Adicione manualmente: TELEGRAM_GROUP_ID=' + groupIds);
       return;
     }

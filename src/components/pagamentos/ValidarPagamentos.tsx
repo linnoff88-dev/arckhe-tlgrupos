@@ -85,7 +85,7 @@ export default function ValidarPagamentos() {
   }
 
   async function handleReprovar(cadastro: CadastroPendente) {
-    const motivo = prompt('Motivo da reprovação:');
+    const motivo = prompt('Motivo da reprovaçêo:');
     if (!motivo) return;
 
     setProcessingId(cadastro.id);
@@ -106,7 +106,7 @@ export default function ValidarPagamentos() {
       if (data.success) {
         const mensagem = [
           '❌ ' + data.message,
-          data.data?.email_enviado ? '\n\n📧 Email de notificação enviado' : '\n\n⚠️ Erro ao enviar email de notificação',
+          data.data?.email_enviado ? '\n\n📧 Email de notificaçêo enviado' : '\n\n⚠️ Erro ao enviar email de notificaçêo',
         ].join('');
 
         alert(mensagem);
@@ -139,7 +139,7 @@ export default function ValidarPagamentos() {
             Nenhum comprovante pendente
           </h3>
           <p className="text-gray-600">
-            Não há comprovantes aguardando validação no momento.
+            Nêo há comprovantes aguardando validaçêo no momento.
           </p>
         </div>
       ) : (

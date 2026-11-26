@@ -3,7 +3,7 @@ import { sendInviteLink } from '@/services/email-service';
 
 /**
  * API de teste para verificar se o envio de email está funcionando
- * DELETE esta rota em produção!
+ * DELETE esta rota em produçêo!
  */
 export async function POST(request: NextRequest) {
   try {

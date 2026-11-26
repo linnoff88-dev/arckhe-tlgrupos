@@ -50,7 +50,7 @@ export function useCadastroTexts() {
         }
       } catch (error) {
         console.error('Erro ao carregar textos:', error);
-        // Manter textos padrão em caso de erro
+        // Manter textos padrêo em caso de erro
       } finally {
         setLoading(false);
       }

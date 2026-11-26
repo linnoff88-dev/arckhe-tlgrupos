@@ -6,12 +6,12 @@ console.log('🔍 Verificando banco de dados do TLGrupos...\n');
 
 // Verificar variáveis de ambiente
 console.log('📋 Verificando configurações:');
-console.log(`  NEXT_PUBLIC_SUPABASE_URL: ${process.env.NEXT_PUBLIC_SUPABASE_URL ? '✓ Configurado' : '✗ NÃO configurado'}`);
-console.log(`  SUPABASE_SERVICE_ROLE_KEY: ${process.env.SUPABASE_SERVICE_ROLE_KEY ? '✓ Configurado' : '✗ NÃO configurado'}`);
+console.log(`  NEXT_PUBLIC_SUPABASE_URL: ${process.env.NEXT_PUBLIC_SUPABASE_URL ? '✓ Configurado' : '✗ NêO configurado'}`);
+console.log(`  SUPABASE_SERVICE_ROLE_KEY: ${process.env.SUPABASE_SERVICE_ROLE_KEY ? '✓ Configurado' : '✗ NêO configurado'}`);
 console.log('');
 
 if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
-  console.error('❌ Variáveis de ambiente não configuradas!');
+  console.error('❌ Variáveis de ambiente nêo configuradas!');
   console.error('   Verifique o arquivo .env.local');
   process.exit(1);
 }
@@ -132,12 +132,12 @@ async function checkDatabase() {
     console.log('');
 
     if ((membersCount || 0) === 0 && (pendingCount || 0) === 0) {
-      console.log('⚠️  ATENÇÃO: Não há membros cadastrados em nenhuma tabela!');
+      console.log('⚠️  ATENÇêO: Nêo há membros cadastrados em nenhuma tabela!');
       console.log('');
       console.log('Possíveis causas:');
-      console.log('  1. O bot não está salvando os cadastros no banco');
+      console.log('  1. O bot nêo está salvando os cadastros no banco');
       console.log('  2. As pessoas se cadastraram mas houve erro ao salvar');
-      console.log('  3. Os dados estão em outro banco/ambiente');
+      console.log('  3. Os dados estêo em outro banco/ambiente');
       console.log('');
       console.log('Próximos passos:');
       console.log('  - Verifique os logs do bot Telegram');
@@ -156,11 +156,11 @@ async function checkDatabase() {
     console.error('❌ Erro ao verificar banco:', error.message);
     if (error.message.includes('fetch failed')) {
       console.error('');
-      console.error('Problema de conexão com Supabase!');
+      console.error('Problema de conexêo com Supabase!');
       console.error('Verifique:');
       console.error('  - A URL do Supabase está correta?');
       console.error('  - A service role key está correta?');
-      console.error('  - Há conexão com a internet?');
+      console.error('  - Há conexêo com a internet?');
     }
   }
 }
@@ -168,7 +168,7 @@ async function checkDatabase() {
 checkDatabase()
   .then(() => {
     console.log('');
-    console.log('✓ Verificação concluída!');
+    console.log('✓ Verificaçêo concluída!');
     process.exit(0);
   })
   .catch((err) => {

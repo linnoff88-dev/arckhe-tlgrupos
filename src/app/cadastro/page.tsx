@@ -64,7 +64,7 @@ function CadastroContent() {
     setMensagem('');
 
     try {
-      // Validação
+      // Validaçêo
       if (!formData.nome || !formData.email || !formData.telefone) {
         alert('Por favor, preencha todos os campos obrigatórios (Nome, Email e Telefone)');
         setLoading(false);
@@ -171,7 +171,7 @@ function CadastroContent() {
                       Cadastro Realizado!
                     </p>
                     <p className="text-sm text-gray-600">
-                      Clique no botão abaixo para entrar no grupo
+                      Clique no botêo abaixo para entrar no grupo
                     </p>
                   </div>
 
@@ -225,7 +225,7 @@ function CadastroContent() {
                   onChange={handleChange}
                   required
                   className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="João da Silva"
+                  placeholder="Joêo da Silva"
                 />
               </div>
             </div>
@@ -283,7 +283,7 @@ function CadastroContent() {
                     value={formData.cidade}
                     onChange={handleChange}
                     className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                    placeholder="São Paulo"
+                    placeholder="Sêo Paulo"
                   />
                 </div>
               </div>
@@ -326,7 +326,7 @@ function CadastroContent() {
             {/* Nicho */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Nicho / Área de Atuação
+                Nicho / Área de Atuaçêo
               </label>
               <div className="relative">
                 <Target className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
@@ -401,7 +401,7 @@ function CadastroContent() {
             <span className="text-red-500">*</span> Campos obrigatórios
           </p>
 
-          {/* Informação sobre Renovação */}
+          {/* Informaçêo sobre Renovaçêo */}
           <div className="mt-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
             <h4 className="text-sm font-semibold text-yellow-900 mb-2">
               {texts.cadastro_aviso_titulo}

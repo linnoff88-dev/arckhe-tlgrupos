@@ -27,12 +27,12 @@ interface SendEmailResult {
 export async function sendEmail(params: SendEmailParams): Promise<SendEmailResult> {
   const { to, subject, html } = params;
 
-  // Verificar se as variáveis de ambiente estão configuradas
+  // Verificar se as variáveis de ambiente estêo configuradas
   if (!process.env.RESEND_API_KEY) {
-    console.warn('[Email] RESEND_API_KEY não configurado - email não será enviado');
+    console.warn('[Email] RESEND_API_KEY nêo configurado - email nêo será enviado');
     return {
       success: false,
-      error: 'RESEND_API_KEY não configurado',
+      error: 'RESEND_API_KEY nêo configurado',
     };
   }
 

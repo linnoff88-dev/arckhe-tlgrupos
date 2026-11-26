@@ -8,7 +8,7 @@ Isso acontece porque a **view `stats`** do Supabase está desatualizada ou com c
 
 ---
 
-## ✅ Solução Rápida
+## ✅ Soluçêo Rápida
 
 ### Passo 1: Acessar o Supabase
 
@@ -79,7 +79,7 @@ SELECT * FROM stats;
 
 A view `stats` do Supabase pode ficar desatualizada quando:
 - Há muitas atualizações simultâneas na tabela `members`
-- O cache do Supabase não foi invalidado
+- O cache do Supabase nêo foi invalidado
 - A view foi criada com uma estrutura antiga
 
 ---
@@ -100,9 +100,9 @@ Se os números forem diferentes, execute o script de refresh novamente.
 
 ---
 
-## 🚀 Prevenção Futura
+## 🚀 Prevençêo Futura
 
-A view é recalculada automaticamente a cada consulta, então esse problema não deveria acontecer. Mas se acontecer novamente:
+A view é recalculada automaticamente a cada consulta, entêo esse problema nêo deveria acontecer. Mas se acontecer novamente:
 
 1. Execute o script `refresh-stats-view.sql`
 2. Limpe o cache do navegador
@@ -120,7 +120,7 @@ Após executar o script, você deve ver:
 **Local:**
 - Total de Cadastros: 122
 
-**Produção (VPS):**
+**Produçêo (VPS):**
 - Total de Cadastros: 122
 
 Ambos devem mostrar o **mesmo número** porque usam o **mesmo banco Supabase**.

@@ -7,7 +7,7 @@ No plano **Hobby** (gratuito), precisamos usar serviços externos.
 
 ---
 
-## ✅ Solução: Usar Serviços Externos Gratuitos
+## ✅ Soluçêo: Usar Serviços Externos Gratuitos
 
 Esses serviços chamam suas APIs do Vercel em horários agendados, **totalmente grátis!**
 
@@ -17,7 +17,7 @@ Esses serviços chamam suas APIs do Vercel em horários agendados, **totalmente 
 
 Seu sistema precisa de 3 cron jobs:
 
-| Cron Job | URL | Frequência | Descrição |
+| Cron Job | URL | Frequência | Descriçêo |
 |----------|-----|------------|-----------|
 | **Notificações** | `/api/cron/send-notifications` | Diariamente às 9h | Envia avisos de vencimento |
 | **Remover Expirados** | `/api/cron/remove-expired` | Diariamente à meia-noite | Remove membros vencidos |
@@ -25,13 +25,13 @@ Seu sistema precisa de 3 cron jobs:
 
 ---
 
-## 🌟 OPÇÃO 1: cron-job.org (RECOMENDADO)
+## 🌟 OPÇêO 1: cron-job.org (RECOMENDADO)
 
 ### ✅ Vantagens:
 - 100% gratuito
 - Até 50 cron jobs
 - Interface simples
-- Monitoramento de execução
+- Monitoramento de execuçêo
 - Notificações por email
 
 ### 📋 Como Configurar:
@@ -57,7 +57,7 @@ Após o deploy no Vercel, você terá uma URL como:
    - **Title:** `TLGrupos - Notificações`
    - **URL:** `https://tl-grupos.vercel.app/api/cron/send-notifications`
    - **Schedule:**
-     - Every day at: `09:00` (9h da manhã)
+     - Every day at: `09:00` (9h da manhê)
    - **Request method:** `GET`
    - **Headers:** (opcional)
      ```
@@ -101,7 +101,7 @@ Após o deploy no Vercel, você terá uma URL como:
 
 ---
 
-## 🌟 OPÇÃO 2: EasyCron
+## 🌟 OPÇêO 2: EasyCron
 
 ### ✅ Vantagens:
 - Gratuito até 20 cron jobs
@@ -121,7 +121,7 @@ Após o deploy no Vercel, você terá uma URL como:
 
 ---
 
-## 🌟 OPÇÃO 3: GitHub Actions (Para Devs)
+## 🌟 OPÇêO 3: GitHub Actions (Para Devs)
 
 Se você já usa GitHub, pode usar GitHub Actions gratuitamente!
 
@@ -173,7 +173,7 @@ jobs:
 
 ---
 
-## 🌟 OPÇÃO 4: Render (Alternativa ao Vercel)
+## 🌟 OPÇêO 4: Render (Alternativa ao Vercel)
 
 Se preferir, pode fazer deploy no **Render.com** que oferece cron jobs gratuitos!
 
@@ -185,14 +185,14 @@ Se preferir, pode fazer deploy no **Render.com** que oferece cron jobs gratuitos
 
 ## 🔒 Segurança: Proteger Cron Jobs
 
-Para evitar que outras pessoas chamem seus cron jobs, adicione autenticação:
+Para evitar que outras pessoas chamem seus cron jobs, adicione autenticaçêo:
 
 ### No código da API:
 
 ```typescript
 // src/app/api/cron/send-notifications/route.ts
 export async function GET(request: NextRequest) {
-  // Verificar autorização
+  // Verificar autorizaçêo
   const authHeader = request.headers.get('authorization');
   const token = authHeader?.replace('Bearer ', '');
 
@@ -220,7 +220,7 @@ Já está implementado! ✅
 
 ### GitHub Actions:
 - Veja em: Actions → Workflows
-- Logs detalhados de cada execução
+- Logs detalhados de cada execuçêo
 
 ---
 
@@ -234,7 +234,7 @@ Já está implementado! ✅
 
 ---
 
-## 🆚 Comparação
+## 🆚 Comparaçêo
 
 | Serviço | Grátis? | Limite | Facilidade |
 |---------|---------|--------|------------|
@@ -246,7 +246,7 @@ Já está implementado! ✅
 
 ---
 
-## 💡 Recomendação
+## 💡 Recomendaçêo
 
 Use **cron-job.org** - é o mais simples e confiável!
 
@@ -254,16 +254,16 @@ Use **cron-job.org** - é o mais simples e confiável!
 
 ## ❓ FAQ
 
-**P: Os cron jobs são obrigatórios?**
-R: Não! O sistema funciona normalmente sem eles. Eles apenas automatizam:
+**P: Os cron jobs sêo obrigatórios?**
+R: Nêo! O sistema funciona normalmente sem eles. Eles apenas automatizam:
 - Envio de lembretes de vencimento
-- Remoção automática de expirados
-- Verificação de pagamentos PIX
+- Remoçêo automática de expirados
+- Verificaçêo de pagamentos PIX
 
 **P: Posso usar apenas alguns cron jobs?**
 R: Sim! Você pode usar apenas o que precisar. O mais importante é o de **Remover Expirados**.
 
-**P: E se eu não usar cron jobs?**
+**P: E se eu nêo usar cron jobs?**
 R: Você pode fazer manualmente:
 - Dashboard → Auto Removal → Remover Expirados
 - Dashboard → Notifications → Enviar Notificações

@@ -60,11 +60,11 @@ export default function ExclusaoPage() {
       : groups.find(g => g.id === selectedGroup)?.title || 'o grupo selecionado';
 
     if (!confirm(
-      `⚠️ CONFIRMAR EXCLUSÃO\n\n` +
+      `⚠️ CONFIRMAR EXCLUSêO\n\n` +
       `Membro: ${member.nome}\n` +
       `Username: @${member.telegram_username || 'sem username'}\n` +
       `Remover de: ${groupName}\n\n` +
-      `Esta ação removerá o membro do(s) grupo(s) do Telegram.\n\n` +
+      `Esta açêo removerá o membro do(s) grupo(s) do Telegram.\n\n` +
       `Deseja continuar?`
     )) {
       return;
@@ -98,7 +98,7 @@ export default function ExclusaoPage() {
       console.error('Erro ao remover membro:', error);
       setResultado({
         success: false,
-        error: error.message || 'Erro ao processar exclusão',
+        error: error.message || 'Erro ao processar exclusêo',
       });
     } finally {
       setProcessing(false);
@@ -132,7 +132,7 @@ export default function ExclusaoPage() {
         <div className="px-8 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Exclusão Manual de Membros</h1>
+              <h1 className="text-2xl font-bold text-gray-900">Exclusêo Manual de Membros</h1>
               <p className="text-sm text-gray-500 mt-1">
                 Remover membros específicos dos grupos do Telegram
               </p>
@@ -171,7 +171,7 @@ export default function ExclusaoPage() {
           </div>
         </div>
 
-        {/* Resultado da operação */}
+        {/* Resultado da operaçêo */}
         {resultado && (
           <div
             className={`mb-6 p-4 rounded-lg ${
@@ -192,7 +192,7 @@ export default function ExclusaoPage() {
                     resultado.success ? 'text-green-900' : 'text-red-900'
                   }`}
                 >
-                  {resultado.success ? '✅ Exclusão Concluída!' : '❌ Erro na Exclusão'}
+                  {resultado.success ? '✅ Exclusêo Concluída!' : '❌ Erro na Exclusêo'}
                 </h3>
                 <p className="text-sm mt-1">{resultado.message}</p>
                 {resultado.results && (
@@ -297,7 +297,7 @@ export default function ExclusaoPage() {
                       <p className="text-sm">
                         {searchTerm
                           ? 'Tente ajustar os filtros de busca'
-                          : 'Não há membros ativos com Telegram cadastrado'}
+                          : 'Nêo há membros ativos com Telegram cadastrado'}
                       </p>
                     </td>
                   </tr>
@@ -342,11 +342,11 @@ export default function ExclusaoPage() {
         <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
           <h3 className="text-sm font-medium text-blue-900 mb-2">ℹ️ Informações</h3>
           <ul className="text-sm text-blue-800 space-y-1 list-disc list-inside">
-            <li>A exclusão remove o membro do grupo do Telegram <strong>imediatamente</strong></li>
-            <li>O membro <strong>NÃO</strong> será desativado no sistema, apenas removido do grupo</li>
-            <li>O membro poderá ser incluído novamente via página "Inclusão no Grupo"</li>
-            <li>Não serão apagadas as mensagens enviadas pelo membro</li>
-            <li>Use "Auto-Exclusão" para remover membros vencidos automaticamente</li>
+            <li>A exclusêo remove o membro do grupo do Telegram <strong>imediatamente</strong></li>
+            <li>O membro <strong>NêO</strong> será desativado no sistema, apenas removido do grupo</li>
+            <li>O membro poderá ser incluído novamente via página "Inclusêo no Grupo"</li>
+            <li>Nêo serêo apagadas as mensagens enviadas pelo membro</li>
+            <li>Use "Auto-Exclusêo" para remover membros vencidos automaticamente</li>
           </ul>
         </div>
 
@@ -355,9 +355,9 @@ export default function ExclusaoPage() {
           <div className="flex items-start">
             <AlertCircle className="w-5 h-5 text-yellow-600 mr-3 flex-shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-sm font-medium text-yellow-900 mb-1">⚠️ Atenção</h3>
+              <h3 className="text-sm font-medium text-yellow-900 mb-1">⚠️ Atençêo</h3>
               <p className="text-sm text-yellow-800">
-                Esta é uma ação <strong>irreversível</strong>. O membro será removido do(s) grupo(s)
+                Esta é uma açêo <strong>irreversível</strong>. O membro será removido do(s) grupo(s)
                 imediatamente. Certifique-se de que está removendo o membro correto antes de confirmar.
               </p>
             </div>

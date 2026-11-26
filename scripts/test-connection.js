@@ -6,27 +6,27 @@ require('dotenv').config({ path: '.env.local' });
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-console.log('🔍 Testando conexão com Supabase...\n');
+console.log('🔍 Testando conexêo com Supabase...\n');
 console.log(`URL: ${supabaseUrl}`);
-console.log(`Key: ${supabaseKey ? '✅ Encontrada' : '❌ Não encontrada'}\n`);
+console.log(`Key: ${supabaseKey ? '✅ Encontrada' : '❌ Nêo encontrada'}\n`);
 
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 async function testConnection() {
   try {
-    // Testa conexão básica
-    console.log('1️⃣  Testando conexão básica...');
+    // Testa conexêo básica
+    console.log('1️⃣  Testando conexêo básica...');
     const { data, error } = await supabase.from('members').select('count', { count: 'exact', head: true });
 
     if (error) {
       if (error.message.includes('relation') && error.message.includes('does not exist')) {
-        console.log('   ⚠️  Tabela "members" não existe ainda');
+        console.log('   ⚠️  Tabela "members" nêo existe ainda');
         console.log('   ℹ️  Execute as migrações primeiro (veja ATUALIZAR_BANCO_SUPABASE.md)\n');
       } else {
         console.log('   ❌ Erro:', error.message, '\n');
       }
     } else {
-      console.log('   ✅ Conexão OK!\n');
+      console.log('   ✅ Conexêo OK!\n');
     }
 
     // Lista tabelas existentes
@@ -37,7 +37,7 @@ async function testConnection() {
       .eq('schemaname', 'public');
 
     if (tablesError) {
-      console.log('   ⚠️  Não foi possível listar tabelas via API');
+      console.log('   ⚠️  Nêo foi possível listar tabelas via API');
       console.log('   ℹ️  Acesse o Dashboard para verificar manualmente\n');
     } else if (tables && tables.length > 0) {
       console.log('   ✅ Tabelas encontradas:');
@@ -48,13 +48,13 @@ async function testConnection() {
       console.log('   ℹ️  Execute as migrações (veja ATUALIZAR_BANCO_SUPABASE.md)\n');
     }
 
-    // Testa inserção (se tabela members existir)
+    // Testa inserçêo (se tabela members existir)
     console.log('3️⃣  Testando permissões...');
     const testInsert = await supabase.from('members').select('id').limit(1);
 
     if (testInsert.error) {
       if (testInsert.error.message.includes('relation') && testInsert.error.message.includes('does not exist')) {
-        console.log('   ⏭️  Pulando teste - tabela não existe\n');
+        console.log('   ⏭️  Pulando teste - tabela nêo existe\n');
       } else {
         console.log('   ❌ Erro:', testInsert.error.message, '\n');
       }
@@ -69,7 +69,7 @@ async function testConnection() {
     console.log('📋 Próximos passos:');
     console.log('1. Execute as migrações (veja ATUALIZAR_BANCO_SUPABASE.md)');
     console.log('2. Reinicie o servidor: npm run dev');
-    console.log('3. Teste a aplicação\n');
+    console.log('3. Teste a aplicaçêo\n');
 
   } catch (err) {
     console.error('❌ Erro fatal:', err.message);

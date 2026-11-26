@@ -1,10 +1,10 @@
-# 📡 Documentação da API - TLGrupos
+# 📡 Documentaçêo da API - TLGrupos
 
 Base URL: `http://localhost:3000/api` (desenvolvimento)
 
-## 📝 Autenticação
+## 📝 Autenticaçêo
 
-Os endpoints públicos não requerem autenticação.
+Os endpoints públicos nêo requerem autenticaçêo.
 Os endpoints de cron (`/api/cron/*`) requerem o header:
 
 ```
@@ -22,8 +22,8 @@ Authorization: Bearer SEU_CRON_SECRET
 **Query Parameters:**
 - `status` (opcional): `ativo`, `vencido`, `removido`
 - `search` (opcional): Busca por nome ou username
-- `limit` (opcional): Número de resultados (padrão: todos)
-- `offset` (opcional): Paginação
+- `limit` (opcional): Número de resultados (padrêo: todos)
+- `offset` (opcional): Paginaçêo
 
 **Exemplo:**
 ```bash
@@ -39,7 +39,7 @@ curl http://localhost:3000/api/members?status=ativo&limit=10
       "id": "uuid-aqui",
       "telegram_user_id": 123456789,
       "telegram_username": "joaosilva",
-      "nome": "João Silva",
+      "nome": "Joêo Silva",
       "email": "joao@example.com",
       "data_entrada": "2025-01-01T00:00:00Z",
       "data_vencimento": "2025-12-31T00:00:00Z",
@@ -69,7 +69,7 @@ curl http://localhost:3000/api/members/uuid-do-membro
   "success": true,
   "data": {
     "id": "uuid-aqui",
-    "nome": "João Silva",
+    "nome": "Joêo Silva",
     ...
   }
 }
@@ -84,7 +84,7 @@ curl http://localhost:3000/api/members/uuid-do-membro
 **Body (JSON):**
 ```json
 {
-  "nome": "João Silva",
+  "nome": "Joêo Silva",
   "telegram_username": "joaosilva",
   "telegram_user_id": 123456789,
   "data_vencimento": "2025-12-31",
@@ -110,7 +110,7 @@ curl http://localhost:3000/api/members/uuid-do-membro
 curl -X POST http://localhost:3000/api/members \
   -H "Content-Type: application/json" \
   -d '{
-    "nome": "João Silva",
+    "nome": "Joêo Silva",
     "telegram_username": "joaosilva",
     "data_vencimento": "2025-12-31"
   }'
@@ -122,7 +122,7 @@ curl -X POST http://localhost:3000/api/members \
   "success": true,
   "data": {
     "id": "uuid-gerado",
-    "nome": "João Silva",
+    "nome": "Joêo Silva",
     ...
   },
   "inviteLink": "https://t.me/+abc123xyz",
@@ -143,7 +143,7 @@ curl -X POST http://localhost:3000/api/members \
 **Body (JSON):**
 ```json
 {
-  "nome": "João Silva Atualizado",
+  "nome": "Joêo Silva Atualizado",
   "email": "novoemail@example.com",
   "data_vencimento": "2026-01-31",
   "status": "ativo",
@@ -151,7 +151,7 @@ curl -X POST http://localhost:3000/api/members \
 }
 ```
 
-**Todos os campos são opcionais** (atualize apenas o que precisar)
+**Todos os campos sêo opcionais** (atualize apenas o que precisar)
 
 **Exemplo:**
 ```bash
@@ -186,9 +186,9 @@ curl -X POST http://localhost:3000/api/members/uuid-do-membro/renew \
 
 **Notas:**
 - Atualiza a data de vencimento
-- Reseta os flags de notificação
+- Reseta os flags de notificaçêo
 - Muda o status para `ativo`
-- Registra a renovação nos logs
+- Registra a renovaçêo nos logs
 
 ---
 
@@ -217,7 +217,7 @@ curl -X DELETE http://localhost:3000/api/members/uuid-do-membro
 **Notas:**
 - Remove o membro do grupo Telegram
 - Marca o status como `removido` no banco
-- Registra a ação nos logs
+- Registra a açêo nos logs
 
 ---
 
@@ -248,7 +248,7 @@ curl http://localhost:3000/api/stats
 
 ---
 
-## ⚙️ Cron Jobs (Automação)
+## ⚙️ Cron Jobs (Automaçêo)
 
 ### Remover Membros Vencidos
 
@@ -354,12 +354,12 @@ Todos os endpoints retornam erros no formato:
 
 **Códigos HTTP:**
 - `200` - Sucesso
-- `400` - Requisição inválida
-- `401` - Não autorizado
-- `404` - Não encontrado
+- `400` - Requisiçêo inválida
+- `401` - Nêo autorizado
+- `404` - Nêo encontrado
 - `500` - Erro no servidor
 
-**Exemplo de erro de validação:**
+**Exemplo de erro de validaçêo:**
 ```json
 {
   "success": false,
@@ -388,12 +388,12 @@ curl http://localhost:3000/api/members
 # Criar membro
 curl -X POST http://localhost:3000/api/members \
   -H "Content-Type: application/json" \
-  -d '{"nome":"João","data_vencimento":"2025-12-31"}'
+  -d '{"nome":"Joêo","data_vencimento":"2025-12-31"}'
 
 # Atualizar membro
 curl -X PUT http://localhost:3000/api/members/uuid \
   -H "Content-Type: application/json" \
-  -d '{"nome":"João Atualizado"}'
+  -d '{"nome":"Joêo Atualizado"}'
 ```
 
 ### Usando JavaScript/Fetch
@@ -406,7 +406,7 @@ const response = await fetch('http://localhost:3000/api/members', {
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
-    nome: 'João Silva',
+    nome: 'Joêo Silva',
     data_vencimento: '2025-12-31',
   }),
 });
@@ -445,7 +445,7 @@ Importe a collection (crie um arquivo `postman_collection.json`):
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nome\": \"João Silva\",\n  \"data_vencimento\": \"2025-12-31\"\n}"
+          "raw": "{\n  \"nome\": \"Joêo Silva\",\n  \"data_vencimento\": \"2025-12-31\"\n}"
         },
         "url": "http://localhost:3000/api/members"
       }
@@ -464,7 +464,7 @@ Importe a collection (crie um arquivo `postman_collection.json`):
 curl -X POST http://localhost:3000/api/members \
   -H "Content-Type: application/json" \
   -d '{
-    "nome": "João Silva",
+    "nome": "Joêo Silva",
     "telegram_user_id": 123456789,
     "data_vencimento": "2025-12-31"
   }'
@@ -501,7 +501,7 @@ curl 'http://localhost:3000/api/members?status=ativo' | \
 
 ## 📚 Recursos Adicionais
 
-- [README.md](README.md) - Documentação completa
-- [SETUP.md](SETUP.md) - Guia de instalação
-- [Telegraf Docs](https://telegraf.js.org/) - Documentação do Telegram Bot
-- [Supabase Docs](https://supabase.com/docs) - Documentação do Supabase
+- [README.md](README.md) - Documentaçêo completa
+- [SETUP.md](SETUP.md) - Guia de instalaçêo
+- [Telegraf Docs](https://telegraf.js.org/) - Documentaçêo do Telegram Bot
+- [Supabase Docs](https://supabase.com/docs) - Documentaçêo do Supabase

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { sendRejectionEmail } from '@/services/email-service';
 import { z } from 'zod';
 
-// Schema de validação
+// Schema de validaçêo
 const enviarEmailReprovacaoSchema = z.object({
   email: z.string().email('Email inválido'),
   nome: z.string().min(1, 'Nome é obrigatório'),
@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     if (success) {
       return NextResponse.json({
         success: true,
-        message: 'Email de reprovação enviado com sucesso',
+        message: 'Email de reprovaçêo enviado com sucesso',
       });
     } else {
       return NextResponse.json(
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
       );
     }
   } catch (error: any) {
-    console.error('Erro ao enviar email de reprovação:', error);
+    console.error('Erro ao enviar email de reprovaçêo:', error);
 
     if (error instanceof z.ZodError) {
       return NextResponse.json(
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: error.message || 'Erro ao enviar email de reprovação',
+        error: error.message || 'Erro ao enviar email de reprovaçêo',
       },
       { status: 500 }
     );

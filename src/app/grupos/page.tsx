@@ -20,7 +20,7 @@ export default function GruposPage() {
     },
     {
       id: 'inclusao' as Tab,
-      label: 'Inclusão no Grupo',
+      label: 'Inclusêo no Grupo',
       icon: UserPlus,
       description: 'Incluir membros nos grupos',
     },
@@ -41,7 +41,7 @@ export default function GruposPage() {
             <div className="flex items-center gap-3">
               <Users className="w-8 h-8 text-blue-600" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Gestão de Grupos</h1>
+                <h1 className="text-2xl font-bold text-gray-900">Gestêo de Grupos</h1>
                 <p className="text-sm text-gray-500 mt-1">
                   Gerenciar grupos Telegram, inclusões e convites
                 </p>

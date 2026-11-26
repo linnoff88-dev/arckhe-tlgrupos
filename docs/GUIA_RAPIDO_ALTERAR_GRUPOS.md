@@ -54,7 +54,7 @@ No grupo do Telegram, digite:
 /status
 ```
 
-O bot deve responder. Se não responder, verifique:
+O bot deve responder. Se nêo responder, verifique:
 - [ ] Bot é administrador?
 - [ ] Permissões corretas?
 - [ ] ID está correto no .env.local?
@@ -106,19 +106,19 @@ TELEGRAM_GROUP_ID=-1002999888777,-1002111222333
 1. **Sempre reinicie o bot** após editar `.env.local`
 2. **Sempre adicione o bot como admin** antes de adicionar o ID
 3. **Sempre teste** com `/status` após adicionar um grupo
-4. **Não use espaços extras** (ou use, o sistema remove automaticamente)
+4. **Nêo use espaços extras** (ou use, o sistema remove automaticamente)
 5. **Mantenha o sinal de menos** no início do ID
 
 ---
 
 ## 🚨 Problemas Comuns
 
-| Problema | Solução |
+| Problema | Soluçêo |
 |----------|---------|
-| Bot não responde | Verifique se é admin com permissões corretas |
-| "Grupo não monitorado" | ID não está no .env.local ou bot não foi reiniciado |
-| Erro ao gerar convite | Falta permissão "Gerenciar convites" |
-| Erro ao remover membros | Falta permissão "Banir usuários" |
+| Bot nêo responde | Verifique se é admin com permissões corretas |
+| "Grupo nêo monitorado" | ID nêo está no .env.local ou bot nêo foi reiniciado |
+| Erro ao gerar convite | Falta permissêo "Gerenciar convites" |
+| Erro ao remover membros | Falta permissêo "Banir usuários" |
 
 ---
 
@@ -130,25 +130,25 @@ Use este template para organizar seus grupos:
 GRUPO 1:
 Nome: Grupo VIP Premium
 ID: -1002414487357
-Descrição: Membros pagantes mensais
+Descriçêo: Membros pagantes mensais
 Status: ✅ Ativo
 
 GRUPO 2:
 Nome: Grupo Free Trial
 ID: -1002345678901
-Descrição: Trial de 7 dias
+Descriçêo: Trial de 7 dias
 Status: ✅ Ativo
 
 GRUPO 3:
 Nome: Grupo Parceiros
 ID: -1002567890123
-Descrição: Parceiros e afiliados
+Descriçêo: Parceiros e afiliados
 Status: ⏸️ Pausado
 ```
 
 ---
 
-## 🔗 Documentação Completa
+## 🔗 Documentaçêo Completa
 
 Para mais detalhes, consulte:
 - [CONFIGURAR_MULTIPLOS_GRUPOS.md](./CONFIGURAR_MULTIPLOS_GRUPOS.md) - Guia completo
@@ -156,6 +156,6 @@ Para mais detalhes, consulte:
 
 ---
 
-**Última atualização:** 2025-11-21
+**Última atualizaçêo:** 2025-11-21
 
 🤖 Gerado com [Claude Code](https://claude.com/claude-code)
