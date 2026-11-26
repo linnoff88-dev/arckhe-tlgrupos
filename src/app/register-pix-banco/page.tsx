@@ -10,7 +10,7 @@ export default function RegisterPixBancoPage() {
   const [step, setStep] = useState<Step>('dados');
   const [loading, setLoading] = useState(false);
   const [qrCodeUrl, setQrCodeUrl] = useState('');
-  const [pixKey] = useState('inemapix@gmail.com');
+  const [pixKey] = useState('ARCKHÉpix@gmail.com');
 
   const [formData, setFormData] = useState({
     nome: '',
@@ -41,7 +41,7 @@ export default function RegisterPixBancoPage() {
 
   async function generateQRCode() {
     const planoSelecionado = planos[formData.plano as keyof typeof planos];
-    const pixPayload = `00020126580014br.gov.bcb.pix0136${pixKey}52040000530398654${planoSelecionado.preco.toFixed(2)}5802BR5925Inema Vip6009SAO PAULO62070503***6304`;
+    const pixPayload = `00020126580014br.gov.bcb.pix0136${pixKey}52040000530398654${planoSelecionado.preco.toFixed(2)}5802BR5925ARCKHÉ Vip6009SAO PAULO62070503***6304`;
 
     try {
       const url = await QRCode.toDataURL(pixPayload);

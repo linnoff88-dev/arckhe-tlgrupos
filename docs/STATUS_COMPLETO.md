@@ -46,7 +46,7 @@
 - **Campos adicionados:** Todos os novos campos do formulário
 
 ### 6. Bot do Telegram ✅
-- **Nome:** @INEMATLGrupobot
+- **Nome:** @ARCKHÉTLGrupobot
 - **ID:** 8211881890
 - **Modo:** Polling (desenvolvimento)
 - **Status:** 🟢 Rodando e funcional
@@ -115,7 +115,7 @@ npm run dev
 ```bash
 # Processo em background: 35f039
 npm run start:bot
-# Status: ✅ Bot conectado: @INEMATLGrupobot
+# Status: ✅ Bot conectado: @ARCKHÉTLGrupobot
 ```
 
 ---
@@ -176,7 +176,7 @@ CREATE TABLE members (
 ### Teste Completo (Recomendado):
 
 1. **Abra o Telegram**
-2. **Procure por:** @INEMATLGrupobot
+2. **Procure por:** @ARCKHÉTLGrupobot
 3. **Digite:** `/cadastro`
 4. **Clique no link** que o bot enviar
 5. **Preencha o formulário:**
@@ -334,7 +334,7 @@ Cadastra se Necessário → Silencioso
 
 **Pronto para uso!**
 
-Digite `/cadastro` no Telegram @INEMATLGrupobot para testar! 🚀
+Digite `/cadastro` no Telegram @ARCKHÉTLGrupobot para testar! 🚀
 
 ---
 

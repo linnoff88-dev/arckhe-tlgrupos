@@ -982,8 +982,8 @@ bot.command('status', async (ctx) => {
     `${diasRestantes < 0 ? '\n❌ Seu acesso está vencido. Solicite renovaçêo.' : ''}` +
     gruposText +
     `\n\n🔗 *Links Úteis:*\n` +
-    `🌐 [INEMA.VIP](https://inema.vip)\n` +
-    `🤖 [INEMA.Claude](https://inema.claude) _(Acesso Gratuito)_`;
+    `🌐 [ARCKHÉ.VIP](https://ARCKHÉ.vip)\n` +
+    `🤖 [ARCKHÉ.Claude](https://ARCKHÉ.claude) _(Acesso Gratuito)_`;
 
   // Se foi usado no grupo, enviar no privado
   if (isGroup) {

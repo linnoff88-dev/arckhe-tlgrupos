@@ -40,7 +40,7 @@ VALUES (
   'pix',
   'PIX Principal',
   TRUE,
-  'inemapix@gmail.com',
+  'ARCKHÉpix@gmail.com',
   'email',
   'comprovantes@tlgrupos.com',
   'TLGRUPOS',

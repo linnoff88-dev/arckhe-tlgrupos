@@ -363,7 +363,7 @@ export default function SettingsPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-600">Bot Username:</span>
-                  <span className="font-mono text-gray-900">@INEMATLGrupobot</span>
+                  <span className="font-mono text-gray-900">@ARCKHÉTLGrupobot</span>
                 </div>
               </div>
             </div>

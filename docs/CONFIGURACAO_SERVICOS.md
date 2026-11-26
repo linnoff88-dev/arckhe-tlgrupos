@@ -51,7 +51,7 @@ Este documento explica como configurar todos os serviços de terceiros necessár
 4. Anote os endereços de email gerados (ex: `xxxxx@cloudmailin.net`)
 5. Configure redirecionamento:
    - No seu provedor de email (Gmail, Outlook, etc)
-   - Redirecione emails de `inemapix@gmail.com` para o CloudMailin
+   - Redirecione emails de `ARCKHÉpix@gmail.com` para o CloudMailin
 
 **Alternativas:**
 - **SendGrid Inbound Parse:** Gratuito para baixo volume

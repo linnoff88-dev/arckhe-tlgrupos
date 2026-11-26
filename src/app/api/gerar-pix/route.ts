@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { serviceSupabase as supabase } from '@/lib/supabase';
 import QRCode from 'qrcode';
 
-const PIX_KEY = 'inemapix@gmail.com';
+const PIX_KEY = 'ARCKHÉpix@gmail.com';
 
 export async function POST(request: NextRequest) {
   try {
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
 
     // Gerar PIX payload (formato PIX Copia e Cola)
     const valorFormatado = valor.toFixed(2);
-    const pixPayload = `00020126580014br.gov.bcb.pix0136${PIX_KEY}52040000530398654${valorFormatado}5802BR5925Inema Vip6009SAO PAULO62070503***6304`;
+    const pixPayload = `00020126580014br.gov.bcb.pix0136${PIX_KEY}52040000530398654${valorFormatado}5802BR5925ARCKHÉ Vip6009SAO PAULO62070503***6304`;
 
     // Gerar QR Code em base64
     const qrCodeBase64 = await QRCode.toDataURL(pixPayload);

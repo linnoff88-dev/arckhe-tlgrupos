@@ -159,7 +159,7 @@ ssh seu-usuario@seu-ip
 # Criar diretório e clonar o projeto
 sudo mkdir -p /var/www
 cd /var/www
-sudo git clone https://github.com/inematds/TLGrupos.git
+sudo git clone https://github.com/linnoff88-dev/TLGrupos.git
 cd TLGrupos`}</code>
                 </pre>
               </div>

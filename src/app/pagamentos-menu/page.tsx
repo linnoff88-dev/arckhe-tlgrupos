@@ -43,7 +43,7 @@ export default function PagamentosMenuPage() {
       recursos: [
         'Gera QR Code PIX',
         'Cliente envia comprovante por email',
-        'Email: inemapix@gmail.com',
+        'Email: ARCKHÉpix@gmail.com',
         'Link enviado após validaçêo'
       ]
     },

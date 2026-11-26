@@ -423,7 +423,7 @@ npm run bmad:validate    # Validar configuraçêo
 ## 👥 Equipe
 
 **Desenvolvimento:** Sistema desenvolvido com auxílio de Claude Code
-**Repositório:** https://github.com/inematds/TLGrupos
+**Repositório:** https://github.com/linnoff88-dev/TLGrupos
 **Último Commit:** 614688a (21/11/2025)
 
 ---

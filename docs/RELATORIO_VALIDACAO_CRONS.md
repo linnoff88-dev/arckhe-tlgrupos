@@ -143,8 +143,8 @@ CRON_SECRET=Jk1A46JDI50PAMDwUkXyzmLcY/LJQXzw7FPnp3qOi+o=
 
 ### Configuraçêo de Email
 - **Provider**: Gmail
-- **Email From**: inematds@gmail.com
-- **Gmail User**: inematds@gmail.com
+- **Email From**: linnoff88-dev@gmail.com
+- **Gmail User**: linnoff88-dev@gmail.com
 - ✅ Gmail App Password configurado
 
 ---

@@ -4,7 +4,7 @@
 
 ✅ **Encontrei os 2 membros!** Eles estêo na tabela `members`:
 1. **Pintinhos** (Telegram ID: 7852460115)
-2. **INEMA** (Telegram ID: 7388953786, @INEMAtds)
+2. **ARCKHÉ** (Telegram ID: 7388953786, @linnoff88-dev)
 
 Ambos estêo ativos e com vencimento em 30 dias (21/12/2025).
 

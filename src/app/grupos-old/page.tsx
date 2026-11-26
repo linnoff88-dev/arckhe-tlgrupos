@@ -439,7 +439,7 @@ export default function GruposPage() {
                 <li>Vá nas configurações do grupo (⚙️)</li>
                 <li>Toque em "Administradores"</li>
                 <li>Toque em "Adicionar administrador"</li>
-                <li>Selecione o bot <strong>@INEMATLGrupobot</strong></li>
+                <li>Selecione o bot <strong>@ARCKHÉTLGrupobot</strong></li>
                 <li>Marque as permissões listadas acima</li>
                 <li>Salve as alterações</li>
               </ol>
@@ -472,7 +472,7 @@ export default function GruposPage() {
               <ul className="ml-6 mt-1 space-y-1 text-xs list-disc">
                 <li>Abra o grupo Telegram</li>
                 <li>Toque em "Adicionar membro"</li>
-                <li>Busque por <code className="bg-green-100 px-1 rounded">@INEMATLGrupobot</code></li>
+                <li>Busque por <code className="bg-green-100 px-1 rounded">@ARCKHÉTLGrupobot</code></li>
                 <li>Adicione o bot ao grupo</li>
               </ul>
             </li>
