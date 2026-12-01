@@ -209,7 +209,7 @@ Para ver qual URL está sendo usada:
 
 ```bash
 # Logs do bot ao processar /cadastro
-tail -f /var/log/tlgrupos/bot.log | grep "URL gerada"
+tail -f /var/log/arckhe-tlgrupos/bot.log | grep "URL gerada"
 
 # Deve aparecer:
 [Cadastro] URL gerada: http://157.180.72.42/cadastro.html?telegram_id=...

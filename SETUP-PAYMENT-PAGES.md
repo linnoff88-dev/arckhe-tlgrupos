@@ -406,7 +406,7 @@ Onde:
 
 ```bash
 # Ver logs da API
-tail -f /var/log/tlgrupos/access.log | grep enviar-comprovante
+tail -f /var/log/arckhe-tlgrupos/access.log | grep enviar-comprovante
 ```
 
 ---

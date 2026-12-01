@@ -76,7 +76,7 @@ Retorna estatísticas:
 # Enviar Notificações Pendentes - A cada 15 minutos
 */15 * * * * curl -s -X POST http://localhost:3000/api/cron/send-pending-notifications \
   -H "Authorization: Bearer Jk1A46JDI50PAMDwUkXyzmLcY/LJQXzw7FPnp3qOi+o=" \
-  >> /var/log/tlgrupos/enviar-notificacoes-pendentes.log 2>&1
+  >> /var/log/arckhe-tlgrupos/enviar-notificacoes-pendentes.log 2>&1
 ```
 
 ### Local (Teste)
@@ -181,13 +181,13 @@ LIMIT 20;
 
 ```bash
 # Ver últimas 50 linhas
-tail -50 /var/log/tlgrupos/enviar-notificacoes-pendentes.log
+tail -50 /var/log/arckhe-tlgrupos/enviar-notificacoes-pendentes.log
 
 # Acompanhar em tempo real
-tail -f /var/log/tlgrupos/enviar-notificacoes-pendentes.log
+tail -f /var/log/arckhe-tlgrupos/enviar-notificacoes-pendentes.log
 
 # Verificar erros
-grep -i "erro" /var/log/tlgrupos/enviar-notificacoes-pendentes.log
+grep -i "erro" /var/log/arckhe-tlgrupos/enviar-notificacoes-pendentes.log
 ```
 
 ### Dashboard

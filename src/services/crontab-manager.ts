@@ -53,7 +53,7 @@ export async function atualizarCrontab() {
       crontabContent += '# Nenhum cron job ativo no momento\n';
     } else {
       for (const job of jobs) {
-        const logFile = `/var/log/tlgrupos/${job.nome.toLowerCase().replace(/\s+/g, '-')}.log`;
+        const logFile = `/var/log/arckhe-tlgrupos/${job.nome.toLowerCase().replace(/\s+/g, '-')}.log`;
 
         crontabContent += `
 # ${job.nome}

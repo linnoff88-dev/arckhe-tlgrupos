@@ -310,7 +310,7 @@ npm start
 crontab -l
 
 # Ver logs de execuçêo
-tail -f /var/log/tlgrupos/*.log
+tail -f /var/log/arckhe-tlgrupos/*.log
 
 # Forçar regeneraçêo do crontab (via API)
 curl -X PUT http://localhost:3000/api/admin/cron-jobs \
@@ -339,7 +339,7 @@ Se tiver dúvidas ou problemas:
 
 1. Verificar este documento
 2. Acessar `/admin/cron-jobs` e ver estatísticas
-3. Consultar logs em `/var/log/tlgrupos/`
+3. Consultar logs em `/var/log/arckhe-tlgrupos/`
 4. Verificar documentaçêo em `CRON-SETUP.md`
 
 ---

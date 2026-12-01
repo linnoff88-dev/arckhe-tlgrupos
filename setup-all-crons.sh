@@ -41,12 +41,12 @@ echo ""
 # Criar diretórios de logs
 echo "📋 Criando diretórios de logs..."
 mkdir -p /var/log/tlgrupos
-touch /var/log/tlgrupos/cron-payments.log
-touch /var/log/tlgrupos/cron-expirations.log
-touch /var/log/tlgrupos/cron-notifications.log
-touch /var/log/tlgrupos/cron-removal.log
-chmod 666 /var/log/tlgrupos/*.log
-echo "   ✅ Logs criados em /var/log/tlgrupos/"
+touch /var/log/arckhe-tlgrupos/cron-payments.log
+touch /var/log/arckhe-tlgrupos/cron-expirations.log
+touch /var/log/arckhe-tlgrupos/cron-notifications.log
+touch /var/log/arckhe-tlgrupos/cron-removal.log
+chmod 666 /var/log/arckhe-tlgrupos/*.log
+echo "   ✅ Logs criados em /var/log/arckhe-tlgrupos/"
 echo ""
 
 # Dar permissêo aos scripts
@@ -75,16 +75,16 @@ cat >> /tmp/crontab.new <<EOF
 # ═════════════════════════════════════════════════════════════
 
 # 1. Processar Pagamentos sem Link (a cada 15 minutos)
-*/15 * * * * $PROJECT_DIR/cron-process-payments.sh >> /var/log/tlgrupos/cron-payments.log 2>&1
+*/15 * * * * $PROJECT_DIR/cron-process-payments.sh >> /var/log/arckhe-tlgrupos/cron-payments.log 2>&1
 
 # 2. Verificar Expirações (a cada 1 hora)
-0 * * * * curl -s -X POST http://localhost:3000/api/cron/check-expirations -H "Authorization: Bearer $CRON_SECRET" >> /var/log/tlgrupos/cron-expirations.log 2>&1
+0 * * * * curl -s -X POST http://localhost:3000/api/cron/check-expirations -H "Authorization: Bearer $CRON_SECRET" >> /var/log/arckhe-tlgrupos/cron-expirations.log 2>&1
 
 # 3. Enviar Notificações de Vencimento (diariamente às 08:00)
-0 8 * * * curl -s -X POST http://localhost:3000/api/cron/send-notifications -H "Authorization: Bearer $CRON_SECRET" >> /var/log/tlgrupos/cron-notifications.log 2>&1
+0 8 * * * curl -s -X POST http://localhost:3000/api/cron/send-notifications -H "Authorization: Bearer $CRON_SECRET" >> /var/log/arckhe-tlgrupos/cron-notifications.log 2>&1
 
 # 4. Remover Membros Expirados (diariamente às 03:00 - madrugada)
-0 3 * * * curl -s -X POST http://localhost:3000/api/cron/remove-expired -H "Authorization: Bearer $CRON_SECRET" >> /var/log/tlgrupos/cron-removal.log 2>&1
+0 3 * * * curl -s -X POST http://localhost:3000/api/cron/remove-expired -H "Authorization: Bearer $CRON_SECRET" >> /var/log/arckhe-tlgrupos/cron-removal.log 2>&1
 
 # Limpar logs antigos (todo domingo às 02:00)
 0 2 * * 0 find /var/log/tlgrupos -name "*.log" -exec sh -c 'tail -n 1000 {} > {}.tmp && mv {}.tmp {}' \;
@@ -130,13 +130,13 @@ echo "  3️⃣  Notificações Vencimento → Diariamente às 08:00"
 echo "  4️⃣  Remover Expirados      → Diariamente às 03:00 🌙"
 echo ""
 echo "📋 Logs salvos em:"
-echo "   /var/log/tlgrupos/cron-payments.log"
-echo "   /var/log/tlgrupos/cron-expirations.log"
-echo "   /var/log/tlgrupos/cron-notifications.log"
-echo "   /var/log/tlgrupos/cron-removal.log"
+echo "   /var/log/arckhe-tlgrupos/cron-payments.log"
+echo "   /var/log/arckhe-tlgrupos/cron-expirations.log"
+echo "   /var/log/arckhe-tlgrupos/cron-notifications.log"
+echo "   /var/log/arckhe-tlgrupos/cron-removal.log"
 echo ""
 echo "🔍 Comandos úteis:"
-echo "   Ver todos os logs:     tail -f /var/log/tlgrupos/*.log"
+echo "   Ver todos os logs:     tail -f /var/log/arckhe-tlgrupos/*.log"
 echo "   Ver cron jobs ativos:  crontab -l"
 echo "   Editar manualmente:    crontab -e"
 echo "   Testar processo:       $PROJECT_DIR/cron-process-payments.sh"
