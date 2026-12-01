@@ -44,7 +44,7 @@ O **TLGrupos** é um sistema completo de gerenciamento de membros para grupos do
 ### Arquitetura de Pastas
 
 ```
-TLGrupos/
+arckhe-tlgrupos/
 ├── src/
 │   ├── app/                  # Next.js App Router
 │   │   ├── api/             # 25 endpoints REST

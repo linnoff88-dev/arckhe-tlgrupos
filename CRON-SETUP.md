@@ -91,7 +91,7 @@ chmod +x cron-process-payments.sh
 crontab -e
 
 # Adicionar no final:
-*/15 * * * * /var/www/TLGrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
+*/15 * * * * /var/www/arckhe-tlgrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
 ```
 
 **Salvar e sair**: `Ctrl+X` → `Y` → `Enter`
@@ -184,10 +184,10 @@ mv /tmp/cron-temp.log /var/log/tlgrupos-cron.log
 crontab -e
 
 # De:
-*/15 * * * * /var/www/TLGrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
+*/15 * * * * /var/www/arckhe-tlgrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
 
 # Para:
-# */15 * * * * /var/www/TLGrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
+# */15 * * * * /var/www/arckhe-tlgrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
 ```
 
 ---
@@ -226,19 +226,19 @@ systemctl restart cron
 
 **Verificar arquivo:**
 ```bash
-cat /var/www/TLGrupos/.env.local | grep CRON_SECRET
+cat /var/www/arckhe-tlgrupos/.env.local | grep CRON_SECRET
 ```
 
 **Se nêo existir, adicionar:**
 ```bash
-echo "CRON_SECRET=$(openssl rand -hex 32)" >> /var/www/TLGrupos/.env.local
+echo "CRON_SECRET=$(openssl rand -hex 32)" >> /var/www/arckhe-tlgrupos/.env.local
 ```
 
 ### Problema: Permissêo negada
 
 **Dar permissêo de execuçêo:**
 ```bash
-chmod +x /var/www/TLGrupos/cron-process-payments.sh
+chmod +x /var/www/arckhe-tlgrupos/cron-process-payments.sh
 ```
 
 ### Problema: Logs nêo aparecem
@@ -257,16 +257,16 @@ chmod 666 /var/log/tlgrupos-cron.log
 # /etc/crontab ou crontab -e
 
 # Processar pagamentos sem link (a cada 15min)
-*/15 * * * * /var/www/TLGrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
+*/15 * * * * /var/www/arckhe-tlgrupos/cron-process-payments.sh >> /var/log/tlgrupos-cron.log 2>&1
 
 # Verificar expirações (a cada 1h)
-0 * * * * curl -X POST http://localhost:3000/api/cron/check-expirations -H "Authorization: Bearer $(grep CRON_SECRET /var/www/TLGrupos/.env.local | cut -d'=' -f2)" >> /var/log/tlgrupos-check-expirations.log 2>&1
+0 * * * * curl -X POST http://localhost:3000/api/cron/check-expirations -H "Authorization: Bearer $(grep CRON_SECRET /var/www/arckhe-tlgrupos/.env.local | cut -d'=' -f2)" >> /var/log/tlgrupos-check-expirations.log 2>&1
 
 # Enviar notificações (diariamente às 08:00)
-0 8 * * * curl -X POST http://localhost:3000/api/cron/send-notifications -H "Authorization: Bearer $(grep CRON_SECRET /var/www/TLGrupos/.env.local | cut -d'=' -f2)" >> /var/log/tlgrupos-notifications.log 2>&1
+0 8 * * * curl -X POST http://localhost:3000/api/cron/send-notifications -H "Authorization: Bearer $(grep CRON_SECRET /var/www/arckhe-tlgrupos/.env.local | cut -d'=' -f2)" >> /var/log/tlgrupos-notifications.log 2>&1
 
 # Remover expirados (diariamente às 03:00)
-0 3 * * * curl -X POST http://localhost:3000/api/cron/remove-expired -H "Authorization: Bearer $(grep CRON_SECRET /var/www/TLGrupos/.env.local | cut -d'=' -f2)" >> /var/log/tlgrupos-remove-expired.log 2>&1
+0 3 * * * curl -X POST http://localhost:3000/api/cron/remove-expired -H "Authorization: Bearer $(grep CRON_SECRET /var/www/arckhe-tlgrupos/.env.local | cut -d'=' -f2)" >> /var/log/tlgrupos-remove-expired.log 2>&1
 ```
 
 ---

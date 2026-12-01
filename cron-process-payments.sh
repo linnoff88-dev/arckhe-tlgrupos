@@ -4,7 +4,7 @@
 # Executado automaticamente a cada 15 minutos
 
 # Carregar variáveis de ambiente
-source /var/www/TLGrupos/.env.local
+source /var/www/arckhe-TLGrupos/.env.local
 
 # Verificar se CRON_SECRET existe
 if [ -z "$CRON_SECRET" ]; then

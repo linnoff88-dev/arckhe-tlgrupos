@@ -13,7 +13,7 @@ git log --oneline -1
 
 ### 2. Verificar se o arquivo foi atualizado
 ```bash
-grep "getStats.*Usando view" /var/www/TLGrupos/src/services/member-service.ts
+grep "getStats.*Usando view" /var/www/arckhe-tlgrupos/src/services/member-service.ts
 ```
 **Resultado esperado:** Deve aparecer a linha com o log
 
@@ -21,7 +21,7 @@ grep "getStats.*Usando view" /var/www/TLGrupos/src/services/member-service.ts
 
 ### 3. Verificar título do dashboard (para confirmar deploy)
 ```bash
-grep "Dashboard v1.1.0" /var/www/TLGrupos/src/app/dashboard/page.tsx
+grep "Dashboard v1.1.0" /var/www/arckhe-tlgrupos/src/app/dashboard/page.tsx
 ```
 **Resultado esperado:** Deve aparecer a linha com "Dashboard v1.1.0"
 
@@ -29,7 +29,7 @@ grep "Dashboard v1.1.0" /var/www/TLGrupos/src/app/dashboard/page.tsx
 
 ### 4. Verificar se o build está atualizado
 ```bash
-ls -lah /var/www/TLGrupos/.next/
+ls -lah /var/www/arckhe-tlgrupos/.next/
 ```
 **Resultado esperado:** Data/hora recente do build
 
@@ -82,7 +82,7 @@ SELECT * FROM stats;
 
 ### 9. Verificar variáveis de ambiente
 ```bash
-grep SUPABASE_URL /var/www/TLGrupos/.env.local
+grep SUPABASE_URL /var/www/arckhe-tlgrupos/.env.local
 ```
 
 **Resultado esperado:** `https://xdvetjrrrifddoowuqhz.supabase.co`

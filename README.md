@@ -252,7 +252,7 @@ jobs:
 ## ê°Å¸ââê¯Â¸Â Estrutura do Projeto
 
 ```
-TLGrupos/
+arckhe-tlgrupos/
 ê¢âÅê¢ââ¬ê¢ââ¬ src/
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ app/                    # Next.js App Router
 ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ api/               # API Routes
