@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arckhe-tlgrupos — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-tlgrupos/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>arckhe-tlgrupos</h1><p>Sistema completo para gerenciar membros de grupos privados do Telegram com controle automático de vencimento, notificações e interface web.</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-tlgrupos/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-tlgrupos/guia/">Guia</a></div>
+<div class="wrap">
+<p><a href="capa/capa.png">![arckhe-tlgrupos — ARCKHÉ AI</a>](https://linnoff88-dev.github.io/arckhe-tlgrupos/)</p>
+<h1>🤖 TLGrupos - Sistema de Gerenciamento de Membros Telegram</h1>
+<p>Sistema completo para gerenciar membros de grupos privados do Telegram com controle automático de vencimento, notificações e interface web.</p>
+<h2>📋 Funcionalidades</h2>
+<ul>
+<li>✅ <strong>Gerenciamento de Membros</strong>: Adicionar, remover e atualizar membros</li>
+</ul>
+<ul>
+<li>✅ <strong>Controle de Vencimento</strong>: Data de expiração para cada membro</li>
+</ul>
+<ul>
+<li>✅ <strong>Automação Completa</strong>:</li>
+</ul>
+<ul>
+<li>Remoção automática de membros vencidos</li>
+</ul>
+<ul>
+<li>Notificações 7, 3 e 1 dia antes do vencimento</li>
+</ul>
+<ul>
+<li>✅ <strong>Interface Web</strong>: Dashboard para visualização e gerenciamento</li>
+</ul>
+<ul>
+<li>✅ <strong>API REST</strong>: Endpoints completos para todas as operações</li>
+</ul>
+<ul>
+<li>✅ <strong>Logs e Auditoria</strong>: Registro de todas as ações</li>
+</ul>
+<ul>
+<li>✅ <strong>Estatísticas</strong>: Visualização de membros ativos, vencidos, etc.</li>
+</ul>
+<h2>🏗️ Arquitetura</h2>
+<pre>
+
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+
+│   Frontend  │────▶│   Next.js    │────▶│  Supabase   │
+
+│  Dashboard  │     │   API Routes │     │  PostgreSQL │
+
+└─────────────┘     └──────┬───────┘     └─────────────┘
+
+                           │
+
+                           ▼
+
+                    ┌──────────────┐
+
+                    │  Telegram    │
+
+                    │  Bot API     │
+
+                    └──────────────┘
+
+                           │
+
+                           ▼
+
+                    ┌──────────────┐
+
+                    │   Grupo      │
+
+                    │   Telegram   │
+
+                    └──────────────┘
+
+</pre>
+<h2>🚀 Instalação</h2>
+<h3>1. Pré-requisitos</h3>
+<ul>
+<li>Node.js 18+</li>
+</ul>
+<ul>
+<li>npm ou yarn</li>
+</ul>
+<ul>
+<li>Conta no Supabase</li>
+</ul>
+<ul>
+<li>Bot do Telegram criado via @BotFather</li>
+</ul>
+<h3>2. Clone e instale dependências</h3>
+<pre>
+
+git clone &lt;seu-repositorio&gt;
+
+cd TLGrupos
+
+npm install
+
+</pre>
+<h3>3. Configure as variáveis de ambiente</h3>
+<p>Copie o arquivo <code>.env.example</code> para <code>.env.local</code>:</p>
+<pre>
+
+cp .env.example .env.local
+
+</pre>
+<p>Edite <code>.env.local</code> com suas credenciais:</p>
+<pre>
+
+# Supabase
+
+NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
+
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anon
+
+SUPABASE_SERVICE_ROLE_KEY=sua-service-role-key
+
+
+
+# Telegram Bot
+
+TELEGRAM_BOT_TOKEN=123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11
+
+TELEGRAM_GROUP_ID=-1001234567890
+
+
+
+# Cron Secret
+
+CRON_SECRET=gere-uma-chave-aleatoria-aqui
+
+
+
+# Environment
+
+NODE_ENV=development
+
+</pre>
+<h3>4. Configure o Supabase</h3>
+<p>1. Crie um novo projeto no <a href="https://supabase.com">Supabase</a></p>
+<p>2. Execute a migration SQL:</p>
+<pre>
+
+# Copie o conteúdo de supabase/migrations/001_initial_schema.sql
+
+# Cole no SQL Editor do Supabase Dashboard e execute
+
+</pre>
+<h3>5. Configure o Bot Telegram</h3>
+<h3>Criar o Bot</h3>
+<p>1. Abra o Telegram e procure por <code>@BotFather</code></p>
+<p>2. Envie <code>/newbot</code></p>
+<p>3. Siga as instruções e copie o token fornecido</p>
+<p>4. Cole o token em <code>TELEGRAM_BOT_TOKEN</code> no <code>.env.local</code></p>
+<h3>Obter o ID do Grupo</h3>
+<p>1. Adicione o bot <code>@RawDataBot</code> ao seu grupo</p>
+<p>2. Ele enviará as informações do grupo, incluindo o <code>chat_id</code></p>
+<p>3. Remova o <code>@RawDataBot</code> do grupo</p>
+<p>4. Cole o <code>chat_id</code> em <code>TELEGRAM_GROUP_ID</code> no <code>.env.local</code></p>
+<h3>Adicionar o Bot como Admin</h3>
+<p>1. Adicione seu bot ao grupo</p>
+<p>2. Vá em configurações do grupo > Administradores</p>
+<p>3. Adicione o bot como administrador</p>
+<p>4. Dê as permissões:</p>
+<ul>
+<li>✅ Adicionar usuários</li>
+</ul>
+<ul>
+<li>✅ Banir usuários</li>
+</ul>
+<h3>Verificar Configuração</h3>
+<pre>
+
+npm run setup:bot
+
+</pre>
+<p>Este script verificará se tudo está configurado corretamente.</p>
+<h3>6. Inicie o servidor de desenvolvimento</h3>
+<pre>
+
+npm run dev
+
+</pre>
+<p>Acesse: http://localhost:3000</p>
+<h2>📡 API Endpoints</h2>
+<h3>Membros</h3>
+<pre>
+
+# Listar membros
+
+GET /api/members?status=ativo&amp;limit=10
+
+
+
+# Buscar membro específico
+
+GET /api/members/:id
+
+
+
+# Criar membro
+
+POST /api/members
+
+{
+
+  &quot;nome&quot;: &quot;João Silva&quot;,
+
+  &quot;telegram_username&quot;: &quot;joaosilva&quot;,
+
+  &quot;telegram_user_id&quot;: 123456789,
+
+  &quot;data_vencimento&quot;: &quot;2025-12-31&quot;,
+
+  &quot;email&quot;: &quot;joao@example.com&quot;
+
+}
+
+
+
+# Atualizar membro
+
+PUT /api/members/:id
+
+{
+
+  &quot;nome&quot;: &quot;João Silva Atualizado&quot;,
+
+  &quot;data_vencimento&quot;: &quot;2026-01-31&quot;
+
+}
+
+
+
+# Renovar assinatura
+
+POST /api/members/:id/renew
+
+{
+
+  &quot;data_vencimento&quot;: &quot;2026-06-30&quot;
+
+}
+
+
+
+# Remover membro
+
+DELETE /api/members/:id
+
+</pre>
+<h3>Estatísticas</h3>
+<pre>
+
+# Obter estatísticas
+
+GET /api/stats
+
+</pre>
+<h3>Cron Jobs (protegidos por CRON_SECRET)</h3>
+<pre>
+
+# Remover membros vencidos
+
+POST /api/cron/remove-expired
+
+Authorization: Bearer seu-cron-secret
+
+
+
+# Enviar notificações
+
+POST /api/cron/send-notifications
+
+Authorization: Bearer seu-cron-secret
+
+</pre>
+<h2>⚙️ Automação (Cron Jobs)</h2>
+<h3>Opção 1: Crontab (Linux/Mac)</h3>
+<pre>
+
+# Criar pasta de logs
+
+mkdir -p logs
+
+
+
+# Editar crontab
+
+crontab -e
+
+
+
+# Adicionar:
+
+0 9 * * * cd /caminho/para/TLGrupos &amp;&amp; npm run cron:send-notifications &gt;&gt; logs/notifications.log 2&gt;&amp;1
+
+0 0 * * * cd /caminho/para/TLGrupos &amp;&amp; npm run cron:check-expired &gt;&gt; logs/expired.log 2&gt;&amp;1
+
+</pre>
+<h3>Opção 2: Vercel Cron</h3>
+<p>Se você fizer deploy na Vercel, os cron jobs já estão configurados no <code>vercel.json</code>:</p>
+<pre>
+
+{
+
+  &quot;crons&quot;: [
+
+    {
+
+      &quot;path&quot;: &quot;/api/cron/send-notifications&quot;,
+
+      &quot;schedule&quot;: &quot;0 9 * * *&quot;
+
+    },
+
+    {
+
+      &quot;path&quot;: &quot;/api/cron/remove-expired&quot;,
+
+      &quot;schedule&quot;: &quot;0 0 * * *&quot;
+
+    }
+
+  ]
+
+}
+
+</pre>
+<h3>Opção 3: GitHub Actions</h3>
+<p>Crie <code>.github/workflows/cron.yml</code>:</p>
+<pre>
+
+name: Cron Jobs
+
+
+
+on:
+
+  schedule:
+
+    - cron: &#x27;0 9 * * *&#x27;  # Notificações às 9h
+
+    - cron: &#x27;0 0 * * *&#x27;  # Remoções à meia-noite
+
+
+
+jobs:
+
+  run-cron:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Send Notifications
+
+        run: |
+
+          curl -X POST https://seu-dominio.vercel.app/api/cron/send-notifications \
+
+            -H &quot;Authorization: Bearer ${{ secrets.CRON_SECRET }}&quot;
+
+
+
+      - name: Remove Expired
+
+        run: |
+
+          curl -X POST https://seu-dominio.vercel.app/api/cron/remove-expired \
+
+            -H &quot;Authorization: Bearer ${{ secrets.CRON_SECRET }}&quot;
+
+</pre>
+<h2>🗂️ Estrutura do Projeto</h2>
+<pre>
+
+TLGrupos/
+
+├── src/
+
+│   ├── app/                    # Next.js App Router
+
+│   │   ├── api/               # API Routes
+
+│   │   │   ├── members/       # CRUD de membros
+
+│   │   │   ├── stats/         # Estatísticas
+
+│   │   │   └── cron/          # Endpoints de automação
+
+│   │   ├── dashboard/         # Interface web
+
+│   │   ├── globals.css
+
+│   │   ├── layout.tsx
+
+│   │   └── page.tsx
+
+│   ├── components/            # Componentes React
+
+│   ├── lib/                   # Bibliotecas e utilities
+
+│   │   ├── supabase.ts       # Cliente Supabase
+
+│   │   └── telegram.ts       # Cliente Telegram
+
+│   ├── services/              # Lógica de negócio
+
+│   │   ├── member-service.ts
+
+│   │   ├── notification-service.ts
+
+│   │   └── cron-service.ts
+
+│   └── types/                 # TypeScript types
+
+├── supabase/
+
+│   └── migrations/            # Migrations SQL
+
+├── scripts/                   # Scripts de automação
+
+│   ├── check-expired-members.ts
+
+│   ├── send-expiry-notifications.ts
+
+│   └── setup-bot.ts
+
+├── .env.example               # Exemplo de variáveis de ambiente
+
+├── package.json
+
+├── tsconfig.json
+
+└── README.md
+
+</pre>
+<h2>🔧 Comandos Úteis</h2>
+<pre>
+
+# Desenvolvimento
+
+npm run dev
+
+
+
+# Build
+
+npm run build
+
+
+
+# Produção
+
+npm start
+
+
+
+# Verificar configuração do bot
+
+npm run setup:bot
+
+
+
+# Executar cron jobs manualmente
+
+npm run cron:check-expired
+
+npm run cron:send-notifications
+
+</pre>
+<h2>📊 Database Schema</h2>
+<h3>Tabela: members</h3>
+<table>
+<tr><th>Campo</th><th>Tipo</th><th>Descrição</th></tr>
+</table>
+<table>
+</table>
+<table>
+<tr><th>id</th><th>UUID</th><th>Identificador único</th></tr>
+</table>
+<table>
+<tr><th>telegram_user_id</th><th>BIGINT</th><th>ID do usuário no Telegram</th></tr>
+</table>
+<table>
+<tr><th>telegram_username</th><th>TEXT</th><th>Username do Telegram</th></tr>
+</table>
+<table>
+<tr><th>nome</th><th>TEXT</th><th>Nome do membro</th></tr>
+</table>
+<table>
+<tr><th>email</th><th>TEXT</th><th>Email (opcional)</th></tr>
+</table>
+<table>
+<tr><th>data_entrada</th><th>TIMESTAMP</th><th>Data de entrada</th></tr>
+</table>
+<table>
+<tr><th>data_vencimento</th><th>TIMESTAMP</th><th>Data de vencimento</th></tr>
+</table>
+<table>
+<tr><th>notificado_7dias</th><th>BOOLEAN</th><th>Notificado 7 dias antes</th></tr>
+</table>
+<table>
+<tr><th>notificado_3dias</th><th>BOOLEAN</th><th>Notificado 3 dias antes</th></tr>
+</table>
+<table>
+<tr><th>notificado_1dia</th><th>BOOLEAN</th><th>Notificado 1 dia antes</th></tr>
+</table>
+<table>
+<tr><th>status</th><th>TEXT</th><th>ativo, vencido, removido, pausado</th></tr>
+</table>
+<h3>Tabela: logs</h3>
+<p>Registra todas as ações do sistema (adições, remoções, notificações, etc).</p>
+<h3>Tabela: config</h3>
+<p>Armazena configurações do sistema (templates de mensagens, etc).</p>
+<h2>🚀 Deploy</h2>
+<h3>Vercel (Recomendado)</h3>
+<p>1. Faça push do código para GitHub</p>
+<p>2. Conecte no <a href="https://vercel.com">Vercel</a></p>
+<p>3. Configure as variáveis de ambiente</p>
+<p>4. Deploy automático!</p>
+<h3>Outras Opções</h3>
+<ul>
+<li>Railway</li>
+</ul>
+<ul>
+<li>Render</li>
+</ul>
+<ul>
+<li>VPS (DigitalOcean, Hetzner, etc)</li>
+</ul>
+<h2>🔒 Segurança</h2>
+<ul>
+<li>Nunca commite o arquivo <code>.env.local</code></li>
+</ul>
+<ul>
+<li>Use <code>CRON_SECRET</code> para proteger endpoints de automação</li>
+</ul>
+<ul>
+<li>Configure Row Level Security (RLS) no Supabase</li>
+</ul>
+<ul>
+<li>Use HTTPS em produção</li>
+</ul>
+<h2>🤝 Contribuindo</h2>
+<p>Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e pull requests.</p>
+<h2>📝 Licença</h2>
+<p>ISC</p>
+<h2>🆘 Suporte</h2>
+<p>Para dúvidas ou problemas:</p>
+<p>1. Verifique os logs em <code>logs/</code></p>
+<p>2. Execute <code>npm run setup:bot</code> para diagnosticar problemas do bot</p>
+<p>3. Consulte a documentação do <a href="https://telegraf.js.org/">Telegraf</a></p>
+<p>4. Consulte a documentação do <a href="https://supabase.com/docs">Supabase</a></p>
+<p>---</p>
+<p>Feito com ❤️ usando Next.js, Telegram Bot API e Supabase</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-tlgrupos">arckhe-tlgrupos</a></div>
+</body>
+</html>
