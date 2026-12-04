@@ -8,7 +8,7 @@ If using Claude Code - it is recommended to use the document-project task with t
 
 Optionally you can product context information and understanding for your repo utilizing web agents like Gemini. If its already in github, you can provide the project URL in gemini and use the agents to help analyze or document the project with the team fullstack or the architect specific gem.
 
-If your project is too large, you can also flatten your codebase - which can make it easier to upload or use with some tools. You can read more about the optional tool in the [Flattener Guide](./flattener.md)
+If your project is too large, you can also flatten your codebase - which can make it easier to upload or use with some tools. You can read more about the optional tool in the [Flattener Guide](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
 
 ## What is Brownfield Development?
 
@@ -31,7 +31,7 @@ If you have just completed an MVP with BMad, and you want to continue with post-
 
 Starting in the Web Option (potentially save some cost but a potentially more frustrating experience):
 
-1. **Follow the [<ins>User Guide - Installation</ins>](user-guide.md#installation) steps to setup your agent in the web.**
+1. **Follow the [<ins>User Guide - Installation</ins>](https://linnoff88-dev.github.io/arckhe-tlgrupos/) steps to setup your agent in the web.**
 2. **Generate a 'flattened' single file of your entire codebase** run: `npx bmad-method flatten`
 
 Starting in an IDE with large context and good models (Its important to use quality models for this process for the best results)
@@ -233,7 +233,7 @@ The PO ensures:
 
 ### Phase 5: Transition to Development
 
-**Follow the [<ins>Enhanced IDE Development Workflow</ins>](enhanced-ide-development-workflow.md)**
+**Follow the [<ins>Enhanced IDE Development Workflow</ins>](https://linnoff88-dev.github.io/arckhe-tlgrupos/)**
 
 ## Brownfield Best Practices
 

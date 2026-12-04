@@ -449,4 +449,4 @@ DOCKER_BUILDKIT=1 docker-compose build
 **Dúvidas?** Consulte:
 - [Documentaçêo Docker](https://docs.docker.com/)
 - [Docker Compose Docs](https://docs.docker.com/compose/)
-- [README.md](README.md) do projeto
+- [https://linnoff88-dev.github.io/arckhe-tlgrupos/](https://linnoff88-dev.github.io/arckhe-tlgrupos/) do projeto

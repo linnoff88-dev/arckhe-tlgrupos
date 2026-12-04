@@ -20,8 +20,8 @@ Este diretório contém toda a documentaçêo técnica e guias do sistema TLGrup
 - [REATIVACAO_AUTOMATICA.md](./REATIVACAO_AUTOMATICA.md) - Reativaçêo automática de membros removidos
 
 ### 💰 **Sistema de Pagamentos**
-- [COMO_FUNCIONAM_OS_PAGAMENTOS.md](./COMO_FUNCIONAM_OS_PAGAMENTOS.md) - Visêo geral do sistema
-- [FLUXO_PIX_COMPLETO.md](./FLUXO_PIX_COMPLETO.md) - Fluxo completo de pagamentos PIX
+- [COMO_FUNCIONAM_OS_PAGAMENTOS.md](https://linnoff88-dev.github.io/arckhe-tlgrupos/) - Visêo geral do sistema
+- [FLUXO_PIX_COMPLETO.md](https://linnoff88-dev.github.io/arckhe-tlgrupos/) - Fluxo completo de pagamentos PIX
 - [PROCESSAR_COMPROVANTES_EMAIL.md](./PROCESSAR_COMPROVANTES_EMAIL.md) - Processamento de comprovantes
 
 ### 📝 **Cadastro e Formulários**
@@ -59,7 +59,7 @@ Este diretório contém toda a documentaçêo técnica e guias do sistema TLGrup
 
 ### 📈 **Status do Projeto**
 - [STATUS_COMPLETO.md](./STATUS_COMPLETO.md) - Status completo do projeto
-- [STATUS_DO_PROJETO.md](./STATUS_DO_PROJETO.md) - Status geral
+- [STATUS_DO_PROJETO.md](https://linnoff88-dev.github.io/arckhe-tlgrupos/) - Status geral
 - [MIGRACAO_CONCLUIDA.md](./MIGRACAO_CONCLUIDA.md) - Registro de migrações
 
 ## 🗂️ Outras Pastas de Documentaçêo

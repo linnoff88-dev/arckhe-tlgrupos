@@ -1632,9 +1632,9 @@ Create an `index.md` file in the sharded folder that:
 
 ## Sections
 
-- [Section Name 1](./section-name-1.md)
-- [Section Name 2](./section-name-2.md)
-- [Section Name 3](./section-name-3.md)
+- [Section Name 1](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
+- [Section Name 2](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
+- [Section Name 3](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
   ...
 ```
 
@@ -3052,11 +3052,11 @@ The index should be organized as follows:
 
 ## Root Documents
 
-### [Document Title](./document.md)
+### [Document Title](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
 
 Brief description of the document's purpose and contents.
 
-### [Another Document](./another.md)
+### [Another Document](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
 
 Description here.
 
@@ -3064,11 +3064,11 @@ Description here.
 
 Documents within the `folder-name/` directory:
 
-### [Document in Folder](./folder-name/document.md)
+### [Document in Folder](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
 
 Description of this document.
 
-### [Another in Folder](./folder-name/another.md)
+### [Another in Folder](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
 
 Description here.
 
@@ -3076,7 +3076,7 @@ Description here.
 
 Documents within the `another-folder/` directory:
 
-### [Nested Document](./another-folder/document.md)
+### [Nested Document](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
 
 Description of nested document.
 ```
@@ -3086,7 +3086,7 @@ Description of nested document.
 Each entry should follow this format:
 
 ```markdown
-### [Document Title](relative/path/to/file.md)
+### [Document Title](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
 
 Brief description of the document's purpose and contents.
 ```
@@ -3128,7 +3128,7 @@ For each file referenced in the index but not found in the filesystem:
    ```markdown
    Missing file detected:
    Title: [Document Title]
-   Path: relative/path/to/file.md
+   Path: https://linnoff88-dev.github.io/arckhe-tlgrupos/
    Description: Existing description
    Section: [Root Documents | Folder Name]
 

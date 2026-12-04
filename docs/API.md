@@ -501,7 +501,7 @@ curl 'http://localhost:3000/api/members?status=ativo' | \
 
 ## 📚 Recursos Adicionais
 
-- [README.md](README.md) - Documentaçêo completa
+- [https://linnoff88-dev.github.io/arckhe-tlgrupos/](https://linnoff88-dev.github.io/arckhe-tlgrupos/) - Documentaçêo completa
 - [SETUP.md](SETUP.md) - Guia de instalaçêo
 - [Telegraf Docs](https://telegraf.js.org/) - Documentaçêo do Telegram Bot
 - [Supabase Docs](https://supabase.com/docs) - Documentaçêo do Supabase

@@ -128,9 +128,9 @@ Create an `index.md` file in the sharded folder that:
 
 ## Sections
 
-- [Section Name 1](./section-name-1.md)
-- [Section Name 2](./section-name-2.md)
-- [Section Name 3](./section-name-3.md)
+- [Section Name 1](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
+- [Section Name 2](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
+- [Section Name 3](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
   ...
 ```
 
