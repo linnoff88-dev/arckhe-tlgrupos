@@ -1,4 +1,4 @@
-[![arckhe-tlgrupos — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-tlgrupos/)
+[![arckhe-tlgrupos — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-tlgrupos/guia/)
 
 # 🤖 TLGrupos - Sistema de Gerenciamento de Membros Telegram
 
