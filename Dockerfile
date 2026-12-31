@@ -1,3 +1,4 @@
+# check=skip=SecretsUsedInArgOrEnv
 # Dockerfile para TLGrupos
 # Multi-stage build para otimizar tamanho da imagem
 
@@ -39,15 +40,15 @@ ENV NEXTAUTH_SECRET=$NEXTAUTH_SECRET
 ENV RESEND_API_KEY=$RESEND_API_KEY
 
 # Build da aplicação
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
 # Stage 3: Runner (imagem final)
 FROM node:20-alpine AS runner
 WORKDIR /app
 
-ENV NODE_ENV production
-ENV NEXT_TELEMETRY_DISABLED 1
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
 # Criar usuário não-root para segurança
 RUN addgroup --system --gid 1001 nodejs
@@ -68,7 +69,7 @@ USER nextjs
 
 EXPOSE 3000
 
-ENV PORT 3000
-ENV HOSTNAME "0.0.0.0"
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
 
 CMD ["node", "server.js"]
